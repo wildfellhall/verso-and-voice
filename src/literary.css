@@ -288,7 +288,7 @@
 .study-response p {
   font-size: 15px;
   line-height: 1.7;
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-action);
 }
 .selection-button {
   display: flex;
@@ -309,17 +309,17 @@
   background: var(--color-paper);
 }
 .phrase-form {
-  margin-top: 22px;
+  margin-top: var(--space-action);
 }
 .phrase-form label {
   font-size: 14px;
   font-weight: 400;
   display: block;
-  margin: 0 0 9px;
+  margin: 0 0 var(--space-field);
 }
 .phrase-form > div {
   display: flex;
-  gap: 8px;
+  gap: var(--space-related);
 }
 .phrase-form input {
   width: 0;
@@ -339,8 +339,7 @@
   padding: 8px 12px;
 }
 .study-response .study-feedback {
-  margin: 12px 0;
-  min-height: 40px;
+  margin: var(--space-related) 0 var(--space-action);
   font-size: 13px;
   color: var(--muted);
 }

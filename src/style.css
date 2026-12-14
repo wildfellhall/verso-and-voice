@@ -2044,10 +2044,7 @@ blockquote {
   border-radius: 4px;
 }
 .reset-confirm p {
-  margin: 0 0 18px;
-}
-.reset-confirm .button {
-  margin: 0 10px 10px 0;
+  margin: 0;
 }
 .toast {
   position: fixed;

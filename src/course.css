@@ -176,16 +176,26 @@
   color: var(--color-cobalt-dark);
   padding: 8px 0;
 }
-.audio-settings label {
+.audio-settings-content {
+  display: grid;
+  gap: var(--space-action);
+  margin-top: var(--space-related);
+}
+.audio-settings .audio-settings-content > label {
   display: block;
-  margin: 16px 0;
+  margin: 0;
 }
 .audio-settings select {
   width: 100%;
-  margin-top: 8px;
+  margin-top: var(--space-field);
 }
-.audio-settings p {
+.audio-settings .audio-settings-content > p {
   font-size: 15px;
+  margin: 0;
+}
+.audio-settings .audio-settings-content > .audio-control {
+  margin: 0;
+  justify-self: start;
 }
 .course-stepper {
   display: grid;
@@ -421,16 +431,6 @@
 .lesson-finished h2 {
   font-size: 36px;
 }
-.button-row {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 24px;
-}
-.button-row .button {
-  margin: 0;
-}
 .workshop-layout {
   display: grid;
   grid-template-columns: 245px minmax(0, 1fr);
@@ -633,7 +633,7 @@
     margin-top: 25px;
   }
   .course-next .button {
-    margin-top: 15px;
+    margin-top: var(--space-action);
   }
   .course-next h2 {
     font-size: 33px;
@@ -727,9 +727,6 @@
   .lesson-finished,
   .review-return {
     padding: 24px 18px;
-  }
-  .button-row {
-    gap: 12px;
   }
   .button-row .button {
     width: 100%;

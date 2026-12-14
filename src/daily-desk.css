@@ -111,6 +111,9 @@
 .desk-welcome h2 {
   margin-block: 15px;
 }
+.desk-welcome > .button {
+  margin-top: var(--space-action);
+}
 .student-desk .desk-navigation {
   margin-top: 0;
 }
@@ -239,7 +242,7 @@
   }
   .daily-activity {
     grid-template-columns: 32px minmax(0, 1fr);
-    gap: 14px;
+    gap: var(--space-action) 14px;
     padding: 25px 17px;
   }
   .daily-ordinal {
@@ -248,7 +251,7 @@
   .daily-activity > .button {
     grid-column: 2;
     justify-self: start;
-    margin-top: 5px;
+    margin-top: 0;
     min-width: 0;
     white-space: normal;
   }

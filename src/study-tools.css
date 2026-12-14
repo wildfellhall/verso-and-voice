@@ -42,7 +42,7 @@
 .workspace-source-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-action);
   max-height: clamp(320px, calc(100dvh - 440px), 640px);
   overflow: auto;
   padding: 4px 12px 8px 4px;
@@ -77,7 +77,7 @@
 .workspace-response {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-action);
 }
 .lesson-slide .workspace-response > * {
   margin-block: 0;
@@ -96,7 +96,13 @@
 .annotation-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: var(--space-field) var(--space-related);
+}
+.preview-reading > .passage-location {
+  margin-bottom: var(--space-action);
+}
+.annotation-draft .annotation-actions {
+  margin-top: 8px;
 }
 .annotation-toolbar button,
 .annotation-actions button,
@@ -277,9 +283,9 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: var(--space-related) var(--space-action);
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--space-related);
 }
 .slide-content .writing-field-heading label,
 .writing-field-heading label {
@@ -456,13 +462,13 @@
     width: calc(100% - 36px);
   }
   .workspace-response {
-    gap: 20px;
+    gap: var(--space-action);
   }
   .annotated-passage {
     font-size: 18px;
   }
   .annotation-toolbar {
-    gap: 8px;
+    gap: var(--space-field);
   }
   .annotation-toolbar button {
     padding: 8px 9px;
@@ -473,7 +479,7 @@
     padding: 14px;
   }
   .writing-field-heading {
-    gap: 8px 16px;
+    gap: var(--space-related);
   }
   .writing-field-heading label {
     font-size: 18px;

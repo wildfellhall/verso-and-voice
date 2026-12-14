@@ -63,7 +63,7 @@
 }
 .lesson-slide {
   --slide-gutter: clamp(28px, 4vw, 48px);
-  --slide-gap: 24px;
+  --slide-gap: var(--space-action);
   position: relative;
   background: var(--color-white);
   border: 1px solid var(--color-line);
@@ -182,7 +182,7 @@
   min-height: 175px;
 }
 .slide-content .audio-control {
-  margin: 0 12px 14px 0;
+  margin: 0;
 }
 .slide-content .audio-button {
   margin: 0;
@@ -358,7 +358,7 @@
   }
   .lesson-slide {
     --slide-gutter: 20px;
-    --slide-gap: 20px;
+    --slide-gap: var(--space-action);
   }
   .slide-progress {
     padding-top: 26px;
@@ -389,7 +389,7 @@
     display: flex;
     flex-wrap: wrap;
     padding-block: 18px;
-    gap: 12px;
+    gap: var(--space-related);
   }
   .slide-controls > span {
     margin-left: auto;

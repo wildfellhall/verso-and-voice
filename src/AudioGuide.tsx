@@ -107,46 +107,48 @@ export function AudioSettings({
   return (
     <details className="audio-settings">
       <summary>Audio settings</summary>
-      <label>
-        Speaking pace
-        <select
-          value={state.audioRate ?? 0.82}
-          onChange={(e) =>
-            update((s) => ({ ...s, audioRate: Number(e.target.value) }))
-          }
-        >
-          <option value={0.65}>Slower</option>
-          <option value={0.82}>Steady</option>
-          <option value={1}>Natural</option>
-        </select>
-      </label>
-      <label>
-        English voice
-        <select
-          value={state.audioVoice ?? ""}
-          onChange={(e) =>
-            update((s) => ({ ...s, audioVoice: e.target.value }))
-          }
-        >
-          <option value="">Device default for US English</option>
-          {voices.map((v) => (
-            <option key={v.voiceURI} value={v.voiceURI}>
-              {v.name} · {v.lang}
-            </option>
-          ))}
-        </select>
-      </label>
-      <AudioButton
-        text="You can listen, pause, and try again. Your work is saved as you go."
-        label="Test the voice"
-        rate={state.audioRate}
-        voice={state.audioVoice}
-      />
-      <p className="quiet-inline">
-        Directions and whole words use your device’s speech voices. You supply
-        the sounds; the guide explains how to make them. No microphone is
-        needed.
-      </p>
+      <div className="audio-settings-content">
+        <label>
+          Speaking pace
+          <select
+            value={state.audioRate ?? 0.82}
+            onChange={(e) =>
+              update((s) => ({ ...s, audioRate: Number(e.target.value) }))
+            }
+          >
+            <option value={0.65}>Slower</option>
+            <option value={0.82}>Steady</option>
+            <option value={1}>Natural</option>
+          </select>
+        </label>
+        <label>
+          English voice
+          <select
+            value={state.audioVoice ?? ""}
+            onChange={(e) =>
+              update((s) => ({ ...s, audioVoice: e.target.value }))
+            }
+          >
+            <option value="">Device default for US English</option>
+            {voices.map((v) => (
+              <option key={v.voiceURI} value={v.voiceURI}>
+                {v.name} · {v.lang}
+              </option>
+            ))}
+          </select>
+        </label>
+        <AudioButton
+          text="You can listen, pause, and try again. Your work is saved as you go."
+          label="Test the voice"
+          rate={state.audioRate}
+          voice={state.audioVoice}
+        />
+        <p className="quiet-inline">
+          Directions and whole words use your device’s speech voices. You supply
+          the sounds; the guide explains how to make them. No microphone is
+          needed.
+        </p>
+      </div>
     </details>
   );
 }

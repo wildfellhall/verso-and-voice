@@ -16,4 +16,8 @@
   --color-periwinkle-light: #edf0ff;
   --color-plum: #482c55;
   --color-violet: #7450bd;
+  --space-field: 12px;
+  --space-related: 16px;
+  --space-action: 24px;
+  --space-section: 32px;
 }

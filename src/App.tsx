@@ -833,19 +833,7 @@ function Results({
             ))}
           </details>
         )}
-        <div className="button-row">
-          <Button
-            onClick={() =>
-              state.pendingPlan
-                ? go("library", state.pendingPlan.bookId)
-                : go("dashboard")
-            }
-          >
-            {state.pendingPlan
-              ? "Return to my book plan"
-              : "Go to my dashboard"}
-            <Arrow />
-          </Button>
+        <div className="button-row result-actions">
           <label className="compact-label">
             Adjust my starting course
             <select
@@ -866,6 +854,18 @@ function Results({
               <option>Cultivator</option>
             </select>
           </label>
+          <Button
+            onClick={() =>
+              state.pendingPlan
+                ? go("library", state.pendingPlan.bookId)
+                : go("dashboard")
+            }
+          >
+            {state.pendingPlan
+              ? "Return to my book plan"
+              : "Go to my dashboard"}
+            <Arrow />
+          </Button>
         </div>
       </div>
     </div>
@@ -2240,20 +2240,22 @@ function Settings({
                 This removes this learner’s saved work and progress from this
                 browser. Export your notebook first if you want to keep it.
               </p>
-              <Button secondary onClick={() => setReset(false)}>
-                Keep my work
-              </Button>
-              <Button
-                onClick={() => {
-                  Object.keys(localStorage)
-                    .filter((k) => k.startsWith("word-draft-"))
-                    .forEach((k) => localStorage.removeItem(k));
-                  update(() => emptyState());
-                  go("home");
-                }}
-              >
-                Remove my local work
-              </Button>
+              <div className="button-row">
+                <Button secondary onClick={() => setReset(false)}>
+                  Keep my work
+                </Button>
+                <Button
+                  onClick={() => {
+                    Object.keys(localStorage)
+                      .filter((k) => k.startsWith("word-draft-"))
+                      .forEach((k) => localStorage.removeItem(k));
+                    update(() => emptyState());
+                    go("home");
+                  }}
+                >
+                  Remove my local work
+                </Button>
+              </div>
             </div>
           )}
         </div>

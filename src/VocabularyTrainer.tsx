@@ -358,16 +358,18 @@ export default function VocabularyTrainer({
             Session paused
           </h1>
           <p>Your time and answer are saved.</p>
-          <Button
-            onClick={() =>
-              change({ status: "running", pauseReason: undefined })
-            }
-          >
-            Resume session
-          </Button>
-          <button className="plain-link" onClick={close}>
-            Word collection
-          </button>
+          <div className="session-actions">
+            <Button
+              onClick={() =>
+                change({ status: "running", pauseReason: undefined })
+              }
+            >
+              Resume session
+            </Button>
+            <button className="plain-link" onClick={close}>
+              Word collection
+            </button>
+          </div>
         </section>
       ) : (
         <section
