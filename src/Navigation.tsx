@@ -1,4 +1,4 @@
-import { BookplateMark } from "./Deco";
+import { BookplateMark, NavigationBookplate } from "./Deco";
 import { InlineWordmark } from "./Wordmark";
 import type { View } from "./types";
 
@@ -18,10 +18,16 @@ export default function Navigation({ view }: { view: View }) {
         className="primary-navigation hub-navigation"
         aria-label="Main navigation"
       >
-        <a href="#home" aria-current={view === "home" ? "page" : undefined}>
-          Home
+        <a
+          className="nav-bookplate"
+          href="#home"
+          aria-current={view === "home" ? "page" : undefined}
+        >
+          <NavigationBookplate />
+          <span>Home</span>
         </a>
         <a
+          className="nav-bookplate"
           href="#dashboard"
           aria-current={
             view === "dashboard"
@@ -31,7 +37,8 @@ export default function Navigation({ view }: { view: View }) {
                 : undefined
           }
         >
-          Dashboard
+          <NavigationBookplate />
+          <span>Dashboard</span>
         </a>
       </nav>
     </header>

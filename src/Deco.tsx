@@ -1,4 +1,36 @@
 /** Original geometric ornaments inspired by bookbinding, not reproduced artwork. */
+export function NavigationBookplate() {
+  return (
+    <svg
+      className="navigation-bookplate"
+      viewBox="0 0 180 64"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="navigation-bookplate-paper"
+        d="M4 16H12V8H28V2H152V8H168V16H176V48H168V56H152V62H28V56H12V48H4Z"
+      />
+      <path
+        className="navigation-bookplate-head"
+        d="M4 21V12H24V5H156V12H176V21"
+        fill="none"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        className="navigation-bookplate-foot"
+        d="M4 43V52H24V59H156V52H176V43"
+        fill="none"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        className="navigation-bookplate-marker"
+        d="M86 59L90 55L94 59L90 63Z"
+      />
+    </svg>
+  );
+}
 export function DecoTopBorder() {
   return (
     <div className="deco-top-border" aria-hidden="true">
