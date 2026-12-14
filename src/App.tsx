@@ -1,3 +1,8 @@
+import CourseOverview from "./CourseOverview";
+import CourseWorkshop from "./CourseWorkshop";
+import { PrimerCourse, PrimerLessonView } from "./PrimerCourse";
+import { primerLessons } from "./primer-data";
+import { courseUnits } from "./course-units";
 import VocabularyCheck from "./VocabularyCheck";
 import { vocabularyStartingWords } from "./vocabulary-placement";
 import { vocabularyBands } from "./vocabulary-data";
@@ -133,6 +138,7 @@ export default function App() {
     "diagnostic",
     "results",
     "lesson",
+    "workshop",
     "vocabulary",
     "projects",
     "project",
@@ -148,6 +154,7 @@ export default function App() {
       [
         "results",
         "lesson",
+        "workshop",
         "vocabulary",
         "projects",
         "project",
@@ -198,7 +205,7 @@ export default function App() {
         );
       case "courses":
         return (
-          <Curriculum
+          <CourseOverview
             state={state}
             update={update}
             go={go}
@@ -220,73 +227,31 @@ export default function App() {
         );
       case "primer":
         return (
-          <>
-            <div className="primer-heading sage">
-              <div>
-                <p className="eyebrow">Primer · Unit 01</p>
-                <h1>Sounds and sentences</h1>
-                <div className="inline-meta">
-                  <span>6 short sessions</span>
-                  <span>With a grown-up when helpful</span>
-                </div>
-              </div>
-              <CourseGlyph course="Primer" />
-            </div>
-            <div className="section-heading">
-              <h2>Your first sentences</h2>
-              <span>{completed} of 6 complete</span>
-            </div>
-            <Progress value={completed} max={6} label="Primer unit progress" />
-            <div className="lesson-list">
-              {lessons.map((l, i) => {
-                const done = !!state.lessons[l.id]?.completed;
-                const available =
-                  i === 0 || !!state.lessons[lessons[i - 1].id]?.completed;
-                return (
-                  <button
-                    key={l.id}
-                    className="lesson-row"
-                    onClick={() => lessonStart(l.id)}
-                    disabled={!available}
-                  >
-                    <span className={`lesson-number ${done ? "done" : ""}`}>
-                      {done ? (
-                        <TinyIcon name="check" />
-                      ) : (
-                        String(i + 1).padStart(2, "0")
-                      )}
-                    </span>
-                    <span>
-                      <strong>{l.title}</strong>
-                      <span>{l.subtitle}</span>
-                    </span>
-                    <span className="lesson-time">
-                      {done
-                        ? "Revisit"
-                        : available
-                          ? `${l.minutes} min`
-                          : "Complete the previous session"}
-                    </span>
-                    <Arrow />
-                  </button>
-                );
-              })}
-            </div>
-            <details className="support">
-              <summary>About this first unit</summary>
-              <p>
-                This introductory sequence teaches a small set of sounds,
-                supported reading, and original composition. It does not cover
-                the full early-reading curriculum. Continue practicing familiar
-                sound patterns and read richer stories aloud together.
-              </p>
-              <Source href="https://ies.ed.gov/ncee/WWC/PracticeGuide/21">
-                Instructional foundation: IES reading practice guide
-              </Source>
-            </details>
-          </>
+          <PrimerCourse state={state} update={update} go={go} start={start} />
+        );
+      case "workshop":
+        return (
+          <CourseWorkshop
+            key={route.id}
+            id={route.id ?? ""}
+            state={state}
+            update={update}
+            go={go}
+            start={start}
+          />
         );
       case "lesson":
+        if (route.id?.startsWith("p-"))
+          return (
+            <PrimerLessonView
+              key={route.id}
+              id={route.id}
+              state={state}
+              update={update}
+              go={go}
+              start={start}
+            />
+          );
         return (
           <LessonView
             key={route.id}
@@ -1502,6 +1467,8 @@ function Notebook({
     state.udolphoStudy?.evidence.length ||
     state.landingDraft?.trim() ||
     state.sample ||
+    Object.values(state.primerWork ?? {}).some((d) => d.writing) ||
+    Object.values(state.courseWork ?? {}).some((d) => d.response) ||
     Object.values(state.lessons).some((l) => l.response) ||
     state.projects.length ||
     Object.keys(state.words).length ||
@@ -1511,6 +1478,49 @@ function Notebook({
     <>
       <Heading title="My notebook" />
       <div className="notebook-grid">
+        {Object.entries(state.primerWork ?? {})
+          .filter(([, d]) => d.writing)
+          .map(([id, d]) => (
+            <article className="notebook-entry" key={id}>
+              <span className="entry-kind">
+                Primer · {d.completed ? "Completed" : "Draft"}
+              </span>
+              <h2>{primerLessons.find((l) => l.id === id)?.title}</h2>
+              <p className="preserve-lines">{d.writing}</p>
+              {d.reflection && <p>{d.reflection}</p>}
+              <a href={`#dashboard/lesson/${id}`}>Return to lesson</a>
+            </article>
+          ))}
+        {Object.entries(state.courseWork ?? {})
+          .filter(([, d]) => d.response)
+          .map(([key, d]) => {
+            const [id, n] = key.split(":");
+            const u = courseUnits.find((u) => u.id === id);
+            return (
+              <article className="notebook-entry" key={key}>
+                <span className="entry-kind">
+                  {u?.track} · {d.completed ? "Completed" : "Draft"}
+                </span>
+                <h2>{u?.title}</h2>
+                <h3>{u?.sessions[Number(n)]?.title}</h3>
+                <details>
+                  <summary>First attempt</summary>
+                  <p className="preserve-lines">{d.response}</p>
+                </details>
+                <p className="preserve-lines">{d.revision}</p>
+                {d.transfer && (
+                  <>
+                    <h3>Independent transfer</h3>
+                    <p className="preserve-lines">{d.transfer}</p>
+                  </>
+                )}
+                {d.reflection && <p>{d.reflection}</p>}
+                <a href={`#dashboard/workshop/${id}~${n}`}>
+                  Return to this work
+                </a>
+              </article>
+            );
+          })}
         {state.udolphoStudy &&
           (state.udolphoStudy.interpretation.trim() ||
             state.udolphoStudy.revision.trim() ||

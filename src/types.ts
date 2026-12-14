@@ -5,6 +5,7 @@ import type {
   StageReview,
   ReadingRecord,
 } from "./learning-types";
+import type { PrimerDraft, SessionDraft } from "./course-types";
 export type Course = "Primer" | "Reader" | "Cultivator";
 export type View =
   | "home"
@@ -14,6 +15,7 @@ export type View =
   | "dashboard"
   | "courses"
   | "stage"
+  | "workshop"
   | "primer"
   | "lesson"
   | "vocabulary"
@@ -127,6 +129,11 @@ export interface State {
   landingDraft?: string;
   udolphoStudy?: LandingStudyDraft;
   externalBooks?: Record<string, OnlineBook>;
+  primerWork?: Record<string, PrimerDraft>;
+  courseWork?: Record<string, SessionDraft>;
+  courseCursor?: Record<string, number>;
+  audioRate?: number;
+  audioVoice?: string;
   version: 1;
   profile: Profile | null;
   answers: Answer[];

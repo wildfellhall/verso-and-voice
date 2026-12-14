@@ -7,6 +7,7 @@ const workspaces: View[] = [
   "results",
   "courses",
   "stage",
+  "workshop",
   "primer",
   "lesson",
   "vocabulary",

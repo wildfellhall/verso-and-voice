@@ -61,6 +61,9 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
   await page
     .getByRole("button", { name: "Continue learning", exact: true })
     .click();
+  await expect(page).toHaveURL(/#dashboard\/lesson\/p-01$/);
+  // Earlier saved lessons remain available without being the default program.
+  await page.goto("/#dashboard/lesson/sounds");
   await page.getByRole("button", { name: "Your turn", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "I’ve tried it. Show a model." }),
@@ -87,6 +90,7 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
     style: ".toast { visibility: hidden }",
   });
   await page.getByRole("button", { name: "Finish this session" }).click();
+  await page.getByText("Earlier introductory work", { exact: true }).click();
   await expect(
     page.getByText("1 of 6 complete", { exact: true }),
   ).toBeVisible();
@@ -123,7 +127,7 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
   expect(errors).toEqual([]);
 });
 
-test("all six Primer sessions unlock in sequence and keep a single completion award", async ({
+test("earlier six-session drafts retain their sequence and completion awards", async ({
   page,
 }) => {
   await page.goto("/");
@@ -161,13 +165,13 @@ test("all six Primer sessions unlock in sequence and keep a single completion aw
     "Sam sat. A cat ran to Sam.",
   ];
   for (let i = 0; i < 6; i++) {
-    if (i < 5)
+    if (i < 5) {
+      await page.goto(`/#dashboard/lesson/${lessons[i + 1].id}`);
       await expect(
-        page.getByRole("button", { name: new RegExp(lessons[i + 1].title) }),
-      ).toBeDisabled();
-    await page
-      .getByRole("button", { name: new RegExp(lessons[i].title) })
-      .click();
+        page.getByRole("heading", { name: "Begin with the earlier sounds." }),
+      ).toBeVisible();
+    }
+    await page.goto(`/#dashboard/lesson/${lessons[i].id}`);
     await page.getByRole("button", { name: "Your turn", exact: true }).click();
     await page.getByLabel("Your response", { exact: true }).fill(responses[i]);
     await page.getByLabel("How did you respond?").selectOption("dictated");
@@ -194,13 +198,14 @@ test("all six Primer sessions unlock in sequence and keep a single completion aw
     }
     await page.getByRole("button", { name: "Finish this session" }).click();
   }
+  await page.getByText("Earlier introductory work", { exact: true }).click();
   await expect(
     page.getByText("6 of 6 complete", { exact: true }),
   ).toBeVisible();
   await navigate(page, "My desk");
   await expect(page.getByText("200 XP", { exact: true })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Your first unit, complete." }),
+    page.getByRole("heading", { name: "First sounds: m, a, s, t" }),
   ).toBeVisible();
   await page.screenshot({
     path: "artifacts/dashboard-mobile.png",

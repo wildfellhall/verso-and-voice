@@ -198,6 +198,9 @@ test("curriculum rubric distinguishes supported practice from readiness and reta
     fullPage: true,
     animations: "disabled",
   });
+  await page
+    .getByText("Stage checkpoints and earlier saved work", { exact: true })
+    .click();
   await page.getByRole("button", { name: "Continue this path" }).click();
   await expect(page).toHaveURL(/#dashboard\/stage\/reader-retell$/);
   await accessible(page);
@@ -342,6 +345,9 @@ test("a reviewed Primer path leads to Reader and updates the dashboard focus", a
   await page.getByRole("button", { name: "3 · Review", exact: true }).click();
   await page.getByRole("button", { name: "Explore Reader next" }).click();
   await expect(page).toHaveURL(/#dashboard\/courses\/Reader$/);
+  await page
+    .getByText("Stage checkpoints and earlier saved work", { exact: true })
+    .click();
   await page.getByRole("button", { name: "Continue this path" }).click();
   await expect(page).toHaveURL(/#dashboard\/stage\/reader-retell$/);
   await page.getByRole("link", { name: "My desk", exact: true }).click();

@@ -1,3 +1,4 @@
+import { primerNext, nextCourse } from "./course-engine";
 import { DecoRule } from "./Deco";
 import { books, lessons, words } from "./content";
 import { Arrow, CourseGlyph } from "./art";
@@ -40,12 +41,16 @@ export default function Dashboard({
       (w) => learner.words[w.id] && learner.words[w.id].due <= dateKey(),
     ).length,
     xp = totalXp(learner.xpEvents);
+  const foundation = primerNext(state),
+    courseNext = nextCourse(state, track);
   const openLearning = () =>
     preview
       ? start()
-      : intro && firstLesson
-        ? lessonStart(firstLesson.id)
-        : go(stage ? "stage" : "courses", stage?.id ?? track);
+      : track === "Primer"
+        ? go("lesson", foundation.lesson.id)
+        : courseNext
+          ? go("workshop", `${courseNext.unit.id}~${courseNext.index}`)
+          : go("courses", track);
   const shelf = books
     .filter(
       (b) =>
@@ -104,11 +109,13 @@ export default function Dashboard({
                 ? state.profile
                   ? "Check-in in progress"
                   : "A place to begin"
-                : intro && firstLesson
-                  ? `Session ${lessons.indexOf(firstLesson) + 1} of 6`
-                  : stage
-                    ? `Stage ${list.findIndex((s) => s.id === stage.id) + 1} of ${list.length}`
-                    : "Path reviewed"}
+                : track === "Primer"
+                  ? `Lesson ${Number(foundation.lesson.id.slice(2))} of 40`
+                  : courseNext
+                    ? `Lesson ${courseNext.index + 1} · ${courseNext.unit.title}`
+                    : stage
+                      ? `Stage ${list.findIndex((s) => s.id === stage.id) + 1} of ${list.length}`
+                      : "Path reviewed"}
             </span>
           </div>
           <div className="desk-activity">
@@ -119,23 +126,20 @@ export default function Dashboard({
                   ? state.profile
                     ? "Pick up where you left off"
                     : "Begin with a check-in"
-                  : intro && !firstLesson
-                    ? "Your first unit, complete."
-                    : intro
-                      ? firstLesson?.title
-                      : stage
-                        ? friendlyStageTitle(stage.id, stage.title)
-                        : "Choose what comes next"}
+                  : track === "Primer"
+                    ? foundation.lesson.title
+                    : courseNext
+                      ? courseNext.unit.sessions[courseNext.index].title
+                      : "Choose what comes next"}
               </h2>
               <p>
                 {preview
                   ? "Choose your grade and interests, then try a reading and writing check-in at your own pace. Your learning path starts here."
-                  : intro && firstLesson
-                    ? firstLesson.subtitle
-                    : intro
-                      ? "Look back at your sounds and sentences, then try the next step."
-                      : (stage?.goal ??
-                        "Keep developing your ideas through another project or learning path.")}
+                  : track === "Primer"
+                    ? `${foundation.reason}. ${foundation.lesson.focus}.`
+                    : courseNext
+                      ? `${courseNext.reason}. ${courseNext.unit.goal}`
+                      : "Return to a course or develop another book project."}
               </p>
               <Button onClick={openLearning}>
                 {preview
@@ -157,7 +161,11 @@ export default function Dashboard({
           <div className="desk-session-steps" aria-label="Activity steps">
             <span>
               <b>1</b>
-              {preview ? "Your interests" : young ? "Read & try" : "Learn"}
+              {preview
+                ? "Your interests"
+                : young
+                  ? "Listen & build"
+                  : "Investigate"}
             </span>
             <span>
               <b>2</b>
