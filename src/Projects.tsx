@@ -184,6 +184,12 @@ export function ProjectWorkspace({
   const session = sessions[phase];
   const choice = Number(project.activities?.[phase] ?? 0);
   const activity = session.activities[choice] ?? session.activities[0];
+  const finalSession =
+    project.plan?.mode === "unit" ? sessions.at(-2) : undefined;
+  const direction =
+    finalSession?.activities[
+      Number(project.activities?.[sessions.length - 2] ?? 0)
+    ];
   const response = project.responses[phase] ?? "";
   const reflection = project.reflections[phase] ?? "";
   const change = (patch: Partial<Project>) =>
@@ -437,6 +443,20 @@ export function ProjectWorkspace({
             {dateLabel(projectDate(project, phase))}
           </p>
           {reading}
+          {direction && session.projectPreparation && (
+            <details className="slide-reference">
+              <summary>Building toward {direction.title}</summary>
+              <p>{direction.prompt}</p>
+              {direction.audience && (
+                <p>
+                  For{" "}
+                  {direction.audience.charAt(0).toLowerCase() +
+                    direction.audience.slice(1)}
+                  .
+                </p>
+              )}
+            </details>
+          )}
           <details className="slide-reference">
             <summary>Reading context</summary>
             <p>{book.note}</p>

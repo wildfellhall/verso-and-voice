@@ -8,6 +8,7 @@ import { Button, Heading, Source, Empty } from "./ui";
 import { dateKey } from "./logic";
 import {
   plansFor,
+  planWithDirection,
   suggestedDates,
   validDate,
   validSchedule,
@@ -208,28 +209,6 @@ export default function Library(props: Props) {
           </button>
         ))}
       </div>
-      {shelf !== "saved" && (
-        <div className="library-discovery" aria-label="Explore literary themes">
-          {[
-            ["Philosophy", "Philosophy & ethics"],
-            ["Politics & power", "Power & authority"],
-            ["Satire & irony", "Satire & irony"],
-            ["Gothic & suspense", "Gothic & suspense"],
-          ]
-            .filter(([, value]) =>
-              eligible.some((book) => topicsFor(book).includes(value)),
-            )
-            .map(([label, value]) => (
-              <button
-                key={value}
-                aria-pressed={topic === value}
-                onClick={() => browseTopic(value)}
-              >
-                {label}
-              </button>
-            ))}
-        </div>
-      )}
       {shelf === "recommended" && (
         <p className="recommendation-note">
           {state.profile ? (
@@ -287,6 +266,31 @@ export default function Library(props: Props) {
           Filter by interest or skill
           {topic || skill ? " · Filters applied" : ""}
         </summary>
+        {shelf !== "saved" && (
+          <div
+            className="library-discovery"
+            aria-label="Explore literary themes"
+          >
+            {[
+              ["Philosophy", "Philosophy & ethics"],
+              ["Politics & power", "Power & authority"],
+              ["Satire & irony", "Satire & irony"],
+              ["Gothic & suspense", "Gothic & suspense"],
+            ]
+              .filter(([, value]) =>
+                eligible.some((book) => topicsFor(book).includes(value)),
+              )
+              .map(([label, value]) => (
+                <button
+                  key={value}
+                  aria-pressed={topic === value}
+                  onClick={() => browseTopic(value)}
+                >
+                  {label}
+                </button>
+              ))}
+          </div>
+        )}
         <div>
           <label>
             Specific interest
@@ -442,7 +446,8 @@ function BookDetail({
     state.pendingPlan?.bookId === book.id ? state.pendingPlan : undefined;
   const plans = plansFor(book);
   const [tab, setTab] = useState(
-    saved
+    saved ||
+      new URLSearchParams(location.hash.split("?")[1]).get("plan") === "1"
       ? "plan"
       : new URLSearchParams(location.hash.split("?")[1]).get("read") === "1"
         ? "reader"
@@ -451,6 +456,8 @@ function BookDetail({
   const selectTab = (next: string) => {
     setTab(next);
     const query = new URLSearchParams(location.hash.split("?")[1]);
+    if (next === "plan") query.set("plan", "1");
+    else query.delete("plan");
     if (next === "reader") query.set("read", "1");
     else query.delete("read");
     history.replaceState(
@@ -467,27 +474,33 @@ function BookDetail({
   );
   const defaults = (p: BookPlan) =>
     p.sessions.map((s) =>
-      state.profile?.interests.some((i) =>
-        [
-          "Art & making",
-          "Art & drawing",
-          "Storytelling",
-          "Theater & dialogue",
-        ].includes(i),
-      )
-        ? String(
-            Math.max(
-              0,
-              s.activities.findIndex((a) =>
-                ["Create and explain", "Creative response"].includes(a.title),
+      s.projectPreparation
+        ? "2"
+        : state.profile?.interests.some((i) =>
+              [
+                "Art & making",
+                "Art & drawing",
+                "Storytelling",
+                "Theater & dialogue",
+              ].includes(i),
+            )
+          ? String(
+              Math.max(
+                0,
+                s.activities.findIndex((a) =>
+                  ["Create and explain", "Creative response"].includes(a.title),
+                ),
               ),
-            ),
-          )
-        : "0",
+            )
+          : "0",
     );
   const [activities, setActivities] = useState(
     saved?.activities ?? defaults(plan),
   );
+  const finalIndex = plan.sessions.length - 2;
+  const finalChoice = Number(activities[finalIndex] ?? 0);
+  const directedPlan = planWithDirection(plan, finalChoice, book.minGrade <= 2);
+  const finalSession = plan.sessions[finalIndex];
   const [error, setError] = useState("");
   const switchMode = (next: "unit" | "passage") => {
     if (next === mode) return;
@@ -516,7 +529,7 @@ function BookDetail({
       id: crypto.randomUUID(),
       bookId: book.id,
       format: "curated",
-      plan,
+      plan: directedPlan,
       sessionDates: dates,
       activities,
       start: dates[0],
@@ -555,7 +568,7 @@ function BookDetail({
         </a>
       )}
       <div
-        className={`book-detail-top curated-book-top ${tab === "reader" ? "reading-mode" : ""}`}
+        className={`book-detail-top curated-book-top ${tab === "reader" ? "reading-mode" : tab === "plan" ? "planning-mode" : ""}`}
       >
         <BookCover book={book} />
         <div>
@@ -693,9 +706,8 @@ function BookDetail({
         <div className="plan-heading">
           <h2>{plans[0].title}</h2>
           <p>
-            Choose your scope, activities, and dates. A reading milestone can
-            span several days; complete the assigned reading before its
-            response.
+            Choose what you want to make. We’ll guide you through the reading,
+            drafting, and revision, one session at a time.
           </p>
         </div>
         <div className="plan-modes" aria-label="Project scope">
@@ -715,6 +727,50 @@ function BookDetail({
             </button>
           ))}
         </div>
+        <fieldset className="project-directions">
+          <legend>
+            {mode === "unit"
+              ? "What will you make?"
+              : "Choose your passage response"}
+          </legend>
+          <div className="project-direction-options">
+            {finalSession.activities.map((activity, i) => (
+              <label key={i} className={finalChoice === i ? "chosen" : ""}>
+                <input
+                  type="radio"
+                  name="project-direction"
+                  value={i}
+                  checked={finalChoice === i}
+                  onChange={() =>
+                    setActivities((a) =>
+                      a.map((value, n) =>
+                        n === finalIndex ? String(i) : value,
+                      ),
+                    )
+                  }
+                />
+                <span>
+                  <strong>{activity.title}</strong>
+                  {activity.audience && (
+                    <span>
+                      For{" "}
+                      {activity.audience.charAt(0).toLowerCase() +
+                        activity.audience.slice(1)}
+                    </span>
+                  )}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p className="project-direction-brief">
+            {finalSession.activities[finalChoice]?.prompt}
+          </p>
+        </fieldset>
+        <div className="project-first-step">
+          <span>Begin here</span>
+          <h3>{plan.sessions[0].title}</h3>
+          <p>{plan.sessions[0].reading}</p>
+        </div>
         <div className="plan-start">
           <label>
             Start reading on
@@ -733,59 +789,64 @@ function BookDetail({
             date below; changing the start date restores the suggested spacing.
           </p>
         </div>
-        <ol className="curated-timeline">
-          {plan.sessions.map((session, i) => (
-            <li key={`${mode}-${i}`}>
-              <div className="timeline-number" aria-hidden="true">
-                {i + 1}
-              </div>
-              <div className="timeline-content">
-                <h3>{session.title}</h3>
-                <p className="reading-assignment">{session.reading}</p>
-                <details className="session-choice" open={i === 0}>
-                  <summary>
-                    Choose an activity · {session.activities.length} options
-                  </summary>
-                  <label>
-                    <span className="sr-only">
-                      Activity for {session.title}
-                    </span>
-                    <select
-                      value={activities[i] ?? "0"}
-                      onChange={(e) =>
-                        setActivities((a) =>
-                          a.map((v, n) => (n === i ? e.target.value : v)),
-                        )
-                      }
-                    >
-                      {session.activities.map((a, n) => (
-                        <option key={n} value={n}>
-                          {a.title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <p>
-                    {session.activities[Number(activities[i] ?? 0)]?.prompt}
-                  </p>
-                </details>
-              </div>
-              <label className="timeline-date">
-                <span>Complete by</span>
-                <input
-                  type="date"
-                  aria-label={`Date for ${session.title}`}
-                  value={dates[i] ?? ""}
-                  onChange={(e) =>
-                    setDates((d) =>
-                      d.map((v, n) => (n === i ? e.target.value : v)),
-                    )
-                  }
-                />
-              </label>
-            </li>
-          ))}
-        </ol>
+        <details className="overview-disclosure project-plan-details">
+          <summary>
+            Adjust the reading plan & dates · {plan.sessions.length} sessions
+          </summary>
+          <ol className="curated-timeline">
+            {directedPlan.sessions.map((session, i) => (
+              <li key={`${mode}-${i}`}>
+                <div className="timeline-number" aria-hidden="true">
+                  {i + 1}
+                </div>
+                <div className="timeline-content">
+                  <h3>{session.title}</h3>
+                  <p className="reading-assignment">{session.reading}</p>
+                  <details className="session-choice" open={i === 0}>
+                    <summary>
+                      Choose an activity · {session.activities.length} options
+                    </summary>
+                    <label>
+                      <span className="sr-only">
+                        Activity for {session.title}
+                      </span>
+                      <select
+                        value={activities[i] ?? "0"}
+                        onChange={(e) =>
+                          setActivities((a) =>
+                            a.map((v, n) => (n === i ? e.target.value : v)),
+                          )
+                        }
+                      >
+                        {session.activities.map((a, n) => (
+                          <option key={n} value={n}>
+                            {a.title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <p>
+                      {session.activities[Number(activities[i] ?? 0)]?.prompt}
+                    </p>
+                  </details>
+                </div>
+                <label className="timeline-date">
+                  <span>Complete by</span>
+                  <input
+                    type="date"
+                    aria-label={`Date for ${session.title}`}
+                    value={dates[i] ?? ""}
+                    onChange={(e) =>
+                      setDates((d) =>
+                        d.map((v, n) => (n === i ? e.target.value : v)),
+                      )
+                    }
+                  />
+                </label>
+              </li>
+            ))}
+          </ol>
+        </details>
         {error && (
           <p role="alert" className="form-error">
             {error}

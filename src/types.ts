@@ -72,10 +72,12 @@ export interface WordReview {
   lastReviewed: string;
 }
 export interface PlanActivity {
+  audience?: string;
   title: string;
   prompt: string;
 }
 export interface PlanSession {
+  projectPreparation?: string;
   title: string;
   reading: string;
   source: string;
@@ -120,6 +122,7 @@ export interface LandingStudyDraft {
   step: 0 | 1 | 2;
 }
 export interface State {
+  dailyPlan?: import("./daily-plan").DailyPlan;
   vocabularySession?: VocabularySession;
   vocabularySessions?: VocabularySession[];
   annotations?: Record<string, AnnotationSource>;

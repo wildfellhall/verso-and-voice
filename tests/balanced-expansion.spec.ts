@@ -46,6 +46,7 @@ test("a new book saves its third curated choice, schedule, and response through 
   await expect(
     page.getByRole("heading", { name: "The evidence for a Woozle" }),
   ).toBeVisible();
+  await page.locator(".project-plan-details > summary").click();
   const final = page.locator(".curated-timeline li").filter({
     has: page.getByRole("heading", {
       name: "Create your final piece",
@@ -110,6 +111,7 @@ test("rare words remain legible on phones and original word work survives saving
 }) => {
   await seed(page);
   await page.goto("/#dashboard/vocabulary");
+  await page.locator(".word-collection-details > summary").click();
   await page.getByRole("button", { name: "Explore more words" }).click();
   await expect(page.getByLabel("Explore a word collection")).toContainText(
     "All 272 words",

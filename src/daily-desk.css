@@ -1,0 +1,337 @@
+/* A small working agenda, with navigation and optional detail below it. */
+.student-desk {
+  max-width: 1140px;
+  margin-inline: auto;
+}
+.daily-plan {
+  margin: 12px 0 44px;
+}
+.daily-plan-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 25px;
+}
+.daily-plan-heading h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  margin: 0 0 8px;
+}
+.daily-plan-heading p {
+  margin: 0;
+  color: var(--color-muted);
+}
+.daily-count {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+.daily-activities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--color-cobalt);
+}
+.daily-activity {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 25px;
+  padding: 30px 26px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-line);
+}
+.daily-activity:first-child {
+  background: var(--color-periwinkle-light);
+  border-bottom-color: var(--color-periwinkle);
+}
+.daily-ordinal {
+  font:
+    500 2rem/1 "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: var(--color-cobalt-dark);
+  align-self: start;
+  padding-top: 6px;
+}
+.daily-activity-copy {
+  min-width: 0;
+}
+.daily-activity-copy .desk-course,
+.daily-context {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.daily-activity-copy h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+.daily-activity-copy > p:last-child {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-muted);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+.daily-activity > .button {
+  white-space: nowrap;
+  min-width: 160px;
+}
+.daily-finished {
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+.daily-finished summary {
+  color: var(--color-muted);
+}
+.daily-finished ul {
+  padding: 14px 0 0;
+  list-style: none;
+}
+.daily-finished li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 10px 0;
+}
+.daily-finished li span {
+  color: var(--color-muted);
+}
+.desk-welcome {
+  max-width: 700px;
+  padding: 36px;
+  margin-bottom: 36px;
+  background: var(--color-periwinkle-light);
+}
+.desk-welcome h2 {
+  margin-block: 15px;
+}
+.student-desk .desk-navigation {
+  margin-top: 0;
+}
+.student-desk .desk-tools > a {
+  min-height: 100px;
+  padding: 23px;
+}
+.student-desk .desk-tools strong {
+  font-size: 1.8rem;
+}
+.student-desk .desk-tools a > span > span {
+  font-size: 0.95rem;
+}
+.overview-disclosure {
+  margin: 26px 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.overview-disclosure > summary {
+  font-size: 1.15rem;
+  color: var(--color-ink);
+}
+.overview-disclosure[open] > summary {
+  margin-bottom: 28px;
+}
+.overview-disclosure .course-unit-catalog {
+  margin-top: 0;
+}
+.overview-disclosure .vocabulary-placement-intro {
+  margin: 0;
+}
+.course-overview .course-summary {
+  margin-block: 26px;
+}
+.course-summary > p {
+  max-width: 65ch;
+}
+.project-directions {
+  border: 0;
+  padding: 0;
+  margin: 34px 0;
+  min-width: 0;
+}
+.project-directions legend {
+  font:
+    600 1.9rem/1.2 "Cormorant Garamond",
+    Georgia,
+    serif;
+  margin-bottom: 20px;
+  padding: 0;
+}
+.project-direction-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.project-direction-options > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 21px 18px;
+  border: 1px solid var(--color-outline);
+  cursor: pointer;
+  margin: 0;
+  background: var(--color-paper);
+}
+.project-direction-options > label.chosen {
+  border-color: var(--color-cobalt);
+  background: var(--color-periwinkle-light);
+  outline: 1px solid var(--color-cobalt);
+}
+.project-direction-options input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 5px 0 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-cobalt);
+}
+.project-direction-options strong {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+.project-direction-options label > span > span {
+  display: block;
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.project-direction-brief {
+  font-size: 1.1rem;
+  max-width: 78ch;
+  margin: 25px 0 0;
+  line-height: 1.75;
+}
+.project-first-step {
+  border-left: 3px solid var(--color-periwinkle);
+  padding: 0 0 0 24px;
+  margin: 30px 0;
+}
+.project-first-step > span {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+.project-first-step h3 {
+  font-size: 1.7rem;
+  margin: 8px 0;
+}
+.project-first-step p {
+  margin: 0;
+}
+.project-plan-details .curated-timeline {
+  margin-bottom: 0;
+}
+.plan-submit {
+  margin-top: 30px;
+}
+@media (max-width: 760px) {
+  .daily-plan-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .daily-activity {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    padding: 25px 17px;
+  }
+  .daily-ordinal {
+    font-size: 1.5rem;
+  }
+  .daily-activity > .button {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 5px;
+    min-width: 0;
+    white-space: normal;
+  }
+  .project-direction-options {
+    grid-template-columns: 1fr;
+  }
+  .project-direction-options > label {
+    padding: 18px;
+  }
+  .daily-activity-copy h3 {
+    overflow-wrap: anywhere;
+  }
+  .student-desk .desk-tools > a {
+    padding: 20px;
+    min-height: 90px;
+  }
+}
+/* Keep the work near the top; use an open margin, not another metadata panel. */
+.student-desk .desk-heading {
+  padding: 4px 0 0;
+  margin-bottom: 36px;
+}
+.daily-activity-copy .desk-course {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.main-content:has(.student-desk) > .site-top-rule {
+  margin-bottom: 30px;
+}
+@media (max-width: 760px) {
+  .student-desk .desk-heading {
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .student-desk .desk-xp {
+    padding: 14px 18px;
+  }
+  .daily-plan-heading {
+    padding-bottom: 20px;
+  }
+}
+.planning-mode.book-detail-top {
+  display: block;
+  margin-bottom: 22px;
+  padding-bottom: 0;
+}
+.planning-mode.book-detail-top > .book-cover {
+  display: none;
+}
+.planning-mode.book-detail-top > div > p:not(.book-author) {
+  display: none;
+}
+.planning-mode.book-detail-top h1 {
+  font-size: clamp(32px, 3.4vw, 44px);
+  margin: 0 0 10px;
+}
+.planning-mode.book-detail-top .book-author {
+  margin: 0 0 16px;
+}
+.planning-mode.book-detail-top .source-link {
+  display: inline-block;
+}
+.planning-mode.book-detail-top .save-book-button {
+  margin: 0 0 0 20px;
+}
+.planning-mode.book-detail-top .support {
+  margin-top: 18px;
+  padding-top: 15px;
+}
+@media (max-width: 600px) {
+  .plan-modes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .plan-modes button {
+    text-align: left;
+    padding: 18px 20px;
+  }
+  .plan-modes strong {
+    font-size: 1.5rem;
+  }
+  .planning-mode.book-detail-top .save-book-button {
+    margin: 12px 0 0;
+    display: block;
+  }
+}

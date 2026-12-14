@@ -47,7 +47,9 @@ export default function VocabularyTrainer({
   close: () => void;
 }) {
   const [minutes, setMinutes] = useState<SessionMinutes>(10);
-  const [planning, setPlanning] = useState(!state.vocabularySession);
+  const [planning, setPlanning] = useState(
+    !state.vocabularySession || state.vocabularySession.status === "finished",
+  );
   const latestUpdate = useRef(update);
   latestUpdate.current = update;
   const session = state.vocabularySession;

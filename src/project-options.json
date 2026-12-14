@@ -1,170 +1,206 @@
 {
   "peter": [
     {
-      "title": "Explain a choice",
-      "prompt": "Tell or write whether Peter’s escape depends more on help, luck, or his own choices. Use two moments; you may dictate your own words to a reading partner."
+      "title": "Peter’s escape map",
+      "audience": "A reader meeting Peter for the first time",
+      "prompt": "Make a route map in words or labeled sketches for a reader following Peter home. Mark three turning points: a choice, an obstacle, and help or luck. Use details from the story to explain which matters most to his escape. Add one place where a different choice could change the route."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Make a three-scene retelling from a sparrow’s viewpoint. Show what the sparrow can see and what it cannot know about Peter’s feelings. Explain one change from the original."
+      "title": "The sparrows’ field report",
+      "audience": "Another bird in Mr. McGregor’s garden",
+      "prompt": "Tell the escape as a three-scene report from a sparrow. Keep what the bird can see separate from what it guesses about Peter. Include the net and one later obstacle. Label invented speech, then explain how the new viewpoint changes who seems helpful or frightening."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Peter leaving home with Peter returning. Draw or write one change in his actions and one change in how the home feels. Point to details in the story."
+      "title": "Two doors, two Peters",
+      "audience": "A younger listener",
+      "prompt": "Make a paired opening and ending for a small storybook: Peter leaving home and Peter returning. Give each scene a caption using a detail from Potter. Tell a younger listener what changed and what the ending does not tell us about Peter’s next adventure."
     }
   ],
   "aesop": [
     {
-      "title": "Explain a choice",
-      "prompt": "Which solves a problem more effectively in the assigned fables: strength, patience, or noticing something useful? Use the crow, tortoise, or mouse and explain a possible exception."
+      "title": "A field guide to small solutions",
+      "audience": "Someone facing a difficult problem",
+      "prompt": "Make three field-guide entries for the crow, tortoise, and mouse. Show each obstacle, the action that changes it, and why that action works. Propose advice that fits two fables, then explain why the third needs different advice. Give each entry a scene reference."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Adapt “The Lion and the Mouse” into a new animal partnership. Keep the change in who can help whom, then explain why the new problem needs these particular animals."
+      "title": "A fable with a changed advantage",
+      "audience": "A small storytelling audience",
+      "prompt": "Adapt The Lion and the Mouse as a short script with a different animal partnership. Preserve the reversal in who can help whom. Make the rescue depend on a real difference between your chosen animals. Add a note comparing your ending and moral with Aesop’s; mark invented details."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare the crow’s use of stones with the mouse’s use of its teeth. How does something apparently small become useful? Write a moral that fits both, then explain where the stories differ."
+      "title": "Put a moral on trial",
+      "audience": "A reader who disagrees with the moral",
+      "prompt": "Choose advice from one of the three assigned fables. Write a dialogue between two readers: one defends it with a story detail, the other tests it against another fable. End with a more precise moral, not just a vote for a favorite character."
     }
   ],
   "alice": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue how Alice’s responses to arbitrary rules change between the tea party and the trial. Include a moment that complicates a simple story of growing confidence."
+      "title": "Wonderland’s rulebook, corrected",
+      "audience": "A new visitor to Wonderland",
+      "prompt": "Edit a visitor’s rulebook using the Caucus-Race, tea party, croquet game, and trial. For each entry, separate the rule from who benefits and who can object. Add corrections in the margin. End with an editorial arguing whether Alice gains power by learning rules or challenging them; address a scene that resists your claim."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create a script of the trial with a second column recording Alice’s objections. Preserve three rules or claims from Chapters XI–XII and explain how your staging makes their logic visible."
+      "title": "Stage an impossible trial",
+      "audience": "Actors preparing the trial scene",
+      "prompt": "Create a promptbook for Chapters XI–XII with dialogue selections, blocking, and Alice’s objections in the margin. Preserve three actual claims or rules. Stage the same short exchange twice so authority seems secure, then absurd. Explain how each staging is possible from the words; label your additions."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare who controls conversation at the tea party with who controls evidence at the trial. How do apparently formal rules protect or undermine authority in each scene?"
+      "title": "The logic desk",
+      "audience": "Readers of a small literary magazine",
+      "prompt": "Write a paired investigation of the tea party and the trial. Select a verbal trick in each, show how it changes the conversation, and test whether it protects authority. Include an imagined skeptical editor’s objection and a revised conclusion. Distinguish the characters’ reasoning from the novel’s satire."
     }
   ],
   "garden": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue how secrecy can both isolate and protect Mary and Colin. Trace a change in the garden’s meaning and address a scene where secrecy is harmful."
+      "title": "Misselthwaite’s locked-door dossier",
+      "audience": "A reader investigating secrecy",
+      "prompt": "Assemble a dossier on three moments when someone controls access to a place or information. Include Mary and Colin, a detail that supports secrecy, and one that exposes harm. Write a final finding about when privacy becomes isolation; acknowledge evidence that challenges your finding."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Make a seasonal garden journal with separate entries for observed changes in the place and inferred changes in Mary or Colin. Add a page questioning the novel’s treatment of illness or disability."
+      "title": "An annotated garden almanac",
+      "audience": "Readers visiting the fictional garden",
+      "prompt": "Make an almanac pairing observed changes in the garden with inferred changes in Mary or Colin. Choose four moments across the novel and annotate the language linking place and character. Add a note questioning the novel’s explanation of illness: a literary symbol is not medical evidence."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Mary’s first encounters with the garden and Colin’s later entrance. How do access, companionship, and attention differ? Distinguish literary symbolism from claims about medical recovery."
+      "title": "Two arrivals, one garden",
+      "audience": "An audience for a short audio essay",
+      "prompt": "Write a two-voice audio-essay script comparing Mary’s first access to the garden with Colin’s entrance. Use textual details as sound or narration cues and label invented sounds. Explain how companionship changes the scene. Include a counter-reading that complicates a simple recovery story; recording is optional."
     }
   ],
   "anne": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue whether Anne’s imagination mainly helps her belong or creates friction with others. Use a renamed place, a social mistake, and a later decision that challenges your first answer."
+      "title": "The Avonlea atlas",
+      "audience": "A visitor who has never met Anne",
+      "prompt": "Create an atlas in words or sketches for three places Anne names or reimagines. Pair an ordinary description with Anne’s language, and explain what each makes visible or hides. Add a later event that changes one caption. End with an argument about imagination and belonging."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create an atlas with two captions for three Avonlea places: an ordinary description and Anne’s imaginative naming. Explain how each pair changes what a reader notices."
+      "title": "Avonlea’s corrections column",
+      "audience": "Readers of a fictional village newspaper",
+      "prompt": "Write a newspaper column correcting three judgments about Anne. For each, preserve what a character could know at the time, show later evidence, and explain the cost of the mistake. Include one occasion when Anne also needs to revise her judgment. Label invented quotations and use chapter references."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Anne and Marilla as interpreters of one early misunderstanding and one later decision. Show where their standards remain different even as their understanding grows."
+      "title": "A scene with two margins",
+      "audience": "Two actors playing Anne and Marilla",
+      "prompt": "Adapt an early misunderstanding and a later decision into two short scenes. Place Anne’s and Marilla’s interpretations in opposing margins. Keep their differences visible rather than making either always right. Add a director’s note explaining how your two scenes show a changing relationship."
     }
   ],
   "gulliver": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue whether Gulliver becomes a better judge of societies across the four voyages. Include his return home and a passage that makes his authority difficult to accept."
+      "title": "A museum of scale",
+      "audience": "Visitors who trust appearances",
+      "prompt": "Curate four written exhibit labels, one for each voyage. Let an object, institution, or encounter reveal a different measure of importance. Compare Lilliput’s political appointments with Brobdingnag’s judgment of Europe. End with a label questioning Gulliver’s own authority after his return home; support the challenge with a passage."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create a diplomatic dossier for one encounter in Lilliput or Brobdingnag. Give Gulliver’s account and a local official’s counter-account, then annotate shared facts and invented interpretation."
+      "title": "Dispatches from both sides",
+      "audience": "Editors evaluating a traveler’s report",
+      "prompt": "Produce a diplomatic dossier for one Lilliput or Brobdingnag encounter: Gulliver’s dispatch, a local counter-dispatch, and an editor’s fact-check. Anchor both accounts in shared events; label invented motives and speech. Use a later voyage to reconsider which judgments your editor initially trusted."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Gulliver’s description of political office in Lilliput with his defense of European institutions before the king of Brobdingnag. How do changes in scale and audience alter what seems reasonable?"
+      "title": "The unreliable travel edition",
+      "audience": "Readers deciding whether to trust Gulliver",
+      "prompt": "Edit three extracts from different voyages with marginal objections to Gulliver’s reasoning. Compare what he reports, how he evaluates it, and what the satire lets readers question. Add an afterword on the return home that challenges your strongest earlier judgment. Avoid treating the narrator and Swift as interchangeable."
     }
   ],
   "udolpho": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue how Radcliffe distinguishes mistaken inference from justified fear. Use one apparently supernatural incident, its later explanation, and one material threat to Emily’s freedom."
+      "title": "The Udolpho evidence atlas",
+      "audience": "Readers retracing Emily’s uncertainty",
+      "prompt": "Create an atlas of four locations with two layers: what Emily can know on arrival, and what later information changes. Pair each with a precise scene reference and an unresolved question. Explain how restricted access affects interpretation. Separate a mistaken supernatural inference from a material threat to Emily’s freedom; label invented geography."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create a two-layer evidence atlas for Udolpho: what Emily can know on first entering a place and what later information changes. Pair each location with an annotated scene or image; label every invention."
+      "title": "A sound designer’s Gothic score",
+      "audience": "Listeners who cannot see the castle",
+      "prompt": "Script a short audio adaptation of an Udolpho scene. Distinguish sound described in the text, Emily’s interpretation, and your production choices. Write two versions of one cue that invite competing inferences without settling the mystery. Add a later-scene commentary on what the audience should revise. No recording software is required."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare La Vallée, Udolpho, and Château-le-Blanc as places that shape Emily’s access to knowledge. Trace a sound, sight, or report in each and explain how ownership or authority influences interpretation."
+      "title": "The editor of uncertain evidence",
+      "audience": "Readers of an annotated Gothic edition",
+      "prompt": "Prepare three annotation spreads: an apparently supernatural event, an explanation later supplied, and a threat grounded in someone’s power over Emily. Date each note by when the reader can know it. Argue whether explanation removes fear or changes its object; include a detail that challenges your account."
     }
   ],
   "frankenstein": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue how the novel distributes responsibility among creator, creature, and witnesses. Use the nested accounts and distinguish explaining violence from excusing it."
+      "title": "Walton’s archive under review",
+      "audience": "An editor deciding how to present the account",
+      "prompt": "Prepare an archive of three conflicting claims from Victor, the creature, and Walton. Identify who witnessed each event and how the story reaches the reader. Include the letters offered as corroboration. Write an editorial decision about what can be established and what remains testimony, without equating confidence with truth."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Adapt one encounter into a hearing with Victor’s, the creature’s, and Walton’s annotated accounts. Preserve what each can know and explain how the frame limits the apparent testimony."
+      "title": "A hearing with missing witnesses",
+      "audience": "An audience considering responsibility",
+      "prompt": "Write a hearing script about one consequence of Victor’s creation. Use testimony from the novel, with questions exposing what each speaker cannot know. Give absent witnesses a marked gap rather than invented certainty. End with competing findings that distinguish responsibility, explanation, and excuse; annotate your textual anchors."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Walton’s ambitions in the opening letters with Victor’s retrospective account of his work. How does the ending change the significance of their early resemblance?"
+      "title": "Two expeditions, one warning?",
+      "audience": "Readers of a comparative literary essay",
+      "prompt": "Build a paired reading of Walton’s opening ambitions and Victor’s retrospective account. Use the ending to test the resemblance. Write an essay or narrated exhibition that argues where their choices diverge, with one passage resisting the warning you first thought the novel offered."
     }
   ],
   "pride": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue whether Elizabeth’s revised judgment of Darcy comes chiefly from a letter, observed conduct, or reconsidering her own habits of inference. Use evidence before and after Chapter 36."
+      "title": "The first-impressions correction desk",
+      "audience": "A reader who shares Elizabeth’s first judgment",
+      "prompt": "Edit a sequence of four judgments about Darcy or Wickham. Preserve the evidence available at each moment, then attach a later correction. Compare the letter with observed conduct. End with a finding about Elizabeth’s reasoning that accounts for both social pressures and her willingness to reconsider."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create an annotated correspondence file tracking Elizabeth’s changing judgments of Darcy and Wickham. Pair each dated claim with the evidence then available and a later editorial correction."
+      "title": "A correspondence exhibition",
+      "audience": "Visitors reading letters as evidence",
+      "prompt": "Curate an exhibition of three letters or reported messages and their reception. Write labels distinguishing what a writer claims from what another scene corroborates. Include Darcy’s letter and Elizabeth’s rereading. Add a guide’s note explaining why eloquence or sincerity alone cannot establish every claim."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Elizabeth’s first reading of Darcy’s letter with her later interpretation of his conduct. Which claims can a letter establish, and which require evidence beyond the writer’s own account?"
+      "title": "Pemberley, seen twice",
+      "audience": "An audience watching a staged interpretation",
+      "prompt": "Write two short versions of Elizabeth interpreting Pemberley and Darcy’s conduct: one influenced by earlier impressions, one after reconsideration. Keep the same textual details in view and label invented dialogue. Explain what changes in the interpretation, then test whether the novel supports your proposed turning point."
     }
   ],
   "souls-black-folk": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue how Du Bois connects education to full participation in public life across Chapters III, IV, and VI. Address a tension or limit rather than reducing the argument to a slogan."
+      "title": "Four rooms for one book",
+      "audience": "Visitors new to Du Bois’s writing",
+      "prompt": "Curate four written exhibition rooms: the veil in Chapter I, an educational argument in III or VI, a scene from XIII, and the discussion of song in XIV. Explain what each form lets a reader understand and what a different form would lose. Close with a claim connecting education and public life, supported across rooms."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create a reading exhibition with four distinct forms: a metaphor from Chapter I, an argument from III or VI, a scene from XIII, and a discussion of song from XIV. Explain why each form requires a different kind of attention."
+      "title": "An editor’s forum on education",
+      "audience": "Readers weighing competing educational aims",
+      "prompt": "Prepare an editorial forum using Chapters III, IV, and VI. Represent Du Bois’s account of the disagreement accurately, distinguish his report of Washington from an independently sourced Washington statement, and test the aims against the narrated school experience. Write a response that addresses a serious objection without making political agreement the criterion."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare the argument about education in Chapter VI with the narrated consequences of education in “Of the Coming of John.” What can the story reveal that the essay’s argument alone cannot?"
+      "title": "When an argument becomes a story",
+      "audience": "Listeners to a literary discussion",
+      "prompt": "Write a discussion script comparing Chapter VI with Of the Coming of John. Alternate close readings of argument and scene. Explain what the two Johns reveal about unequal possibilities that a general claim might miss. End with a question the story leaves unsettled; do not invent testimony for historical people."
     }
   ],
   "republic": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue whether the city–soul comparison resolves the challenge to justice posed in Book II. Trace the analogy in Book IV and address an objection that survives it."
+      "title": "The justice objections desk",
+      "audience": "Readers testing a philosophical claim",
+      "prompt": "Build an objection file tracing one definition of justice from Book I through the challenge in II and the city–soul analogy in IV. Represent each premise fairly, give a counterexample, and write a response the argument could sustain. Explain what your test establishes and what remains unproved."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Write a new exchange in which a skeptical listener questions the cave analogy in Book VII. Preserve the analogy’s stated features and add a commentary identifying which challenge is yours."
+      "title": "A visitor interrupts the cave",
+      "audience": "An audience encountering the analogy for the first time",
+      "prompt": "Write a dialogue in which a skeptical visitor questions the cave analogy in Book VII. Preserve the prisoners, shadows, ascent, and return. Mark which objections are yours, then annotate the strongest reply available in the text. Explain where an attractive image might still need an argument."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare a definition of justice proposed in Book I with the account developed through the city in Book IV. What changes in the scale, assumptions, and burden of proof?"
+      "title": "An atlas of changing regimes",
+      "audience": "Readers comparing political explanations",
+      "prompt": "Diagram or describe the transitions in Books VIII–IX, distinguishing causes, analogies, and judgments. Connect one transition to the account of education in VII. Add a skeptical annotation where the city–person comparison might break down; defend or revise the mapping using the dialogue, not your preferred politics."
     }
   ],
   "hamlet": [
     {
-      "title": "Literary argument",
-      "prompt": "Argue whether Hamlet’s use of performance produces reliable knowledge or makes action more uncertain. Connect the players’ scene with the consequences of acting on partial evidence."
+      "title": "The director’s double casebook",
+      "audience": "Actors preparing the play within the play",
+      "prompt": "Prepare two stagings of the play within the play: one that makes Claudius’s response seem decisive, and one that preserves doubt about what observers can infer. Track Hamlet, Claudius, Ophelia, and the theater audience separately. Annotate the same words in both stagings, then test your choices against later action."
     },
     {
-      "title": "Creative adaptation",
-      "prompt": "Create a director’s casebook for the play within the play. Annotate what Hamlet, Claudius, Ophelia, and the audience can know; make the limits visible through staging rather than invented certainty."
+      "title": "Elsinore’s evidence hearing",
+      "audience": "An audience evaluating Hamlet’s decisions",
+      "prompt": "Assemble a hearing on one decision Hamlet makes under uncertainty. Compare the Ghost’s claim, the performance, and a consequence of acting without full knowledge. Give each witness only what they can know. Write a finding and a substantial dissent, both anchored in scenes; label invented testimony."
     },
     {
-      "title": "Comparison",
-      "prompt": "Compare Hamlet’s interpretation of the Ghost in Act I with his interpretation of Claudius’s response to the performance in Act III. What counts as corroboration, and what remains an inference?"
+      "title": "Horatio’s contested edition",
+      "audience": "Readers receiving the story after Act V",
+      "prompt": "Write Horatio’s proposed account with editorial margins marking witnessed events, reports, and gaps. Choose one scene he cannot fully reconstruct and show two defensible versions. End with an afterword explaining how the play gives its audience knowledge his account cannot securely claim."
     }
   ]
 }

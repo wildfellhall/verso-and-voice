@@ -124,43 +124,46 @@ export default function CourseOverview({
               <Arrow />
             </a>
           )}
-          <ol className="course-unit-catalog">
-            {list.map((u, i) => (
-              <li key={u.id}>
-                <span className="course-ordinal">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="eyebrow">
-                    {u.skill} · {u.sessions.length} lessons
-                  </p>
-                  <h2>
-                    <a href={`#dashboard/workshop/${u.id}~0`}>{u.title}</a>
-                  </h2>
-                  <p>{u.goal}</p>
-                  <details>
-                    <summary>See the unit sequence</summary>
-                    <ol>
-                      {u.sessions.map((s, i) => (
-                        <li key={s.title}>
-                          <a href={`#dashboard/workshop/${u.id}~${i}`}>
-                            {s.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                </div>
-                <a
-                  className="plain-link"
-                  href={`#dashboard/workshop/${u.id}~0`}
-                >
-                  Open unit
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ol>
+          <details className="overview-disclosure">
+            <summary>Browse course units · {list.length} units</summary>
+            <ol className="course-unit-catalog">
+              {list.map((u, i) => (
+                <li key={u.id}>
+                  <span className="course-ordinal">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="eyebrow">
+                      {u.skill} · {u.sessions.length} lessons
+                    </p>
+                    <h2>
+                      <a href={`#dashboard/workshop/${u.id}~0`}>{u.title}</a>
+                    </h2>
+                    <p>{u.goal}</p>
+                    <details>
+                      <summary>See the unit sequence</summary>
+                      <ol>
+                        {u.sessions.map((s, i) => (
+                          <li key={s.title}>
+                            <a href={`#dashboard/workshop/${u.id}~${i}`}>
+                              {s.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  </div>
+                  <a
+                    className="plain-link"
+                    href={`#dashboard/workshop/${u.id}~0`}
+                  >
+                    Open unit
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
           {list.length < all.length && (
             <p className="quiet-inline">
               Additional units use the older-learner collection. Content

@@ -353,5 +353,5 @@ test("a reviewed Primer path leads to Reader and updates the dashboard focus", a
   await page
     .getByRole("link", { name: "Back to dashboard", exact: true })
     .click();
-  await expect(page.locator(".desk-course")).toHaveText("Reader");
+  await expect(page.locator(".desk-course")).toContainText("Reader");
 });

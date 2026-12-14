@@ -105,6 +105,7 @@ test("vocabulary placement reaches rare words, saves both response types, and ch
   };
   await seed(page, state);
   await page.goto("/#dashboard/vocabulary");
+  await page.locator(".vocabulary-placement-details > summary").click();
   await page
     .getByRole("button", { name: "Start vocabulary diagnostic" })
     .click();
@@ -201,6 +202,7 @@ test("vocabulary placement reaches rare words, saves both response types, and ch
   ).toBeVisible();
   await page.goto("/#dashboard/vocabulary");
   await page.reload();
+  await page.locator(".vocabulary-placement-details > summary").click();
   await page
     .getByRole("button", { name: "Review vocabulary placement" })
     .click();
@@ -221,6 +223,7 @@ test("a young learner can pause unknown vocabulary and get a foundation set afte
   state.diagnosed = true;
   await seed(page, state);
   await page.goto("/#dashboard/vocabulary");
+  await page.locator(".vocabulary-placement-details > summary").click();
   await page
     .getByRole("button", { name: "Start vocabulary diagnostic" })
     .click();

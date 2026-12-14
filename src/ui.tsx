@@ -9,6 +9,7 @@ export function Button({
   type = "button",
   className = "",
   describedBy,
+  "aria-label": label,
 }: {
   children: ReactNode;
   onClick?: () => void;
@@ -17,6 +18,7 @@ export function Button({
   type?: "button" | "submit";
   className?: string;
   describedBy?: string;
+  "aria-label"?: string;
 }) {
   return (
     <button
@@ -25,6 +27,7 @@ export function Button({
       onClick={onClick}
       disabled={disabled}
       aria-describedby={describedBy}
+      aria-label={label}
     >
       {children}
     </button>

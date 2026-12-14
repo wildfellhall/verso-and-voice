@@ -52,8 +52,12 @@ test("new final choices are book-specific and cannot replace a saved project sna
     const plan = plansFor(books.find((b) => b.id === id))[0],
       final = plan.sessions.at(-2);
     assert.equal(final.activities.length, 3, id);
-    assert.equal(final.activities[1].title, "Creative adaptation", id);
-    assert.equal(final.activities[2].title, "Comparison", id);
+    assert.equal(new Set(final.activities.map((a) => a.title)).size, 3, id);
+    if (options[id])
+      assert.ok(
+        final.activities.every((a) => a.audience),
+        id,
+      );
     assert.equal(final.prompt, final.activities[0].prompt, id);
     for (const a of final.activities) {
       assert.ok(!prompts.has(a.prompt), id);

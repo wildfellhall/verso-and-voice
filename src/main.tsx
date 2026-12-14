@@ -26,3 +26,4 @@ import "./lesson-player.css";
 
 import "./study-tools.css";
 import "./vocabulary-session.css";
+import "./daily-desk.css";

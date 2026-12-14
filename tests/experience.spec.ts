@@ -108,6 +108,8 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
   await page
     .getByRole("button", { name: /Vocabulary Practice and review/ })
     .click();
+  await page.goto("/#dashboard/vocabulary");
+  await page.locator(".word-collection-details > summary").click();
   await page.getByRole("button", { name: /sprout New word/ }).click();
   await advanceTo(page, page.getByLabel("What do you think it means?"));
   await page
@@ -135,6 +137,7 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
     page.getByRole("button", { name: /sprout Review/ }),
   ).toBeVisible();
   await page.reload();
+  await page.locator(".word-collection-details > summary").click();
   await expect(
     page.getByRole("button", { name: /sprout Review/ }),
   ).toBeVisible();
@@ -320,6 +323,7 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     page.getByRole("heading", { name: "An enclosed place changes" }),
   ).toBeVisible();
   await page.getByLabel("Start reading on").fill("2026-12-20");
+  await page.locator(".project-plan-details > summary").click();
   await expect(
     page.getByLabel("Date for Arriving at Misselthwaite", { exact: true }),
   ).toHaveValue("2026-12-23");
@@ -333,7 +337,9 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     })
     .selectOption("1");
   await page.getByRole("button", { name: "Save project & begin" }).click();
-  await expect(page.getByText("Chapters I–VI", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Chapters I–VI", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByText("Session 1 of 7 · Planned for Dec 25", { exact: true }),
   ).toBeVisible();
@@ -348,7 +354,9 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
   await page
     .getByRole("link", { name: "Return to my project", exact: true })
     .click();
-  await expect(page.getByText("Chapters I–VI", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Chapters I–VI", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByText("Session 1 of 7 · Planned for Dec 25", { exact: true }),
   ).toBeVisible();
@@ -658,6 +666,7 @@ test("a guest keeps a passage plan through check-in and uses mobile project navi
     .getByRole("button", { name: /Passage project Selected passage/ })
     .click();
   await page.getByLabel("Start reading on").fill("2026-12-20");
+  await page.locator(".project-plan-details > summary").click();
   await page
     .getByLabel("Date for Read and notice", { exact: true })
     .fill("2026-12-21");
@@ -691,6 +700,7 @@ test("a guest keeps a passage plan through check-in and uses mobile project navi
     .fill("The garden makes Mary curious because it is hidden.");
   await page.getByRole("button", { name: "See my starting place" }).click();
   await page.getByRole("button", { name: "Return to my book plan" }).click();
+  await page.locator(".project-plan-details > summary").click();
   await expect(page.getByLabel("Start reading on")).toHaveValue("2026-12-20");
   await expect(
     page.getByRole("button", { name: /Passage project Selected passage/ }),

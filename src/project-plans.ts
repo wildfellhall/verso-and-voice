@@ -11,7 +11,12 @@ import type {
   Project,
 } from "./types";
 
-type Study = typeof studies.peter & { finalActivities?: PlanActivity[] };
+type Study = Omit<typeof studies.peter, "stages"> & {
+  stages: (Omit<(typeof studies.peter.stages)[number], "projectPreparation"> & {
+    projectPreparation?: string;
+  })[];
+  finalActivities?: PlanActivity[];
+};
 const allStudies: Record<string, Study> = { ...studies, ...balancedStudies };
 const studyFor = (id: string): Study => allStudies[id];
 export function plansFor(book: Book): BookPlan[] {
@@ -66,6 +71,7 @@ export function plansFor(book: Book): BookPlan[] {
     ],
   };
   const sessions: PlanSession[] = study.stages.map((stage) => ({
+    projectPreparation: stage.projectPreparation,
     title: stage.title,
     reading: stage.reading,
     source: book.source,
@@ -87,7 +93,7 @@ export function plansFor(book: Book): BookPlan[] {
       prompt: finalActivities?.[0].prompt ?? study.create,
       day: study.createDay,
       activities: finalActivities ?? [
-        { title: "Develop the curated project", prompt: study.create },
+        { title: study.title, prompt: study.create },
         {
           title: beginningReader
             ? "Explain in your own words"
@@ -173,3 +179,32 @@ export const dateLabel = (value: string) =>
         day: "numeric",
       })
     : "Choose a date";
+
+/** Take a fresh snapshot; never rewrite plans already saved by a learner. */
+export function planWithDirection(
+  plan: BookPlan,
+  direction: number,
+  beginningReader = false,
+): BookPlan {
+  if (plan.mode !== "unit") return plan;
+  const final = plan.sessions.at(-2)!;
+  const chosen = final.activities[direction] ?? final.activities[0];
+  return {
+    ...plan,
+    sessions: plan.sessions.map((session) =>
+      !session.projectPreparation
+        ? session
+        : {
+            ...session,
+            activities: [
+              ...session.activities.slice(0, 2),
+              {
+                title: `Build: ${chosen.title}`,
+                prompt: `${session.projectPreparation} Save this as material for ${chosen.title.toLowerCase()}. ${beginningReader ? "Point to one story detail and tell how it helps your idea. You can write a short caption or describe your drawing." : "Use a precise scene reference, explain your interpretation, and keep an alternative reading in view."}`,
+                audience: chosen.audience,
+              },
+            ],
+          },
+    ),
+  };
+}

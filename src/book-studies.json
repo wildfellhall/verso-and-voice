@@ -12,14 +12,16 @@
         "reading": "Opening through Peter’s first encounter with Mr. McGregor",
         "prompt": "How do Peter and his siblings respond differently to their mother’s warning?",
         "creative": "Draw two routes from the sand-bank and explain the choices behind them.",
-        "day": 0
+        "day": 0,
+        "projectPreparation": "Mark Peter’s route from home to the garden. Separate what his mother warns him about from what he experiences."
       },
       {
         "title": "Finding a way home",
         "reading": "Finish the story",
         "prompt": "Which actions help Peter escape, and which make his situation harder?",
         "creative": "Write a short conversation in which Peter explains one mistake and one resourceful choice.",
-        "day": 1
+        "day": 1,
+        "projectPreparation": "Choose two turns in the escape. Show what Peter does himself and what another creature or chance contributes."
       }
     ],
     "createDay": 3,
@@ -38,28 +40,32 @@
         "reading": "Chapters I–III",
         "prompt": "How do changes in Alice’s body affect her confidence about who she is?",
         "creative": "Annotate a size-change chart with Alice’s questions about herself.",
-        "day": 2
+        "day": 2,
+        "projectPreparation": "Record a rule or claim Alice encounters and her response. Keep her uncertainty visible."
       },
       {
         "title": "Unsteady language",
         "reading": "Chapters IV–VI",
         "prompt": "How do the Caterpillar and the Cheshire Cat make Alice defend her assumptions?",
         "creative": "Write a dialogue in which Alice challenges one answer she receives.",
-        "day": 5
+        "day": 5,
+        "projectPreparation": "Choose an exchange in which a word changes meaning or a speaker changes the terms. Explain who gains control."
       },
       {
         "title": "Rules at play",
         "reading": "Chapters VII–IX",
         "prompt": "Who controls the rules at tea and croquet, and what makes those rules hard to follow?",
         "creative": "Design a rule sheet with notes showing whose interests each rule serves.",
-        "day": 8
+        "day": 8,
+        "projectPreparation": "Collect a tea-party or croquet rule and the consequence of questioning it. Try a competing explanation of its purpose."
       },
       {
         "title": "Judging evidence",
         "reading": "Chapters X–XII",
         "prompt": "How does Alice’s response to the trial compare with her earlier obedience?",
         "creative": "Write a closing argument that distinguishes evidence from the court’s assertions.",
-        "day": 11
+        "day": 11,
+        "projectPreparation": "Test an earlier claim against the trial. Identify an objection Alice can make now, and a detail that complicates a simple account of growing confidence."
       }
     ],
     "createDay": 13,
@@ -118,35 +124,40 @@
         "reading": "Chapters I–VI",
         "prompt": "How does the narrator encourage and complicate our first judgment of Mary?",
         "creative": "Write a first-impression note, marking where the narrator supplies judgment rather than action.",
-        "day": 3
+        "day": 3,
+        "projectPreparation": "Record who can enter rooms or obtain answers at Misselthwaite. Mark what Mary knows and what she guesses."
       },
       {
         "title": "Finding an entrance",
         "reading": "Chapters VII–XII",
         "prompt": "How do the robin, key, and hidden door change Mary’s attention to her surroundings?",
         "creative": "Create a discovery map linking each object to a change in Mary’s behavior.",
-        "day": 6
+        "day": 6,
+        "projectPreparation": "Pair a change in the garden with a change in Mary’s attention. Distinguish observation from symbolism."
       },
       {
         "title": "Meeting Colin",
         "reading": "Chapters XIII–XVIII",
         "prompt": "How do Mary and Colin use anger, secrecy, and conversation differently?",
         "creative": "Write two versions of the same encounter, noting what each child understands.",
-        "day": 10
+        "day": 10,
+        "projectPreparation": "Compare what Colin says about himself with what Mary can observe. Identify whose account you are relying on."
       },
       {
         "title": "Working together",
         "reading": "Chapters XIX–XXIII",
         "prompt": "What kinds of work and companionship contribute to change in the garden?",
         "creative": "Make an evidence chart separating physical work, friendship, and the characters’ explanations.",
-        "day": 14
+        "day": 14,
+        "projectPreparation": "Collect a detail about shared work and one about the novel’s explanation of change. Do not treat its claims about recovery as medical evidence."
       },
       {
         "title": "The return",
         "reading": "Chapters XXIV–XXVII",
         "prompt": "What does Mr. Craven’s return resolve, and what assumptions remain open to criticism?",
         "creative": "Write an afterword that honors growth while questioning one limitation in the ending.",
-        "day": 18
+        "day": 18,
+        "projectPreparation": "Return to an early scene of exclusion. Explain what the ending changes and what your project still needs to question."
       }
     ],
     "createDay": 21,
@@ -212,35 +223,40 @@
         "reading": "Letters I–IV; Chapters I–V",
         "prompt": "How do Walton and Victor each describe ambition before its costs become clear?",
         "creative": "Create paired application letters for their enterprises, annotating omissions.",
-        "day": 3
+        "day": 3,
+        "projectPreparation": "Start a chain of narrators from Walton to Victor. Compare what each wants and what each claims to know."
       },
       {
         "title": "Consequences and testimony",
         "reading": "Chapters VI–X",
         "prompt": "What does Victor know that others do not, and what responsibilities follow?",
         "creative": "Write an evidence timeline with a second column for facts Victor withholds.",
-        "day": 8
+        "day": 8,
+        "projectPreparation": "Select testimony surrounding a consequence of Victor’s work. Separate a witnessed act from an inference about responsibility."
       },
       {
         "title": "The creature’s education",
         "reading": "Chapters XI–XVI",
         "prompt": "How do observation, language, and rejection shape the creature’s account of himself?",
         "creative": "Make a learning notebook separating what the creature observes from what he concludes.",
-        "day": 13
+        "day": 13,
+        "projectPreparation": "Trace how the creature says he learns from the cottagers. Identify evidence offered to corroborate his narrative and a limit to it."
       },
       {
         "title": "Promises and retaliation",
         "reading": "Chapters XVII–XXI",
         "prompt": "How do the two speakers frame their obligations during the demand for a companion?",
         "creative": "Write a mediated exchange that identifies incompatible claims without endorsing violence.",
-        "day": 18
+        "day": 18,
+        "projectPreparation": "Compare a promise with its later interpretation. Explain how incompatible accounts of obligation drive a consequence."
       },
       {
         "title": "The frame returns",
         "reading": "Chapters XXII–XXIV and Walton’s concluding letters",
         "prompt": "How does the return to Walton change the way we judge Victor’s story?",
         "creative": "Write a decision memo for Walton using both the crew’s needs and Victor’s example.",
-        "day": 23
+        "day": 23,
+        "projectPreparation": "Use Walton’s final account to test a claim from the opening. Preserve an uncertainty that the ending does not resolve."
       }
     ],
     "createDay": 26,
@@ -259,21 +275,24 @@
         "reading": "The Crow and the Pitcher",
         "prompt": "What makes the crow’s solution a change of method rather than simply more effort?",
         "creative": "Make a sequence diagram and explain why each step changes the water level.",
-        "day": 0
+        "day": 0,
+        "projectPreparation": "Record what prevents the crow from drinking and how the stones change the problem."
       },
       {
         "title": "An uneven contest",
         "reading": "The Hare and the Tortoise",
         "prompt": "Does the outcome depend more on the tortoise’s persistence or the hare’s choice?",
         "creative": "Stage a post-race interview that gives each animal a defensible account.",
-        "day": 2
+        "day": 2,
+        "projectPreparation": "Compare the tortoise’s repeated action with the hare’s decision. Does the crow’s solution teach the same lesson?"
       },
       {
         "title": "Unexpected help",
         "reading": "The Lion and the Mouse",
         "prompt": "How does the story change the meaning of strength?",
         "creative": "Draw a two-panel reversal, with captions grounded in the animals’ actions.",
-        "day": 4
+        "day": 4,
+        "projectPreparation": "Explain why the mouse can do what the lion cannot. Revise advice that did not fit all three fables."
       }
     ],
     "createDay": 6,
@@ -504,35 +523,40 @@
         "reading": "Chapters I–VIII",
         "prompt": "How do Anne and Marilla interpret the same arrival differently?",
         "creative": "Write two arrival records using details each would notice.",
-        "day": 4
+        "day": 4,
+        "projectPreparation": "Pair one Avonlea place with Anne’s description. Record a judgment made about her before she can explain herself."
       },
       {
         "title": "Belonging and mistakes",
         "reading": "Chapters IX–XVI",
         "prompt": "How does Anne’s wish to belong influence both friendships and mishaps?",
         "creative": "Create a cause-and-consequence map for one misunderstanding.",
-        "day": 8
+        "day": 8,
+        "projectPreparation": "Keep both sides of a misunderstanding: what Anne means and what someone else believes. Mark the evidence available then."
       },
       {
         "title": "Making room for others",
         "reading": "Chapters XVII–XXIV",
         "prompt": "When does Anne’s imagination support practical care for someone else?",
         "creative": "Write a scene note contrasting dramatic language with useful action.",
-        "day": 12
+        "day": 12,
+        "projectPreparation": "Find a moment in which Anne responds to another person’s needs. Test a judgment from your earlier notes."
       },
       {
         "title": "Ambition and rivalry",
         "reading": "Chapters XXV–XXXII",
         "prompt": "How does rivalry with Gilbert shape Anne’s choices?",
         "creative": "Write a debate between the benefits and costs of competition.",
-        "day": 17
+        "day": 17,
+        "projectPreparation": "Compare Anne’s ambitions with another character’s expectations. Choose a detail that complicates the contrast."
       },
       {
         "title": "A changed future",
         "reading": "Chapters XXXIII–XXXVIII",
         "prompt": "What makes Anne’s final decision a revision of ambition rather than its simple disappearance?",
         "creative": "Compare an early imagined future with her chosen next step.",
-        "day": 22
+        "day": 22,
+        "projectPreparation": "Revise one early caption or judgment in light of Anne’s later decision. Explain what stayed different between Anne and Marilla."
       }
     ],
     "createDay": 25,
@@ -744,35 +768,40 @@
         "reading": "Chapters 1–12",
         "prompt": "How do conversation and social position shape judgments before characters know one another well?",
         "creative": "Create a first-impressions ledger with evidence and unanswered questions.",
-        "day": 5
+        "day": 5,
+        "projectPreparation": "Save an early judgment about Darcy with the evidence then available. Write an alternative explanation before reading on."
       },
       {
         "title": "Offers and expectations",
         "reading": "Chapters 13–24",
         "prompt": "How do Collins’s proposal and Charlotte’s decision expose different ideas about security?",
         "creative": "Write a dialogue in which Charlotte explains a value Elizabeth initially overlooks.",
-        "day": 11
+        "day": 11,
+        "projectPreparation": "Record how money, reputation, or expectation shapes an offer or response. Identify a claim Elizabeth accepts about Wickham."
       },
       {
         "title": "A proposal and a letter",
         "reading": "Chapters 25–36",
         "prompt": "What changes when Elizabeth must reread her own earlier judgments?",
         "creative": "Annotate three claims in Darcy’s letter with reasons to examine rather than instantly accept them.",
-        "day": 17
+        "day": 17,
+        "projectPreparation": "Separate the claims in Darcy’s letter from Elizabeth’s response to them. Identify one claim requiring evidence beyond the letter."
       },
       {
         "title": "New settings, new evidence",
         "reading": "Chapters 37–48",
         "prompt": "How does Pemberley alter Elizabeth’s information without proving every claim about Darcy?",
         "creative": "Design a guidebook page separating objects, testimony, and inference.",
-        "day": 23
+        "day": 23,
+        "projectPreparation": "Compare a changed setting or observed action with an earlier report. Revise a judgment without discarding the original evidence trail."
       },
       {
         "title": "Consequences and reconsideration",
         "reading": "Chapters 49–61",
         "prompt": "What kinds of change make the final relationships possible?",
         "creative": "Write an afterword that identifies both learning and remaining social constraints.",
-        "day": 29
+        "day": 29,
+        "projectPreparation": "Test your proposed turning point against later consequences. Identify both a correction Elizabeth makes and a remaining pressure on her choices."
       }
     ],
     "createDay": 32,
@@ -2129,35 +2158,40 @@
         "reading": "Act I",
         "prompt": "What would count as sufficient evidence for the ghost’s accusation?",
         "creative": "Write an evidence protocol that acknowledges emotional pressure.",
-        "day": 3
+        "day": 3,
+        "projectPreparation": "Log the Ghost’s claim and who witnesses what. Separate the audience’s access from Hamlet’s certainty."
       },
       {
         "title": "Observing performances",
         "reading": "Act II",
         "prompt": "How does spying affect what characters believe they are observing?",
         "creative": "Stage one encounter with notes about its hidden audience.",
-        "day": 6
+        "day": 6,
+        "projectPreparation": "Collect an example of watching or performing. Explain what the observer can infer and what remains hidden."
       },
       {
         "title": "Testing and acting",
         "reading": "Act III",
         "prompt": "How does the play-within-a-play change evidence without removing uncertainty?",
         "creative": "Create a performance record distinguishing a reaction from proof of every inference.",
-        "day": 9
+        "day": 9,
+        "projectPreparation": "Track who sees Claudius’s reaction and what they conclude. Compare that inference with a later action taken on incomplete knowledge."
       },
       {
         "title": "Consequences beyond Hamlet",
         "reading": "Act IV",
         "prompt": "How do Ophelia and Laertes expose costs that Hamlet’s perspective can obscure?",
         "creative": "Write a scene commentary centered on a character’s constrained choices.",
-        "day": 12
+        "day": 12,
+        "projectPreparation": "Trace a consequence beyond Hamlet’s control. Note which parts Horatio could later report firsthand."
       },
       {
         "title": "An ending and a witness",
         "reading": "Act V",
         "prompt": "What responsibilities does Horatio inherit as a survivor and teller?",
         "creative": "Write an account for a new audience that marks what Horatio could not have witnessed.",
-        "day": 15
+        "day": 15,
+        "projectPreparation": "Use the final request to Horatio to test the account your project is building. Mark a gap that an audience might know more about than its narrator."
       }
     ],
     "createDay": 18,
@@ -3449,28 +3483,32 @@
         "reading": "Part I, Chapters I–VIII, A Voyage to Lilliput",
         "prompt": "How do the rope dances and disputes over eggs connect trivial distinctions to serious power? Explain how Gulliver’s tone affects the criticism.",
         "creative": "Create an annotated exhibit on appointment to office, distinguishing official merit from service to the emperor.",
-        "day": 6
+        "day": 6,
+        "projectPreparation": "Record the rope-dancing appointments and Gulliver’s reaction. Distinguish the court’s measure of worth from the reader’s possible judgment."
       },
       {
         "title": "Becoming the small observer",
         "reading": "Part II, Chapters I–VIII, A Voyage to Brobdingnag",
         "prompt": "How does the reversal of scale change who is entitled to judge? Compare Gulliver’s account of Europe with the king’s response and the gunpowder offer.",
         "creative": "Write paired commentaries on the same exchange, identifying what each speaker assumes about civilization.",
-        "day": 12
+        "day": 12,
+        "projectPreparation": "Pair a Brobdingnag encounter with a Lilliput one. Explain how Gulliver’s changed size or audience affects his claim to authority."
       },
       {
         "title": "Knowledge and institutions",
         "reading": "Part III, Chapters I–XI, Laputa and the later islands",
         "prompt": "How do the Academy of Lagado and other encounters test the usefulness and authority of specialized knowledge? Avoid assuming every unusual inquiry is useless.",
         "creative": "Design a critical report on one experiment, separating its stated goal, method, and consequences.",
-        "day": 18
+        "day": 18,
+        "projectPreparation": "Choose an institution or experiment and separate its stated aim from its narrated effects. Test whether Gulliver notices the gap you notice."
       },
       {
         "title": "A divided idea of humanity",
         "reading": "Part IV, Chapters I–XII, the Houyhnhnms",
         "prompt": "How does Gulliver’s admiration rely on dehumanizing distinctions? What does his return home reveal about the costs of his adopted viewpoint?",
         "creative": "Write a closing dialogue in which an attentive reader challenges Gulliver using a detail from his own account.",
-        "day": 24
+        "day": 24,
+        "projectPreparation": "Compare Gulliver’s judgments here with his behavior at home. Select a passage that challenges the authority you granted him earlier."
       }
     ],
     "createDay": 28,
@@ -4448,35 +4486,40 @@
         "reading": "Book I",
         "prompt": "How do the accounts of justice offered by Cephalus, Polemarchus, and Thrasymachus differ? What does Socrates’s questioning reveal about their limits?",
         "creative": "Create a definition map in which every arrow names an objection rather than merely joining two terms.",
-        "day": 5
+        "day": 5,
+        "projectPreparation": "Choose a proposed definition of justice and the objection that tests it. Keep the speakers’ positions distinct."
       },
       {
         "title": "Justice without reputation",
         "reading": "Book II",
         "prompt": "How do Glaucon’s challenge and the ring story test whether justice is valuable in itself? Explain why a thought experiment can clarify a question without proving an answer.",
         "creative": "Write a response to the ring experiment that identifies one assumption you accept and one you question.",
-        "day": 10
+        "day": 10,
+        "projectPreparation": "Set out the challenge to justice apart from reputation. State what a successful answer would have to establish."
       },
       {
         "title": "A city and a soul",
         "reading": "Book IV",
         "prompt": "What does the comparison between the city and the individual make visible, and where might it conceal a difference? Examine the challenge about the guardians’ happiness.",
         "creative": "Draw two annotated models with a note on one point where the analogy may fail.",
-        "day": 15
+        "day": 15,
+        "projectPreparation": "Map one step from the city to the soul. Identify an assumption needed for the comparison to work."
       },
       {
         "title": "Education and return",
         "reading": "Book VII",
         "prompt": "Why must the person who leaves the cave return? Compare knowing something with being entitled or obliged to govern.",
         "creative": "Storyboard the return to the cave, adding captions that separate knowledge, persuasion, and coercion.",
-        "day": 20
+        "day": 20,
+        "projectPreparation": "Separate the cave’s images from the claims they support. Formulate an objection about ascent or return that the analogy does not automatically settle."
       },
       {
         "title": "Changing regimes",
         "reading": "Books VIII–IX",
         "prompt": "How does the dialogue connect forms of rule with kinds of desire? Test one proposed transition rather than accepting the sequence as inevitable history.",
         "creative": "Create a critical diagram of one transition, marking its premises and a plausible objection.",
-        "day": 27
+        "day": 27,
+        "projectPreparation": "Trace a proposed regime change and its personal analogue. Test whether your earlier objection becomes stronger or weaker."
       }
     ],
     "createDay": 31,
@@ -4723,35 +4766,40 @@
         "reading": "Chapter I, Of Our Spiritual Strivings",
         "prompt": "How do the veil and double-consciousness shape the account of citizenship and self-understanding? What does the passage refuse to reduce to a single identity?",
         "creative": "Create a visual annotation of the metaphors with a commentary on their limits; no personal disclosure is required.",
-        "day": 3
+        "day": 3,
+        "projectPreparation": "Explain what the veil metaphor lets a reader perceive. Preserve the distinction between Du Bois’s language and your interpretation."
       },
       {
         "title": "A public disagreement",
         "reading": "Chapter III, Of Mr. Booker T. Washington and Others",
         "prompt": "How does Du Bois frame his disagreement with Washington? Separate the account of Washington’s position from Du Bois’s critique and ask what further evidence an assessment would need.",
         "creative": "Write a source-aware comparison that identifies where only one participant’s account is available in this chapter.",
-        "day": 6
+        "day": 6,
+        "projectPreparation": "Identify a concession and a criticism in the account of Washington. Mark reported positions as reported rather than independently verified."
       },
       {
         "title": "What progress measures",
         "reading": "Chapter IV, Of the Meaning of Progress, and Chapter VI, Of the Training of Black Men",
         "prompt": "How do a narrated teaching experience and an argument about education develop different measures of progress?",
         "creative": "Make a two-part portfolio entry connecting a concrete detail from IV with a claim from VI.",
-        "day": 10
+        "day": 10,
+        "projectPreparation": "Pair a narrated school experience in IV with an educational argument in VI. Identify a tension that your project must retain."
       },
       {
         "title": "The two Johns",
         "reading": "Chapter XIII, Of the Coming of John",
         "prompt": "How does the parallel naming organize the story’s account of education, race, and constrained possibility? Attend to the ending’s violence without reenacting it.",
         "creative": "Create a parallel timeline with commentary on opportunities and barriers, distinguishing narration from inference.",
-        "day": 14
+        "day": 14,
+        "projectPreparation": "Trace the two Johns’ differing possibilities. Explain how a scene changes or complicates the earlier educational argument."
       },
       {
         "title": "Song as an archive",
         "reading": "Chapter XIV, Of the Sorrow Songs",
         "prompt": "How does the closing chapter treat music as historical testimony and art? Revisit an earlier chapter’s musical frame and explain a connection without reducing the songs to evidence alone.",
         "creative": "Write a curator’s note that connects song, memory, and a question left open by the book.",
-        "day": 18
+        "day": 18,
+        "projectPreparation": "Examine how Du Bois presents song as historical testimony. Reconsider what an argument-only version of your project would omit."
       }
     ],
     "createDay": 22,
@@ -4770,56 +4818,64 @@
         "reading": "Volume I, Chapters I–VI",
         "prompt": "How do landscape, St. Aubert’s guidance, and the journey shape Emily’s habits of feeling and observation? Identify a moment when certainty becomes difficult.",
         "creative": "Draw a reading map of the journey with separate marks for what Emily sees and what she cannot yet know.",
-        "day": 7
+        "day": 7,
+        "projectPreparation": "Record a landscape detail and Emily’s response. Keep description, interpretation, and your own reaction separate."
       },
       {
         "title": "Loss and guardianship",
         "reading": "Volume I, Chapters VII–XIII",
         "prompt": "How do grief and dependence alter Emily’s freedom to choose? Compare the language of care with the exercise of authority around her.",
         "creative": "Create a correspondence file distinguishing advice, command, and a choice Emily attempts to make.",
-        "day": 14
+        "day": 14,
+        "projectPreparation": "Track how loss changes who can make decisions for Emily. Preserve a question the narration has not yet answered."
       },
       {
         "title": "From travel to enclosure",
         "reading": "Volume II, Chapters I–VI",
         "prompt": "How do the move to Italy and the approach to Udolpho transform the meaning of a landscape? Compare an opening view with the castle’s description.",
         "creative": "Design paired views of a place seen from outside and from confinement, annotating how perspective changes its meaning.",
-        "day": 23
+        "day": 23,
+        "projectPreparation": "Choose a threshold, distant sight, or sound on the approach to Udolpho. Log what is visible and what Emily anticipates."
       },
       {
         "title": "Stories beyond Emily’s view",
         "reading": "Volume II, Chapters VII–XII",
         "prompt": "What happens when the narration follows Morano or Valancourt while Emily remains constrained? Explain a difference between what she knows and what the reader knows.",
         "creative": "Create a split timeline that keeps Emily’s knowledge separate from information supplied elsewhere in the narrative.",
-        "day": 32
+        "day": 32,
+        "projectPreparation": "Mark information supplied by a report or a scene beyond Emily’s immediate view. Specify who knows it at this point."
       },
       {
         "title": "Access and control",
         "reading": "Volume III, Chapters I–VI",
         "prompt": "How do rooms, messages, companions, and movement affect Emily’s ability to investigate? Connect an uncertainty to the person who controls access.",
         "creative": "Make an evidence trail with labels for observation, report, inference, and obstruction; explain one point where action cannot wait for certainty.",
-        "day": 41
+        "day": 41,
+        "projectPreparation": "Trace how an order, locked space, or withheld information restricts Emily. Distinguish uncertainty from a demonstrable restriction."
       },
       {
         "title": "Another place to interpret",
         "reading": "Volume III, Chapters VII–XIII",
         "prompt": "How does the move beyond Udolpho alter the pattern of mystery and observation? Compare the newly introduced households and histories with the earlier castle.",
         "creative": "Write a comparative guide to two houses that shows how apparent safety can coexist with incomplete knowledge.",
-        "day": 50
+        "day": 50,
+        "projectPreparation": "Compare a detail at Château-le-Blanc with one from Udolpho. Test whether a similar atmosphere warrants the same conclusion."
       },
       {
         "title": "Claims and credibility",
         "reading": "Volume IV, Chapters I–X",
         "prompt": "How do reports about Valancourt, unexplained events at Château-le-Blanc, and Emily’s property claims require different kinds of evidence?",
         "creative": "Create three case notes that distinguish personal testimony, material evidence, and a legal claim.",
-        "day": 60
+        "day": 60,
+        "projectPreparation": "Place two accounts beside each other. Decide what corroborates a claim and what merely repeats it."
       },
       {
         "title": "Explanations and returns",
         "reading": "Volume IV, Chapters XI–XIX",
         "prompt": "How do the later explanations change the meaning of earlier terrors without making every danger imaginary? Compare the return to La Vallée with its opening description.",
         "creative": "Write a revised atlas entry that places an early inference beside a later explanation and identifies what remains emotionally or ethically significant.",
-        "day": 70
+        "day": 70,
+        "projectPreparation": "Return to an early inference after the explanations. Show what changes and what material threat an explanation cannot erase."
       }
     ],
     "createDay": 75,

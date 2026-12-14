@@ -210,6 +210,7 @@ test("specific ideas interests persist and theme discovery reveals satire, philo
     page.locator(".interest-categories button.interest"),
   ).toHaveCount(54);
   await page.goto("/#library");
+  await page.locator(".library-refine > summary").click();
   await page
     .getByRole("button", { name: "Satire & irony", exact: true })
     .click();

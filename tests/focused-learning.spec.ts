@@ -83,6 +83,7 @@ test("word slides separate inference, connections, meaning, usage, and scheduled
 }) => {
   await setup(page);
   await page.goto("/#dashboard/vocabulary");
+  await page.locator(".word-collection-details > summary").click();
   await page.getByRole("button", { name: "Explore more words" }).click();
   await expect(page.locator(".word-card")).toHaveCount(24);
   await page.getByRole("button", { name: /Show more words/ }).click();
@@ -176,6 +177,7 @@ test("vocabulary history and individual drafts remain available beside the sessi
 }) => {
   await setup(page);
   await page.goto("/#dashboard/vocabulary");
+  await page.locator(".vocabulary-placement-details > summary").click();
   await page
     .getByRole("button", { name: "Start vocabulary diagnostic", exact: true })
     .click();
@@ -200,7 +202,7 @@ test("vocabulary history and individual drafts remain available beside the sessi
     .click();
   await expect(
     page.getByRole("button", {
-      name: "Plan a vocabulary session",
+      name: "Begin session",
       exact: true,
     }),
   ).toBeVisible();

@@ -28,6 +28,7 @@ import {
 import Navigation from "./Navigation";
 import { parseRoute, routeHref, type Route } from "./routes";
 import Dashboard from "./Dashboard";
+import { reconcileDailyPlan } from "./daily-plan";
 import InterestPicker from "./InterestPicker";
 import { Curriculum, StageWorkspace } from "./Learning";
 import { stages } from "./curriculum";
@@ -103,7 +104,8 @@ export default function App() {
     [notice, setNotice] = useState(""),
     [storageError, setStorageError] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
-  const update = (fn: (s: State) => State) => setState(fn);
+  const update = (fn: (s: State) => State) =>
+    setState((s) => reconcileDailyPlan(fn(s)));
   const go = (view: View, id?: string) => {
     location.hash = routeHref(view, id);
   };
@@ -209,12 +211,7 @@ export default function App() {
         );
       case "dashboard":
         return (
-          <Dashboard
-            state={state}
-            go={go}
-            start={start}
-            lessonStart={lessonStart}
-          />
+          <Dashboard state={state} go={go} start={start} update={update} />
         );
       case "courses":
         return (
@@ -1172,7 +1169,12 @@ function Vocabulary({
   notify: (s: string) => void;
 }) {
   const active = id;
-  const setActive = (id: string | null) => go("vocabulary", id ?? undefined);
+  const [wordCollectionOpen, setWordCollectionOpen] = useState(false);
+  const [placementOpen, setPlacementOpen] = useState(false);
+  const setActive = (id: string | null) => {
+    if (!id) setWordCollectionOpen(true);
+    go("vocabulary", id ?? undefined);
+  };
   const [expanded, setExpanded] = useState(false);
   const placing = id === "placement";
   const [bandFilter, setBandFilter] = useState("all");
@@ -1196,6 +1198,8 @@ function Vocabulary({
         state={state}
         update={update}
         close={() => {
+          setWordCollectionOpen(!!state.vocabularyPlacement?.complete);
+          setPlacementOpen(!state.vocabularyPlacement?.complete);
           go("vocabulary");
         }}
       />
@@ -1253,142 +1257,162 @@ function Vocabulary({
               <Arrow />
             </Button>
           </section>
-          <section className="vocabulary-placement-intro">
-            <div>
-              <p className="eyebrow">Your starting point</p>
-              <h2>
-                {state.vocabularyPlacement?.complete
-                  ? vocabularyBands[state.vocabularyPlacement.band ?? 0]
-                  : "Find your starting words"}
-              </h2>
-              <p>
-                {state.vocabularyPlacement?.complete
-                  ? "Your placement shapes this collection. Missed words and scheduled reviews stay in view."
-                  : "From familiar words to rare literary language: try adaptive context questions, then explain three words in your own way. Save and return at any time."}
-              </p>
-            </div>
-            <Button
-              onClick={() => {
-                if (!state.vocabularyPlacement)
-                  update((s) => ({
-                    ...s,
-                    vocabularyPlacement: { answers: [], writing: {} },
-                  }));
-                go("vocabulary", "placement");
-              }}
-            >
+          <details
+            className="overview-disclosure vocabulary-placement-details"
+            open={placementOpen}
+            onToggle={(e) => setPlacementOpen(e.currentTarget.open)}
+          >
+            <summary>
+              Vocabulary placement
               {state.vocabularyPlacement?.complete
-                ? "Review vocabulary placement"
-                : state.vocabularyPlacement
-                  ? "Continue vocabulary diagnostic"
-                  : "Start vocabulary diagnostic"}
-            </Button>
-          </section>
-          <div className="section-heading spaced">
-            <h2>Your word collection</h2>
-            <button
-              className="plain-link"
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? "Show my starting set" : "Explore more words"}
-            </button>
-          </div>
-          {expanded && (
-            <div className="word-filters">
-              <label>
-                Find a word
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setShown(24);
-                  }}
-                  placeholder="Word or meaning"
-                />
-              </label>
-              <label>
-                Explore a subject
-                <select
-                  value={topic}
-                  onChange={(e) => {
-                    setTopic(e.target.value);
-                    setShown(24);
-                  }}
-                >
-                  <option value="all">All subjects</option>
-                  <option value="Literary description">
-                    Literary description
-                  </option>
-                  <option value="Everyday">Everyday</option>
-                  <option value="Academic">Academic</option>
-                  <option value="Philosophy">Philosophy</option>
-                  <option value="Rhetoric">Rhetoric</option>
-                </select>
-              </label>
-              <label className="word-band-filter">
-                Explore a word collection
-                <select
-                  value={bandFilter}
-                  onChange={(e) => {
-                    setBandFilter(e.target.value);
-                    setShown(24);
-                  }}
-                >
-                  <option value="all">All {words.length} words</option>
-                  {vocabularyBands.map((label, i) => (
-                    <option key={label} value={i}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          )}
-          {expanded && (
-            <p className="word-result-count" role="status">
-              {list.length} words found
-            </p>
-          )}
-          <p className="muted">
-            Open a word for individual study, or practice a set in a timed
-            session above.
-          </p>
-          <div className="word-grid">
-            {list.slice(0, shown).map((w) => (
-              <button
-                className="word-card"
-                key={w.id}
-                onClick={() => setActive(w.id)}
+                ? " · Review your starting point"
+                : " · Find your starting words"}
+            </summary>
+            <section className="vocabulary-placement-intro">
+              <div>
+                <p className="eyebrow">Your starting point</p>
+                <h2>
+                  {state.vocabularyPlacement?.complete
+                    ? vocabularyBands[state.vocabularyPlacement.band ?? 0]
+                    : "Find your starting words"}
+                </h2>
+                <p>
+                  {state.vocabularyPlacement?.complete
+                    ? "Your placement shapes this collection. Missed words and scheduled reviews stay in view."
+                    : "From familiar words to rare literary language: try adaptive context questions, then explain three words in your own way. Save and return at any time."}
+                </p>
+              </div>
+              <Button
+                onClick={() => {
+                  if (!state.vocabularyPlacement)
+                    update((s) => ({
+                      ...s,
+                      vocabularyPlacement: { answers: [], writing: {} },
+                    }));
+                  go("vocabulary", "placement");
+                }}
               >
-                <h3>{w.word}</h3>
-                <span>
-                  {!state.words[w.id]
-                    ? "New word"
-                    : state.words[w.id].due <= dateKey()
-                      ? "Ready to revisit"
-                      : `Review ${dateLabel(state.words[w.id].due)}`}
-                </span>
-                <Arrow />
+                {state.vocabularyPlacement?.complete
+                  ? "Review vocabulary placement"
+                  : state.vocabularyPlacement
+                    ? "Continue vocabulary diagnostic"
+                    : "Start vocabulary diagnostic"}
+              </Button>
+            </section>
+          </details>
+          <details
+            className="overview-disclosure word-collection-details"
+            open={wordCollectionOpen}
+            onToggle={(e) => setWordCollectionOpen(e.currentTarget.open)}
+          >
+            <summary>Your word collection · {words.length} words</summary>
+            <div className="section-heading spaced">
+              <h2>Individual word studies</h2>
+              <button
+                className="plain-link"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? "Show my starting set" : "Explore more words"}
               </button>
-            ))}
-          </div>
-          {list.length > shown && (
-            <Button secondary onClick={() => setShown((n) => n + 24)}>
-              Show more words ({list.length - shown} remaining)
-            </Button>
-          )}
-          {expanded && !list.length && (
-            <p>
-              No words match these filters. Try a different word, subject, or
-              collection.
+            </div>
+            {expanded && (
+              <div className="word-filters">
+                <label>
+                  Find a word
+                  <input
+                    type="search"
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setShown(24);
+                    }}
+                    placeholder="Word or meaning"
+                  />
+                </label>
+                <label>
+                  Explore a subject
+                  <select
+                    value={topic}
+                    onChange={(e) => {
+                      setTopic(e.target.value);
+                      setShown(24);
+                    }}
+                  >
+                    <option value="all">All subjects</option>
+                    <option value="Literary description">
+                      Literary description
+                    </option>
+                    <option value="Everyday">Everyday</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Rhetoric">Rhetoric</option>
+                  </select>
+                </label>
+                <label className="word-band-filter">
+                  Explore a word collection
+                  <select
+                    value={bandFilter}
+                    onChange={(e) => {
+                      setBandFilter(e.target.value);
+                      setShown(24);
+                    }}
+                  >
+                    <option value="all">All {words.length} words</option>
+                    {vocabularyBands.map((label, i) => (
+                      <option key={label} value={i}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            )}
+            {expanded && (
+              <p className="word-result-count" role="status">
+                {list.length} words found
+              </p>
+            )}
+            <p className="muted">
+              Open a word for individual study, or practice a set in a timed
+              session above.
             </p>
-          )}
-          <p className="muted small">
-            {words.length} words across seven editorial collections. Your
-            diagnostic suggests a starting set; you can explore any collection.
-            Reviews follow your recall rating and do not certify mastery.
-          </p>
+            <div className="word-grid">
+              {list.slice(0, shown).map((w) => (
+                <button
+                  className="word-card"
+                  key={w.id}
+                  onClick={() => setActive(w.id)}
+                >
+                  <h3>{w.word}</h3>
+                  <span>
+                    {!state.words[w.id]
+                      ? "New word"
+                      : state.words[w.id].due <= dateKey()
+                        ? "Ready to revisit"
+                        : `Review ${dateLabel(state.words[w.id].due)}`}
+                  </span>
+                  <Arrow />
+                </button>
+              ))}
+            </div>
+            {list.length > shown && (
+              <Button secondary onClick={() => setShown((n) => n + 24)}>
+                Show more words ({list.length - shown} remaining)
+              </Button>
+            )}
+            {expanded && !list.length && (
+              <p>
+                No words match these filters. Try a different word, subject, or
+                collection.
+              </p>
+            )}
+            <p className="muted small">
+              {words.length} words across seven editorial collections. Your
+              diagnostic suggests a starting set; you can explore any
+              collection. Reviews follow your recall rating and do not certify
+              mastery.
+            </p>
+          </details>
         </>
       )}
     </>

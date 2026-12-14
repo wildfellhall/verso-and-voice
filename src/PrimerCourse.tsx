@@ -67,42 +67,47 @@ export function PrimerCourse({ state, update, go, start }: Props) {
           their own review; XP records participation.
         </p>
       </div>
-      {[...new Set(primerLessons.map((l) => l.section))].map((section, i) => (
-        <section className="course-unit-group" key={section}>
-          <div className="course-section-heading">
-            <span>{String(i + 1).padStart(2, "0")}</span>
-            <h2>{section}</h2>
-          </div>
-          <ol className="course-lesson-list">
-            {primerLessons
-              .filter((l) => l.section === section)
-              .map((l) => {
-                const draft = state.primerWork?.[l.id];
-                return (
-                  <li key={l.id}>
-                    <a href={`#dashboard/lesson/${l.id}`}>
-                      <span className="course-ordinal">{l.id.slice(2)}</span>
-                      <span>
-                        <strong>{l.title}</strong>
-                        <small>{l.focus}</small>
-                      </span>
-                      <span className="course-status">
-                        {draft?.completed
-                          ? primerReady(l.id, draft)
-                            ? "Revisit"
-                            : "Practice again"
-                          : l.id === next.lesson.id
-                            ? "Up next"
-                            : "Explore"}
-                        <Arrow />
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-          </ol>
-        </section>
-      ))}
+      <details className="overview-disclosure">
+        <summary>
+          Explore the lesson map · {primerLessons.length} lessons
+        </summary>
+        {[...new Set(primerLessons.map((l) => l.section))].map((section, i) => (
+          <section className="course-unit-group" key={section}>
+            <div className="course-section-heading">
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <h2>{section}</h2>
+            </div>
+            <ol className="course-lesson-list">
+              {primerLessons
+                .filter((l) => l.section === section)
+                .map((l) => {
+                  const draft = state.primerWork?.[l.id];
+                  return (
+                    <li key={l.id}>
+                      <a href={`#dashboard/lesson/${l.id}`}>
+                        <span className="course-ordinal">{l.id.slice(2)}</span>
+                        <span>
+                          <strong>{l.title}</strong>
+                          <small>{l.focus}</small>
+                        </span>
+                        <span className="course-status">
+                          {draft?.completed
+                            ? primerReady(l.id, draft)
+                              ? "Revisit"
+                              : "Practice again"
+                            : l.id === next.lesson.id
+                              ? "Up next"
+                              : "Explore"}
+                          <Arrow />
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+            </ol>
+          </section>
+        ))}
+      </details>
       {Object.keys(state.lessons).length > 0 && (
         <details className="legacy-checkpoints">
           <summary>Earlier introductory work</summary>
