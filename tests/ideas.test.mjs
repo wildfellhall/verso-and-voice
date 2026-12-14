@@ -1,3 +1,4 @@
+import contexts from "../research/gutenberg/source-contexts.json" with { type: "json" };
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -29,7 +30,7 @@ test("new literary selections preserve inspected wording and distinguish source 
   }
   const gulliver = books.find((b) => b.id === "gulliver");
   assert.ok(
-    norm(readFileSync("research/gutenberg/829.txt", "utf8")).includes(
+    norm(contexts.find((entry) => entry.edition === 829).context).includes(
       norm(gulliver.excerpt),
     ),
   );

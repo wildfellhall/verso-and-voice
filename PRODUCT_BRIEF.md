@@ -2,6 +2,9 @@
 
 Updated: 2026-12-13. The user explicitly selected **Verso & Voice** and **Literary Deco: book-cover geometry, stepped rules, restrained ornament**. This supersedes Chapter & Pencil.
 
+
+Repository cleanup note: paths named in earlier revision records may refer to retired authoring files. Current source evidence is in `research/gutenberg/`; runtime curriculum data is in `src/`. Full-book downloads, catalog snapshots, and retired scripts are excluded from Git.
+
 ## Purpose
 
 Create a K–12 literacy enrichment website for all learners. Develop reading comprehension, creative production, independent interpretation, writing, and synthesis through substantial texts and original student responses. Multiple-choice practice must not dominate the learning experience; the diagnostic is the principal exception.
@@ -413,3 +416,9 @@ The dashboard continues to lead with XP and resumable activities, now using the 
 Earlier stage checkpoints and saved introductory work remain accessible without becoming the main program. All existing library, project, word-review, and notebook records are preserved. The theme, two global destinations, local preview, and GitHub CLI preferences are unchanged. See [the redesign evidence and rules](research/course-redesign/README.md). This is original research-informed instruction with explicit scope, not a validated comprehensive K–12 curriculum.
 
 Verification for this redesign: production build; 56 logic/content/service checks; all 28 browser scenarios; targeted rechecks after the last recommendation refinement. New workspace states passed automated accessibility and overflow review through 320 pixels. Real local Chrome speech entered playback with available English voices and no reported error. Existing learner data and the previous six-session/checkpoint workflows remain covered. Browser playback is not a pronunciation or learning-outcome evaluation; the prepared-data bundle-size advisory remains.
+
+## Repository cleanup — December 13
+
+The user requested removal of extraneous GitHub files. Removed full-book research downloads, cached catalog HTML, redundant copies of runtime data, retired content-generation scripts, the rejected-art manifest, and the now-unused archive-only Git attribute. Existing local research files remain untracked for reference. Compact source contexts with edition links, original hashes, boundary markers, and normalization notes replace full-book dependencies in tests. Current app code/data, tests, source provenance, font licenses, the wordmark builder, and the living brand/product record remain tracked. No student experience or saved-data format changes.
+
+Cleanup verification: a separate snapshot containing only the 121 remaining tracked files passed the production build, all 56 automated logic/source/service checks, and all 28 browser scenarios. It contained no full-book archive, cached catalog HTML, or retired scripts. Runtime code and curriculum data were unchanged. The cleanup removes 225 files and adds two compact source-documentation files; earlier commits remain intact.

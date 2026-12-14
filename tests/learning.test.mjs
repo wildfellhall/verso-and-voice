@@ -1,5 +1,4 @@
-import ideasBooks from "../src/ideas-books.json" with { type: "json" };
-import balancedBooks from "../src/balanced-books.json" with { type: "json" };
+import contexts from "../research/gutenberg/source-contexts.json" with { type: "json" };
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -123,13 +122,17 @@ test("all 36 added quotations match the retained source after documented formatt
   const added = JSON.parse(readFileSync("src/learning-books.json", "utf8"));
   const normalize = (s) =>
     s
+      .replace(/[‘’]/g, String.fromCharCode(39))
+      .replace(/[“”]/g, String.fromCharCode(34))
+      .replaceAll("—", "--")
       .replaceAll("_", "")
       .replace(/\[Illustration[^\]]*\]/g, "")
       .replace(/\s+/g, " ")
       .trim();
   for (const book of added) {
     const pg = book.source.match(/epub\/(\d+)/)[1];
-    const raw = readFileSync(`research/gutenberg/${pg}.txt`, "utf8");
+    const record = contexts.find((entry) => entry.edition === Number(pg));
+    const raw = [record.context, ...(record.priorContexts ?? [])].join("\n");
     assert.ok(normalize(raw).includes(normalize(book.excerpt)), book.id);
   }
 });
@@ -152,7 +155,16 @@ test("full-text reader retains body wording, preserves verse lines, searches, an
   assert.equal(clampSection(999, 3), 2);
   assert.equal(clampSection(-1, 3), 0);
   assert.equal(clampSection(NaN, 0), 0);
-  const original = readFileSync("research/gutenberg/766.txt", "utf8"),
+  // Large deterministic input exercises pagination without bundling a novel.
+  const original =
+      "*** START OF THE PROJECT GUTENBERG EBOOK TEST FIXTURE ***\n" +
+      Array.from(
+        { length: 180 },
+        (_, i) =>
+          `Paragraph ${i}. ` +
+          "A deliberately wrapped\nline for pagination. ".repeat(110),
+      ).join("\n\n") +
+      "\n*** END OF THE PROJECT GUTENBERG EBOOK TEST FIXTURE ***\n",
     sections = readingSections(original);
   assert.ok(sections.length > 100);
   assert.equal(
@@ -164,18 +176,13 @@ test("full-text reader retains body wording, preserves verse lines, searches, an
       .trim(),
   );
 });
-test("retained research editions preserve the original Gutenberg notices", () => {
-  const retained = books.filter(
-    (book) =>
-      ![...ideasBooks, ...balancedBooks].some((added) => added.id === book.id),
-  );
-  assert.equal(retained.length, 100);
-  for (const book of retained) {
-    const pg = book.source.match(/epub\/(\d+)/)[1];
-    const raw = readFileSync(`research/gutenberg/${pg}.txt`, "utf8");
-
-    assert.match(raw, /Project Gutenberg/i);
-    assert.match(raw, /START OF/);
-    assert.match(raw, /END OF/);
+test("source provenance keeps archive checksums and Gutenberg boundary notices", () => {
+  assert.equal(contexts.length, 100);
+  for (const entry of contexts) {
+    assert.match(entry.archiveSha256, /^[0-9a-f]{64}$/);
+    assert.ok(entry.archiveBytes > Buffer.byteLength(entry.context));
+    assert.match(entry.startMarker, /START OF.*GUTENBERG/);
+    assert.match(entry.endMarker, /END OF.*GUTENBERG/);
+    assert.ok(entry.location);
   }
 });
