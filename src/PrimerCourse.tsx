@@ -232,17 +232,27 @@ export function PrimerLessonView({
     );
   return (
     <div className="primer-studio course-studio">
-      <a className="back-link" href="#dashboard/primer">
-        <Arrow back />
-        Primer lessons
-      </a>
-      <Heading
-        eyebrow={`Primer · Lesson ${Number(id.slice(2))} of ${primerLessons.length}`}
-        title={lesson.title}
-      >
-        {lesson.focus}
-      </Heading>
-      <AudioSettings state={state} update={update} />
+      <div className="activity-heading primer-activity-heading">
+        <p className="activity-context">
+          Primer / Lesson {Number(id.slice(2))} of {primerLessons.length}
+        </p>
+        <h1>{lesson.title}</h1>
+      </div>
+      <details className="lesson-tools">
+        <summary>Lesson tools</summary>
+        <div className="lesson-tools-content">
+          <a className="back-link" href="#dashboard/primer">
+            <Arrow back />
+            Primer lessons
+          </a>
+          <p>{lesson.focus}</p>
+          <AudioSettings state={state} update={update} />
+          <p className="course-source-note">
+            Original practice text. Spelling is checked directly; spoken reading
+            and original ideas are self-reviewed.
+          </p>
+        </div>
+      </details>
       {draft.completed ? (
         <section className="lesson-finished">
           <h2>Your work is saved</h2>
@@ -275,21 +285,32 @@ export function PrimerLessonView({
         </section>
       ) : (
         <>
-          <nav className="course-stepper" aria-label="Primer lesson steps">
-            {["Listen", "Build", "Spell", "Read", "Write", "Review"].map(
-              (label, i) => (
-                <button
-                  key={label}
-                  aria-current={draft.step === i ? "step" : undefined}
-                  disabled={i > draft.step}
-                  onClick={() => move(i)}
-                >
-                  <span>{i + 1}</span>
-                  {label}
-                </button>
-              ),
-            )}
-          </nav>
+          <details className="activity-progress" key={draft.step}>
+            <summary>
+              <span>Step {draft.step + 1} of 6</span>{" "}
+              {
+                ["Listen", "Build", "Spell", "Read", "Write", "Review"][
+                  draft.step
+                ]
+              }{" "}
+              <span className="progress-change">View steps</span>
+            </summary>
+            <nav className="course-stepper" aria-label="Primer lesson steps">
+              {["Listen", "Build", "Spell", "Read", "Write", "Review"].map(
+                (label, i) => (
+                  <button
+                    key={label}
+                    aria-current={draft.step === i ? "step" : undefined}
+                    disabled={i > draft.step}
+                    onClick={() => move(i)}
+                  >
+                    <span>{i + 1}</span>
+                    {label}
+                  </button>
+                ),
+              )}
+            </nav>
+          </details>
           <section
             className="lesson-sheet"
             aria-label="Current lesson activity"
@@ -732,10 +753,6 @@ export function PrimerLessonView({
           </details>
         </>
       )}
-      <p className="course-source-note">
-        Original practice text. Spelling is checked directly; spoken reading and
-        original ideas are self-reviewed.
-      </p>
     </div>
   );
 }

@@ -151,6 +151,10 @@ test("workshop preserves first draft and revision, inserts focused practice and 
   await expect(
     page.getByRole("heading", { name: "Work on one part first" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: /Open recommended practice/ }).click();
+  await expect(
+    page.getByLabel("Your focused practice", { exact: true }),
+  ).toBeFocused();
   await page
     .getByRole("link", { name: "Continue the unit", exact: true })
     .click();

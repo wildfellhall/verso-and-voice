@@ -45,14 +45,12 @@ test("a new book saves its third curated choice, schedule, and response through 
   await expect(
     page.getByRole("heading", { name: "The evidence for a Woozle" }),
   ).toBeVisible();
-  const final = page
-    .locator(".curated-timeline li")
-    .filter({
-      has: page.getByRole("heading", {
-        name: "Create your final piece",
-        exact: true,
-      }),
-    });
+  const final = page.locator(".curated-timeline li").filter({
+    has: page.getByRole("heading", {
+      name: "Create your final piece",
+      exact: true,
+    }),
+  });
   await final.locator("summary").click();
   await page
     .getByRole("combobox", {
@@ -75,7 +73,10 @@ test("a new book saves its third curated choice, schedule, and response through 
   });
   await accessible(page);
   await page.getByRole("button", { name: "Save project & begin" }).click();
-  await page.getByRole("combobox", { name: "Go to session", exact: true }).selectOption("3");
+  await page.getByText("Project outline & timeline", { exact: true }).click();
+  await page
+    .getByRole("combobox", { name: "Go to session", exact: true })
+    .selectOption("3");
   await expect(page.locator(".curated-prompt")).toContainText(
     "Compare the Woozle tracks with the discovered pole",
   );
@@ -85,9 +86,9 @@ test("a new book saves its third curated choice, schedule, and response through 
       "Pooh treats a name as an explanation, but the tracks and the pole demand different kinds of evidence.",
     );
   await page.reload();
-  await expect(page.getByRole("textbox", { name: "Your work", exact: true })).toHaveValue(
-    /tracks and the pole/,
-  );
+  await expect(
+    page.getByRole("textbox", { name: "Your work", exact: true }),
+  ).toHaveValue(/tracks and the pole/);
   const saved = await page.evaluate(
     () => JSON.parse(localStorage.getItem("literacy-garden-v1")!).projects[0],
   );
@@ -108,10 +109,14 @@ test("rare words remain legible on phones and original word work survives saving
   await page.goto("/#dashboard/vocabulary");
   await page.getByRole("button", { name: "Explore more words" }).click();
   await expect(page.getByLabel("Explore a word collection")).toContainText(
-    "All 104 words",
+    "All 272 words",
   );
   await page.getByLabel("Explore a word collection").selectOption("6");
-  await expect(page.locator(".word-card")).toHaveCount(32);
+  await expect(page.getByRole("status")).toContainText("56 words found");
+  await page
+    .getByLabel("Find a word", { exact: true })
+    .fill("floccinaucinihilipilification");
+  await expect(page.locator(".word-card")).toHaveCount(1);
   await page.setViewportSize({ width: 320, height: 900 });
   await accessible(page);
   await page
@@ -128,7 +133,7 @@ test("rare words remain legible on phones and original word work survives saving
     .fill("I am unsure about the parts.");
   await page.getByRole("button", { name: "Compare with the meaning" }).click();
   await expect(
-    page.getByRole("link", { name: "Dictionary reference" }),
+    page.getByRole("link", { name: "Word reference" }),
   ).toHaveAttribute("href", /dictionary.cambridge.org/);
   await page
     .getByLabel("Use the word in a sentence of your own")
@@ -136,7 +141,11 @@ test("rare words remain legible on phones and original word work survives saving
       "The critic’s floccinaucinihilipilification ignored the notebook’s careful observations.",
     );
   await accessible(page);
-  expect(await page.locator(".model-text").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(
+    await page
+      .locator(".model-text")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
   await page.screenshot({
     path: "artifacts/balanced-long-word-320.png",
     fullPage: true,

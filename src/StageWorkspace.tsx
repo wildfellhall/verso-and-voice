@@ -117,8 +117,6 @@ export default function StageWorkspace({
   return (
     <div className={`focused-stage ${young ? "early-stage" : ""}`}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#dashboard">My desk</a>
-        <span aria-hidden="true">/</span>
         <a href={`#dashboard/courses/${stage.track}`}>{stage.track}</a>
       </nav>
       <Heading title={friendlyStageTitle(stage.id, stage.title)}>

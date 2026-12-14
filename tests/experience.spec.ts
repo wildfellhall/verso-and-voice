@@ -4,10 +4,16 @@ import AxeBuilder from "@axe-core/playwright";
 import { lessons } from "../src/content";
 test.beforeEach(async ({ page }) => mockReading(page));
 async function navigate(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Main navigation", exact: true })
-    .getByRole("link", { name: "Dashboard", exact: true })
-    .click();
+  const exit = page.getByRole("link", {
+    name: "Back to dashboard",
+    exact: true,
+  });
+  if (await exit.isVisible()) await exit.click();
+  else
+    await page
+      .getByRole("navigation", { name: "Main navigation", exact: true })
+      .getByRole("link", { name: "Dashboard", exact: true })
+      .click();
   if (name === "My desk") return;
   const navigation = ["Library", "Courses", "Diagnostics"].includes(name)
     ? "Dashboard tools"
@@ -342,6 +348,7 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
   await expect(
     page.getByRole("textbox", { name: "Your work", exact: true }),
   ).toHaveValue(/narrator judges Mary/);
+  await page.getByText("Project outline & timeline", { exact: true }).click();
   await page
     .getByText("View timeline and change dates", { exact: true })
     .click();
@@ -395,6 +402,7 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
   await page
     .getByRole("link", { name: "Open saved work", exact: true })
     .click();
+  await page.getByText("Project outline & timeline", { exact: true }).click();
   await page.getByLabel("Go to session").selectOption("0");
   await page
     .getByRole("button", { name: "Review your response", exact: true })
@@ -769,6 +777,7 @@ test("existing passage projects retain their writing and selected creative forma
   await expect(
     page.getByText("Session 3 of 4 · Planned for Dec 24", { exact: true }),
   ).toBeVisible();
+  await page.getByText("Project outline & timeline", { exact: true }).click();
   await page.getByRole("combobox", { name: "Go to session" }).selectOption("0");
   await expect(
     page.getByRole("textbox", { name: "Your work", exact: true }),

@@ -41,6 +41,7 @@ export default function Dashboard({
       (w) => learner.words[w.id] && learner.words[w.id].due <= dateKey(),
     ).length,
     xp = totalXp(learner.xpEvents);
+  const unfinishedWord = words.find((w) => state.wordDrafts?.[w.id]);
   const foundation = primerNext(state),
     courseNext = nextCourse(state, track);
   const openLearning = () =>
@@ -217,7 +218,9 @@ export default function Dashboard({
             <button
               className="desk-word"
               aria-label="Vocabulary Practice and review"
-              onClick={() => (preview ? start() : go("vocabulary"))}
+              onClick={() =>
+                preview ? start() : go("vocabulary", unfinishedWord?.id)
+              }
             >
               <span className="desk-word-letter" aria-hidden="true">
                 Aa
@@ -225,11 +228,13 @@ export default function Dashboard({
               <span>
                 <strong>{young ? "Word time" : "Vocabulary"}</strong>
                 <span>
-                  {due
-                    ? `${due} words ready to revisit`
-                    : young
-                      ? "Try a new word."
-                      : "Explore a word and make it your own."}
+                  {unfinishedWord
+                    ? `Continue ${unfinishedWord.word}`
+                    : due
+                      ? `${due} words ready to revisit`
+                      : young
+                        ? "Try a new word."
+                        : "Explore a word and make it your own."}
                 </span>
               </span>
               <Arrow />

@@ -69,6 +69,7 @@ export interface CourseUnit {
   sessions: WorkshopSession[];
 }
 export interface SessionDraft {
+  step?: number;
   response: string;
   revision: string;
   transfer: string;

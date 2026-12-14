@@ -217,145 +217,148 @@ export function ProjectWorkspace({
       setPhase(next);
       setReview(false);
       document
-        .querySelector(".session-navigation")
+        .querySelector(".activity-heading")
         ?.scrollIntoView({ block: "start" });
     }
   };
   return (
     <>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#dashboard/projects">My projects</a>
-        <span aria-hidden="true">/</span>
-        <a href={`#dashboard/library/${book.id}`}>{book.title}</a>
-      </nav>
-      <div className="project-title-row">
-        <div>
-          <p className="eyebrow">
-            {project.plan?.mode === "unit" ? "Reading unit" : "Passage project"}
-          </p>
-          <Heading title={book.title}>
-            {project.plan?.title ?? "Original saved passage project"}
-          </Heading>
-        </div>
-        <span>
-          {completedCount(project)} / {sessions.length} sessions
-        </span>
-      </div>
-      {!project.plan && (
-        <p className="gentle-note">
-          This saved project keeps its original prompts and writing.{" "}
-          <a href={`#dashboard/library/${book.id}`}>
-            Explore the new curated plan
-          </a>{" "}
-          to start a separate project.
+      <div className="activity-heading">
+        <p className="activity-context">
+          {book.title} / Session {phase + 1} of {sessions.length}
         </p>
-      )}
-      <div className="session-navigation">
-        <label>
-          Go to session
-          <select
-            value={phase}
-            onChange={(e) => navigate(Number(e.target.value))}
-          >
-            {sessions.map((s, i) => (
-              <option key={i} value={i}>
-                {i + 1}. {s.title}
-                {project.completed.includes(String(i)) ? " — complete" : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div>
-          <Button
-            secondary
-            disabled={phase === 0}
-            onClick={() => navigate(phase - 1)}
-          >
-            <Arrow back />
-            Previous
-          </Button>
-          <Button
-            secondary
-            disabled={phase === sessions.length - 1}
-            onClick={() => navigate(phase + 1)}
-          >
-            Next
-            <Arrow />
-          </Button>
-        </div>
+        <h1>{session.title}</h1>
       </div>
-      <details className="project-schedule">
-        <summary>View timeline and change dates</summary>
-        <ol>
-          {sessions.map((s, i) => (
-            <li key={i}>
-              <button
-                className={phase === i ? "current-session" : ""}
-                onClick={() => navigate(i)}
-              >
-                <span>
-                  {i + 1}. {s.title}
-                </span>
-                <span>
-                  {project.completed.includes(String(i)) ? "Complete · " : ""}
-                  {dateLabel(projectDate(project, i))}
-                </span>
-              </button>
-              {editing && (
-                <label>
-                  New date for {s.title}
-                  <input
-                    type="date"
-                    value={dates[i]}
-                    onChange={(e) =>
-                      setDates((d) =>
-                        d.map((v, n) => (n === i ? e.target.value : v)),
-                      )
-                    }
-                  />
-                </label>
-              )}
-            </li>
-          ))}
-        </ol>
-        {error && (
-          <p role="alert" className="form-error">
-            {error}
+      <details className="lesson-tools">
+        <summary>Project outline & timeline</summary>
+        <div className="lesson-tools-content">
+          <a href="#dashboard/projects" className="back-link">
+            <Arrow back />
+            My projects
+          </a>
+          <p>
+            {project.plan?.title ?? "Original saved passage project"} ·{" "}
+            {completedCount(project)} / {sessions.length} complete
           </p>
-        )}
-        <Button
-          secondary
-          onClick={() => {
-            if (!editing) {
-              setEditing(true);
-              setDates(sessions.map((_, i) => projectDate(project, i)));
-              return;
-            }
-            if (!validSchedule(dates, sessions.length)) {
-              setError(
-                "Use valid dates in reading order. Sessions may share a date.",
-              );
-              return;
-            }
-            change({ sessionDates: dates });
-            setEditing(false);
-            setError("");
-            notify("Project dates updated.");
-          }}
-        >
-          {editing ? "Save new dates" : "Edit dates"}
-        </Button>
-        {editing && (
-          <button
-            className="plain-link"
-            onClick={() => {
-              setEditing(false);
-              setError("");
-            }}
-          >
-            Cancel
-          </button>
-        )}
+          {!project.plan && (
+            <p className="gentle-note">
+              This saved project keeps its original prompts and writing.{" "}
+              <a href={`#dashboard/library/${book.id}`}>
+                Explore the new curated plan
+              </a>{" "}
+              to start a separate project.
+            </p>
+          )}
+          <div className="session-navigation">
+            <label>
+              Go to session
+              <select
+                value={phase}
+                onChange={(e) => navigate(Number(e.target.value))}
+              >
+                {sessions.map((s, i) => (
+                  <option key={i} value={i}>
+                    {i + 1}. {s.title}
+                    {project.completed.includes(String(i)) ? " — complete" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div>
+              <Button
+                secondary
+                disabled={phase === 0}
+                onClick={() => navigate(phase - 1)}
+              >
+                <Arrow back />
+                Previous
+              </Button>
+              <Button
+                secondary
+                disabled={phase === sessions.length - 1}
+                onClick={() => navigate(phase + 1)}
+              >
+                Next
+                <Arrow />
+              </Button>
+            </div>
+          </div>
+          <details className="project-schedule">
+            <summary>View timeline and change dates</summary>
+            <ol>
+              {sessions.map((s, i) => (
+                <li key={i}>
+                  <button
+                    className={phase === i ? "current-session" : ""}
+                    onClick={() => navigate(i)}
+                  >
+                    <span>
+                      {i + 1}. {s.title}
+                    </span>
+                    <span>
+                      {project.completed.includes(String(i))
+                        ? "Complete · "
+                        : ""}
+                      {dateLabel(projectDate(project, i))}
+                    </span>
+                  </button>
+                  {editing && (
+                    <label>
+                      New date for {s.title}
+                      <input
+                        type="date"
+                        value={dates[i]}
+                        onChange={(e) =>
+                          setDates((d) =>
+                            d.map((v, n) => (n === i ? e.target.value : v)),
+                          )
+                        }
+                      />
+                    </label>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+            <Button
+              secondary
+              onClick={() => {
+                if (!editing) {
+                  setEditing(true);
+                  setDates(sessions.map((_, i) => projectDate(project, i)));
+                  return;
+                }
+                if (!validSchedule(dates, sessions.length)) {
+                  setError(
+                    "Use valid dates in reading order. Sessions may share a date.",
+                  );
+                  return;
+                }
+                change({ sessionDates: dates });
+                setEditing(false);
+                setError("");
+                notify("Project dates updated.");
+              }}
+            >
+              {editing ? "Save new dates" : "Edit dates"}
+            </Button>
+            {editing && (
+              <button
+                className="plain-link"
+                onClick={() => {
+                  setEditing(false);
+                  setError("");
+                }}
+              >
+                Cancel
+              </button>
+            )}
+          </details>
+        </div>
       </details>
       <div className="learning-columns project-columns curated-workspace">
         <section className="reading-panel">
@@ -392,7 +395,7 @@ export function ProjectWorkspace({
             Session {phase + 1} of {sessions.length} · Planned for{" "}
             {dateLabel(projectDate(project, phase))}
           </p>
-          <h2>{session.title}</h2>
+
           <label>
             Your activity
             <select

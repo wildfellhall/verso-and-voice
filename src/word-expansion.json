@@ -1,0 +1,2522 @@
+[
+  {
+    "band": 0,
+    "word": "bright",
+    "topic": "Everyday",
+    "context": "The bright lamp lit every corner of the room.",
+    "meaning": "Full of light.",
+    "parts": "Brighter compares amounts of light; brightness names the quality.",
+    "example": "The bright moon helped us find the path.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/bright",
+    "contrasts": [
+      "dim",
+      "tiny",
+      "rough"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "dim",
+    "topic": "Everyday",
+    "context": "The dim lamp barely lit the page.",
+    "meaning": "Giving very little light.",
+    "parts": "Dimmer means less bright; dimly describes how something shines.",
+    "example": "We could not read the map in the dim hallway.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/dim",
+    "contrasts": [
+      "bright",
+      "hollow",
+      "damp"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "damp",
+    "topic": "Everyday",
+    "context": "The towel was still damp after hanging outside.",
+    "meaning": "A little wet.",
+    "parts": "Dampen means to make slightly wet; dampness names the condition.",
+    "example": "Damp grass left small wet marks on my shoes.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/damp",
+    "contrasts": [
+      "dry",
+      "rough",
+      "narrow"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "dry",
+    "topic": "Everyday",
+    "context": "I put on a dry shirt after the rain soaked my clothes.",
+    "meaning": "Without water or other liquid on it.",
+    "parts": "Drier compares two things; drying names the process of becoming dry.",
+    "example": "The dry paint no longer stuck to my fingers.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/dry",
+    "contrasts": [
+      "damp",
+      "smooth",
+      "shallow"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "smooth",
+    "topic": "Everyday",
+    "context": "The smooth stone slid through her fingers without scratching them.",
+    "meaning": "Even to the touch, without bumps.",
+    "parts": "Smooth can also be a verb: to smooth clay is to remove its bumps.",
+    "example": "We rubbed the wood until its surface was smooth.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/smooth",
+    "contrasts": [
+      "rough",
+      "slippery",
+      "hollow"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "rough",
+    "topic": "Everyday",
+    "context": "The rough bark scraped the paper as I rubbed it.",
+    "meaning": "Uneven or bumpy to the touch.",
+    "parts": "Roughness names this texture; roughly can describe an approximate amount in another sense.",
+    "example": "The rough cloth felt scratchy against my hand.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/rough",
+    "contrasts": [
+      "smooth",
+      "tiny",
+      "dry"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "tiny",
+    "topic": "Everyday",
+    "context": "A tiny seed rested on the tip of my finger.",
+    "meaning": "Very small in size.",
+    "parts": "Tinier compares size; tiny is stronger than small.",
+    "example": "The tiny cup held only a spoonful of water.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/tiny",
+    "contrasts": [
+      "enormous",
+      "narrow",
+      "dim"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "enormous",
+    "topic": "Everyday",
+    "context": "The enormous pumpkin was too big for our basket.",
+    "meaning": "Very large in size.",
+    "parts": "Enormously can strengthen a description, as in enormously helpful.",
+    "example": "An enormous cloud filled most of the sky.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/enormous",
+    "contrasts": [
+      "tiny",
+      "shallow",
+      "slippery"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "eager",
+    "topic": "Everyday",
+    "context": "The eager readers lined up before the library opened.",
+    "meaning": "Strongly wanting to begin or take part.",
+    "parts": "Eagerly describes how you act; eagerness names the feeling.",
+    "example": "I was eager to see what happened in the next chapter.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/eager",
+    "contrasts": [
+      "weary",
+      "puzzled",
+      "timid"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "weary",
+    "topic": "Everyday",
+    "context": "After the long walk, our weary legs needed a rest.",
+    "meaning": "Very tired.",
+    "parts": "Weariness names the feeling; weary is not the same as wary, which means watchful.",
+    "example": "The weary traveler fell asleep in the chair.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/weary",
+    "contrasts": [
+      "eager",
+      "bold",
+      "fierce"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "timid",
+    "topic": "Everyday",
+    "context": "The timid kitten hid when it heard our footsteps.",
+    "meaning": "Easily frightened or lacking confidence.",
+    "parts": "Timidly describes an action; timidity names the quality.",
+    "example": "A timid voice asked whether it was safe to come in.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/timid",
+    "contrasts": [
+      "bold",
+      "eager",
+      "calm"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "bold",
+    "topic": "Everyday",
+    "context": "The bold explorer crossed the swaying bridge first.",
+    "meaning": "Ready to face danger or take a risk.",
+    "parts": "Boldly describes the action; bold can also describe thick, noticeable print.",
+    "example": "Her bold decision was to enter the unfamiliar cave.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/bold",
+    "contrasts": [
+      "timid",
+      "weary",
+      "bashful"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "calm",
+    "topic": "Everyday",
+    "context": "His calm voice helped us stop worrying.",
+    "meaning": "Peaceful and free from agitation.",
+    "parts": "Calm can name a state or mean to make someone less upset.",
+    "example": "The lake was calm after the wind stopped.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/calm",
+    "contrasts": [
+      "fierce",
+      "eager",
+      "puzzled"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "fierce",
+    "topic": "Everyday",
+    "context": "A fierce wind tore branches from the tree.",
+    "meaning": "Strong, threatening, or violently forceful.",
+    "parts": "Fiercely describes forceful action; fierceness names the quality.",
+    "example": "The story's fierce dragon guarded the gate.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fierce",
+    "contrasts": [
+      "calm",
+      "timid",
+      "cozy"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "cozy",
+    "topic": "Everyday",
+    "context": "We felt cozy under the blanket while rain tapped the window.",
+    "meaning": "Comfortable and pleasantly warm.",
+    "parts": "Cozy is the usual US spelling; coziness names the feeling.",
+    "example": "The small reading nook was cozy on a cold day.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/cozy",
+    "contrasts": [
+      "chilly",
+      "hollow",
+      "rough"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "chilly",
+    "topic": "Everyday",
+    "context": "The chilly air made us zip our coats.",
+    "meaning": "Uncomfortably cool or cold.",
+    "parts": "Chill can name a cold feeling; chillier means more chilly.",
+    "example": "We brought sweaters for the chilly evening.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/chilly",
+    "contrasts": [
+      "cozy",
+      "damp",
+      "bright"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "slippery",
+    "topic": "Everyday",
+    "context": "The slippery floor made my shoes slide sideways.",
+    "meaning": "Likely to make something slide or lose its grip.",
+    "parts": "Slip is the related action; slippery can also describe someone hard to pin down.",
+    "example": "We walked slowly on the slippery ice.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/slippery",
+    "contrasts": [
+      "rough",
+      "narrow",
+      "hollow"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "narrow",
+    "topic": "Everyday",
+    "context": "Only one person could fit through the narrow doorway.",
+    "meaning": "Not wide from side to side.",
+    "parts": "Narrower compares width; narrow can also mean to reduce the choices.",
+    "example": "The narrow shelf held just one row of books.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/narrow",
+    "contrasts": [
+      "shallow",
+      "enormous",
+      "hollow"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "shallow",
+    "topic": "Everyday",
+    "context": "The shallow water barely covered my toes.",
+    "meaning": "Not deep from top to bottom.",
+    "parts": "Shallower compares depth; do not confuse depth with width.",
+    "example": "The shallow tray could not hold much water.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/shallow",
+    "contrasts": [
+      "narrow",
+      "hollow",
+      "slippery"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "hollow",
+    "topic": "Everyday",
+    "context": "The hollow log made a deep sound when we tapped it.",
+    "meaning": "Having empty space inside.",
+    "parts": "Hollow can also be a verb: to hollow out a pumpkin is to remove its inside.",
+    "example": "A bird built its nest in the hollow tree.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/hollow",
+    "contrasts": [
+      "shallow",
+      "tiny",
+      "rough"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "puzzled",
+    "topic": "Everyday",
+    "context": "I looked puzzled because the story seemed to end in the middle.",
+    "meaning": "Unsure how to understand something.",
+    "parts": "Puzzle can name a problem or mean to confuse someone.",
+    "example": "The puzzled reader turned back to look for a missing page.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/puzzled",
+    "contrasts": [
+      "calm",
+      "eager",
+      "bold"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "bashful",
+    "topic": "Everyday",
+    "context": "The bashful child hid a smile when everyone praised the drawing.",
+    "meaning": "Shy and easily embarrassed around others.",
+    "parts": "Bashfully describes a shy action; bashfulness names the quality.",
+    "example": "Our bashful guest spoke more once we began a game.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/bashful",
+    "contrasts": [
+      "bold",
+      "fierce",
+      "eager"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "share",
+    "topic": "Everyday",
+    "context": "We can share the crayons so everyone can draw.",
+    "meaning": "Let someone else have or use part of something.",
+    "parts": "Sharing keeps the base share but drops its final e before -ing.",
+    "example": "I will share my umbrella with you.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/share",
+    "contrasts": [
+      "notice",
+      "persuade",
+      "summarize"
+    ]
+  },
+  {
+    "band": 0,
+    "word": "notice",
+    "topic": "Everyday",
+    "context": "Did you notice the bird hiding among the leaves?",
+    "meaning": "Become aware of something.",
+    "parts": "Notice is a verb here; a notice can also be a written announcement.",
+    "example": "I did not notice the small door until it opened.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/notice",
+    "contrasts": [
+      "share",
+      "persuade",
+      "evaluate"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "vivid",
+    "topic": "Literary description",
+    "context": "Her vivid description made me imagine every crack in the old wall.",
+    "meaning": "Producing a clear, strong picture in the mind.",
+    "parts": "Vividly describes how something is recalled or described.",
+    "example": "I have a vivid memory of the train roaring past.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/vivid",
+    "contrasts": [
+      "murky",
+      "remote",
+      "delicate"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "gloomy",
+    "topic": "Literary description",
+    "context": "His gloomy prediction was that nobody would come to the show.",
+    "meaning": "Filled with sadness or little hope.",
+    "parts": "Gloom names darkness or sadness; gloomy can describe either.",
+    "example": "The gloomy ending left the characters without a plan.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/gloomy",
+    "contrasts": [
+      "radiant",
+      "mischievous",
+      "steadfast"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "radiant",
+    "topic": "Literary description",
+    "context": "Her radiant smile spread across her face when the letter arrived.",
+    "meaning": "Showing great happiness.",
+    "parts": "Radiant can also describe something giving off light; the smile suggests happiness here.",
+    "example": "He looked radiant after reuniting with his friend.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/radiant",
+    "contrasts": [
+      "gloomy",
+      "cautious",
+      "solemn"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "delicate",
+    "topic": "Literary description",
+    "context": "The delicate paper tore when I pulled it too hard.",
+    "meaning": "Easily damaged and needing gentle handling.",
+    "parts": "Delicately describes careful action; delicacy can name fineness or a special food.",
+    "example": "She packed the delicate glass bird in soft cloth.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/delicate",
+    "contrasts": [
+      "steadfast",
+      "ornate",
+      "stubborn"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "nimble",
+    "topic": "Literary description",
+    "context": "The nimble squirrel leaped between the thin branches.",
+    "meaning": "Quick and skillful in movement.",
+    "parts": "Nimbly describes movement; nimbleness names the ability.",
+    "example": "Nimble fingers tied the tiny knot.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/nimble",
+    "contrasts": [
+      "drowsy",
+      "restless",
+      "cautious"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "solemn",
+    "topic": "Literary description",
+    "context": "The children became solemn when the farewell speech began.",
+    "meaning": "Serious and without playfulness.",
+    "parts": "Solemnly describes a serious manner; solemnity names that mood.",
+    "example": "We made a solemn promise to care for the rescued bird.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/solemn",
+    "contrasts": [
+      "mischievous",
+      "radiant",
+      "peculiar"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "wistful",
+    "topic": "Literary description",
+    "context": "She gave the empty playground a wistful glance, remembering her old friends.",
+    "meaning": "Showing sadness or longing for something absent or past.",
+    "parts": "Wistfully describes this mixture of longing and sadness.",
+    "example": "His wistful letter recalled summers that would never return.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/wistful",
+    "contrasts": [
+      "stubborn",
+      "radiant",
+      "cautious"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "restless",
+    "topic": "Literary description",
+    "context": "The restless audience kept shifting while the curtain stayed closed.",
+    "meaning": "Unable to stay still or feel settled.",
+    "parts": "Rest plus -less suggests being without rest; restlessness names the state.",
+    "example": "I felt restless after sitting indoors all afternoon.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/restless",
+    "contrasts": [
+      "tranquil",
+      "drowsy",
+      "steadfast"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "drowsy",
+    "topic": "Literary description",
+    "context": "The drowsy puppy could hardly keep its eyes open.",
+    "meaning": "Sleepy and ready to drift off.",
+    "parts": "Drowsiness names this sleepy state.",
+    "example": "The warm bus made me drowsy on the ride home.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/drowsy",
+    "contrasts": [
+      "nimble",
+      "restless",
+      "mischievous"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "murky",
+    "topic": "Literary description",
+    "context": "The murky pond hid the stones beneath its surface.",
+    "meaning": "So dark or cloudy that seeing through it is difficult.",
+    "parts": "Murky can also describe a situation whose facts remain unclear.",
+    "example": "We could not see the fish in the murky water.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/murky",
+    "contrasts": [
+      "vivid",
+      "fragrant",
+      "ornate"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "brittle",
+    "topic": "Literary description",
+    "context": "The brittle twig snapped as soon as I bent it.",
+    "meaning": "Hard but easily snapped or broken.",
+    "parts": "Brittleness names the tendency to break rather than bend.",
+    "example": "The brittle old page cracked at its edge.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/brittle",
+    "contrasts": [
+      "nimble",
+      "steadfast",
+      "fragrant"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "tranquil",
+    "topic": "Literary description",
+    "context": "The tranquil garden had no sound except a bird's song.",
+    "meaning": "Quiet and peaceful.",
+    "parts": "Tranquility names a peaceful state; tranquil does not necessarily mean empty.",
+    "example": "We found a tranquil spot away from the traffic.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/tranquil",
+    "contrasts": [
+      "restless",
+      "desolate",
+      "mischievous"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "desolate",
+    "topic": "Literary description",
+    "context": "The desolate village had empty houses and no voices in its streets.",
+    "meaning": "Empty, lonely, and bleak.",
+    "parts": "Desolation names this bleak condition; desolate can also describe a lonely feeling.",
+    "example": "The abandoned station looked desolate at dusk.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/desolate",
+    "contrasts": [
+      "ornate",
+      "fragrant",
+      "radiant"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "ornate",
+    "topic": "Literary description",
+    "context": "The ornate frame had carved flowers around every edge.",
+    "meaning": "Covered with elaborate decoration.",
+    "parts": "Ornately describes an elaborate style; ornate need not mean beautiful.",
+    "example": "The ornate gate was crowded with twisting metal leaves.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ornate",
+    "contrasts": [
+      "remote",
+      "brittle",
+      "humble"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "mischievous",
+    "topic": "Literary description",
+    "context": "A mischievous grin appeared as he hid a toy spider in the box.",
+    "meaning": "Playfully troublesome without intending serious harm.",
+    "parts": "Mischief names the behavior; mischievous has no extra i after the v.",
+    "example": "The mischievous puppy ran away with one sock.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/mischievous",
+    "contrasts": [
+      "solemn",
+      "cautious",
+      "steadfast"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "steadfast",
+    "topic": "Literary description",
+    "context": "Her steadfast support continued even when the project became difficult.",
+    "meaning": "Firm in commitment and not easily changed.",
+    "parts": "Steadfastness names lasting firmness; steadfastly describes how someone acts.",
+    "example": "The steadfast friends kept their promise through the winter.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/steadfast",
+    "contrasts": [
+      "restless",
+      "peculiar",
+      "cautious"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "cautious",
+    "topic": "Literary description",
+    "context": "The cautious hiker tested each loose stone before stepping on it.",
+    "meaning": "Careful about possible risks.",
+    "parts": "Caution names carefulness; cautiously describes the action.",
+    "example": "A cautious reader checked the claim against another source.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/cautious",
+    "contrasts": [
+      "mischievous",
+      "stubborn",
+      "drowsy"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "remote",
+    "topic": "Literary description",
+    "context": "The remote cabin stood many miles from the nearest town.",
+    "meaning": "Far from busy or populated places.",
+    "parts": "Remoteness names this distance; remote can also mean unlikely.",
+    "example": "A remote island appeared beyond the shipping lanes.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/remote",
+    "contrasts": [
+      "ornate",
+      "tranquil",
+      "murky"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "fragrant",
+    "topic": "Literary description",
+    "context": "The fragrant bread filled the kitchen with a sweet, warm smell.",
+    "meaning": "Having a pleasant smell.",
+    "parts": "Fragrance names a pleasant smell; fragrant describes its source.",
+    "example": "Fragrant blossoms hung over the garden wall.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fragrant",
+    "contrasts": [
+      "brittle",
+      "radiant",
+      "delicate"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "peculiar",
+    "topic": "Literary description",
+    "context": "A peculiar sound came from the cupboard, though nothing was inside.",
+    "meaning": "Unusual or strange.",
+    "parts": "Peculiarity names an unusual feature; peculiar to can mean belonging especially to.",
+    "example": "The clock had a peculiar habit of striking thirteen.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/peculiar",
+    "contrasts": [
+      "steadfast",
+      "solemn",
+      "fragrant"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "humble",
+    "topic": "Literary description",
+    "context": "The humble winner thanked the team instead of boasting.",
+    "meaning": "Not treating yourself as more important than others.",
+    "parts": "Humility names the quality; humble can also describe simple surroundings.",
+    "example": "Despite her skill, she remained humble and willing to learn.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/humble",
+    "contrasts": [
+      "stubborn",
+      "mischievous",
+      "radiant"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "stubborn",
+    "topic": "Literary description",
+    "context": "The stubborn character refused to admit the map was upside down.",
+    "meaning": "Unwilling to change a decision despite pressure.",
+    "parts": "Stubbornness names the quality; persistence can be helpful, but stubbornness suggests resistance.",
+    "example": "His stubborn refusal delayed the whole group.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/stubborn",
+    "contrasts": [
+      "cautious",
+      "humble",
+      "wistful"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "persuade",
+    "topic": "Rhetoric",
+    "context": "She tried to persuade the council by explaining who would benefit.",
+    "meaning": "Lead someone to agree or act through reasons or appeals.",
+    "parts": "Persuasion names the process; persuasive describes something that influences others.",
+    "example": "I used examples to persuade my friend to try the book.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/persuade",
+    "contrasts": [
+      "share",
+      "notice",
+      "summarize"
+    ]
+  },
+  {
+    "band": 1,
+    "word": "evidence",
+    "topic": "Academic",
+    "context": "The muddy footprints were evidence that someone had crossed the floor.",
+    "meaning": "Information that gives grounds for believing a claim.",
+    "parts": "Evident means apparent; evidence supports a claim but may not settle it alone.",
+    "example": "The letter gave us evidence about the character's plans.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/evidence",
+    "contrasts": [
+      "hypothesis",
+      "analysis",
+      "methodology"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "objective",
+    "topic": "Academic",
+    "context": "An objective account reports the recorded times, even if the writer dislikes the winner.",
+    "meaning": "Based on facts rather than personal preferences.",
+    "parts": "Objectivity names this aim; objective can also be a noun meaning a goal.",
+    "example": "We sought an objective description of the experiment.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/objective",
+    "contrasts": [
+      "subjective",
+      "tentative",
+      "implicit"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "subjective",
+    "topic": "Academic",
+    "context": "Calling the room cheerful is a subjective judgment, since others find it distracting.",
+    "meaning": "Shaped by a person's feelings or viewpoint.",
+    "parts": "Subjectivity names the role of personal perspective.",
+    "example": "My subjective response to the ending differed from my friend's.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/subjective",
+    "contrasts": [
+      "objective",
+      "explicit",
+      "empirical"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "relevant",
+    "topic": "Academic",
+    "context": "The witness gave relevant details about the accident rather than the weather last week.",
+    "meaning": "Directly connected to the matter being considered.",
+    "parts": "Relevance names the connection; irrelevant adds ir- to reverse it.",
+    "example": "We kept only the relevant quotations in our paragraph.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/relevant",
+    "contrasts": [
+      "tentative",
+      "variable",
+      "concise"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "coherent",
+    "topic": "Academic",
+    "context": "Her coherent explanation linked each event to the one before it.",
+    "meaning": "Fitting together in an understandable, connected way.",
+    "parts": "Coherence names connectedness; incoherent means lacking it.",
+    "example": "Moving the last sentence made the argument more coherent.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/coherent",
+    "contrasts": [
+      "tentative",
+      "subjective",
+      "variable"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "concise",
+    "topic": "Academic",
+    "context": "The concise report explained the results in one clear paragraph.",
+    "meaning": "Expressing what matters in few, well-chosen words.",
+    "parts": "Concision names economical expression; concise does not mean incomplete.",
+    "example": "A concise caption identified the painting and its central detail.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/concise",
+    "contrasts": [
+      "implicit",
+      "conceptual",
+      "variable"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "tentative",
+    "topic": "Academic",
+    "context": "Our tentative explanation may change when the missing records arrive.",
+    "meaning": "Provisional and open to change.",
+    "parts": "Tentatively signals caution; tentative is different from certainly false.",
+    "example": "She offered a tentative reading of the unfamiliar poem.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/tentative",
+    "contrasts": [
+      "consistent",
+      "explicit",
+      "objective"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "plausible",
+    "topic": "Academic",
+    "context": "The missing key offered a plausible explanation for the locked door.",
+    "meaning": "Reasonable enough to seem possible or believable.",
+    "parts": "Plausibility names apparent believability; plausible does not mean proven.",
+    "example": "We compared two plausible explanations for the narrator's silence.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/plausible",
+    "contrasts": [
+      "implicit",
+      "concise",
+      "variable"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "explicit",
+    "topic": "Academic",
+    "context": "The rules gave explicit instructions to return the book by Friday.",
+    "meaning": "Stated directly and clearly.",
+    "parts": "Explicitly describes direct expression; implicit is a useful contrast.",
+    "example": "The narrator makes an explicit promise in the first chapter.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/explicit",
+    "contrasts": [
+      "implicit",
+      "tentative",
+      "subjective"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "implicit",
+    "topic": "Academic",
+    "context": "Her silence carried an implicit warning, though she never said to leave.",
+    "meaning": "Suggested without being stated directly.",
+    "parts": "Implicitly describes an indirect suggestion; explicit means directly stated.",
+    "example": "The repeated locked doors create an implicit sense of exclusion.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/implicit",
+    "contrasts": [
+      "explicit",
+      "empirical",
+      "concise"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "consistent",
+    "topic": "Academic",
+    "context": "The two accounts were consistent: both placed the visitor at the gate before dawn.",
+    "meaning": "In agreement without contradiction.",
+    "parts": "Consistency names agreement or steadiness; inconsistent reverses the sense.",
+    "example": "Check whether the conclusion is consistent with the earlier evidence.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/consistent",
+    "contrasts": [
+      "variable",
+      "tentative",
+      "subjective"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "variable",
+    "topic": "Academic",
+    "context": "The variable weather made it difficult to plan an outdoor lesson.",
+    "meaning": "Able or likely to change.",
+    "parts": "Variable can also name a quantity that changes in a study.",
+    "example": "We prepared for variable conditions on the coast.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/variable",
+    "contrasts": [
+      "consistent",
+      "explicit",
+      "coherent"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "hypothesis",
+    "topic": "Academic",
+    "context": "Our hypothesis was that the plant bent toward the light; we moved the lamp to test it.",
+    "meaning": "A proposed explanation that can be examined or tested.",
+    "parts": "Hypotheses is the plural; hypothesize is the related verb.",
+    "example": "The new observations challenged our hypothesis.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/hypothesis",
+    "contrasts": [
+      "evidence",
+      "analysis",
+      "criteria"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "analysis",
+    "topic": "Academic",
+    "context": "Her analysis tracked how the repeated image changed across the poem.",
+    "meaning": "Close examination of parts and how they relate.",
+    "parts": "Analyze is the verb; analyses is the plural noun.",
+    "example": "The analysis explained how sentence length affected the pace.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/analysis",
+    "contrasts": [
+      "hypothesis",
+      "methodology",
+      "allusion"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "evaluate",
+    "topic": "Academic",
+    "context": "We evaluate the claim by checking the sources and the reasoning.",
+    "meaning": "Judge something using relevant standards or evidence.",
+    "parts": "Evaluation is the noun; evaluative describes a judgment.",
+    "example": "The reviewer will evaluate how well the ending resolves the conflict.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/evaluate",
+    "contrasts": [
+      "summarize",
+      "correlate",
+      "interpret"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "justify",
+    "topic": "Academic",
+    "context": "You must justify that interpretation with details from the text.",
+    "meaning": "Provide adequate reasons or support.",
+    "parts": "Justification is the noun; a strong assertion alone is not a justification.",
+    "example": "She used the earlier scene to justify her conclusion.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/justify",
+    "contrasts": [
+      "summarize",
+      "notice",
+      "share"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "interpret",
+    "topic": "Academic",
+    "context": "Readers may interpret the silence differently if they notice different clues.",
+    "meaning": "Explain or work out what something means.",
+    "parts": "Interpretation names the proposed meaning; interpretive describes this work.",
+    "example": "I interpret the open window as a sign of renewed possibility.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/interpret",
+    "contrasts": [
+      "summarize",
+      "correlate",
+      "distinguish"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "distinguish",
+    "topic": "Academic",
+    "context": "We must distinguish the character's opinion from the narrator's account.",
+    "meaning": "Recognize or explain a difference.",
+    "parts": "Distinction names a difference; distinguishable means able to be told apart.",
+    "example": "The essay will distinguish a promise from a prediction.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/distinguish",
+    "contrasts": [
+      "correlate",
+      "summarize",
+      "share"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "summarize",
+    "topic": "Academic",
+    "context": "Please summarize the chapter without retelling every conversation.",
+    "meaning": "State the main points briefly.",
+    "parts": "Summary is the noun; summarizing selects main ideas.",
+    "example": "I can summarize the dispute in three sentences.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/summarize",
+    "contrasts": [
+      "evaluate",
+      "justify",
+      "correlate"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "correlate",
+    "topic": "Academic",
+    "context": "The two measurements correlate, rising together across the observations.",
+    "meaning": "Show or have a relationship in how things vary.",
+    "parts": "Correlation names the association; it does not by itself establish cause.",
+    "example": "We asked whether reading time would correlate with library visits.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/correlate",
+    "contrasts": [
+      "justify",
+      "distinguish",
+      "summarize"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "empirical",
+    "topic": "Academic",
+    "context": "The empirical study measured what students actually did during the task.",
+    "meaning": "Grounded in observation or experience.",
+    "parts": "Empirically describes observation-based inquiry; empirical evidence can still have limits.",
+    "example": "The team sought empirical support rather than relying on a guess.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/empirical",
+    "contrasts": [
+      "conceptual",
+      "subjective",
+      "implicit"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "conceptual",
+    "topic": "Academic",
+    "context": "The conceptual diagram showed how justice and equality relate.",
+    "meaning": "Concerned with ideas and their relationships.",
+    "parts": "Concept is the base word; conceptualize means to form an idea of something.",
+    "example": "Our conceptual question concerns what counts as a fair rule.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/conceptual",
+    "contrasts": [
+      "empirical",
+      "concise",
+      "variable"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "criteria",
+    "topic": "Academic",
+    "context": "Our criteria for a strong explanation included accuracy and relevant evidence.",
+    "meaning": "Standards used to judge or decide.",
+    "parts": "Criteria is plural; one standard is a criterion.",
+    "example": "The group agreed on criteria before comparing the proposals.",
+    "source": "https://www.merriam-webster.com/dictionary/criterion",
+    "contrasts": [
+      "hypothesis",
+      "evidence",
+      "analysis"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "methodology",
+    "topic": "Academic",
+    "context": "The report's methodology explains how interviews were selected and analyzed.",
+    "meaning": "An organized set of methods used in a field or study.",
+    "parts": "Method is a procedure; methodology concerns a system of methods and its rationale.",
+    "example": "Changing the methodology changed which evidence we could collect.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/methodology",
+    "contrasts": [
+      "hypothesis",
+      "criteria",
+      "allusion"
+    ]
+  },
+  {
+    "band": 2,
+    "word": "nuanced",
+    "topic": "Academic",
+    "context": "Her nuanced account recognized both the character's courage and his selfishness.",
+    "meaning": "Attentive to fine differences rather than a simple either-or.",
+    "parts": "A nuance is a fine distinction; nuanced describes attention to such differences.",
+    "example": "The revision offered a more nuanced view of the dispute.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/nuanced",
+    "contrasts": [
+      "concise",
+      "explicit",
+      "consistent"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "evocative",
+    "topic": "Literary description",
+    "context": "The evocative description of warm bread brought back mornings in her grandmother's kitchen.",
+    "meaning": "Bringing a scene, memory, or feeling strongly to mind.",
+    "parts": "Evoke is the related verb; evocation names the act of calling something to mind.",
+    "example": "The evocative opening made the vanished village feel close.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/evocative",
+    "contrasts": [
+      "lucid",
+      "intricate",
+      "pragmatic"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "poignant",
+    "topic": "Literary description",
+    "context": "The poignant farewell lingered because neither friend knew when they would meet again.",
+    "meaning": "Stirring a keen feeling of sadness.",
+    "parts": "Poignancy names the emotional quality; poignantly describes its expression.",
+    "example": "The empty chair gave the final scene a poignant sadness.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/poignant",
+    "contrasts": [
+      "whimsical",
+      "sardonic",
+      "resolute"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "sardonic",
+    "topic": "Literary description",
+    "context": "His sardonic congratulations made clear that he considered the victory worthless.",
+    "meaning": "Mockingly humorous in a scornful or bitter way.",
+    "parts": "Sardonically describes the tone; distinguish scorn from gentle teasing.",
+    "example": "The narrator's sardonic comment undercut the pompous speech.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/sardonic",
+    "contrasts": [
+      "pensive",
+      "poignant",
+      "lucid"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "whimsical",
+    "topic": "Literary description",
+    "context": "The whimsical story gave the clouds a schedule for taking naps.",
+    "meaning": "Playfully fanciful or unusual.",
+    "parts": "Whim names a sudden fancy; whimsical often suggests imaginative playfulness.",
+    "example": "A whimsical detail turned the solemn portrait into a joke.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/whimsical",
+    "contrasts": [
+      "somber",
+      "resolute",
+      "skeptical"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "somber",
+    "topic": "Literary description",
+    "context": "A somber silence followed the news of the ship's loss.",
+    "meaning": "Serious and saddened in mood.",
+    "parts": "Somber is the usual US spelling; somberly describes a serious manner.",
+    "example": "The somber closing paragraph offered little comfort.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/somber",
+    "contrasts": [
+      "whimsical",
+      "sardonic",
+      "pragmatic"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "pensive",
+    "topic": "Literary description",
+    "context": "She grew pensive while considering the letter and did not answer at once.",
+    "meaning": "Quietly absorbed in serious thought.",
+    "parts": "Pensiveness names this thoughtful state; it need not imply indecision.",
+    "example": "The pensive traveler watched the shore recede.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/pensive",
+    "contrasts": [
+      "resolute",
+      "whimsical",
+      "sardonic"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "resolute",
+    "topic": "Literary description",
+    "context": "Her resolute refusal to abandon the search continued despite the storm.",
+    "meaning": "Firmly determined to act or persist.",
+    "parts": "Resolution can name determination; resolutely describes action.",
+    "example": "The resolute witness repeated the truth under pressure.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/resolute",
+    "contrasts": [
+      "ambivalent",
+      "elusive",
+      "pensive"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "elusive",
+    "topic": "Literary description",
+    "context": "The poem's elusive meaning shifted each time we followed a new image.",
+    "meaning": "Difficult to find, grasp, or pin down.",
+    "parts": "Elude is the related verb; elusive differs from illusive, which concerns illusion.",
+    "example": "A reliable explanation remained elusive after the second interview.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/elusive",
+    "contrasts": [
+      "lucid",
+      "intricate",
+      "resolute"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "intricate",
+    "topic": "Literary description",
+    "context": "The intricate plot joined five families through letters, disguises, and debts.",
+    "meaning": "Made of many closely arranged, complicated details.",
+    "parts": "Intricacy names complexity; intricate does not necessarily mean confusing.",
+    "example": "We drew a map of the intricate network of relationships.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/intricate",
+    "contrasts": [
+      "lucid",
+      "subtle",
+      "pragmatic"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "subtle",
+    "topic": "Literary description",
+    "context": "A subtle change in the pronoun quietly shifted responsibility to the reader.",
+    "meaning": "Not obvious or easily noticed.",
+    "parts": "Subtlety names a fine distinction; subtly describes an unobvious effect.",
+    "example": "The subtle clue appeared only once in the chapter.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/subtle",
+    "contrasts": [
+      "resolute",
+      "intricate",
+      "sardonic"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "lucid",
+    "topic": "Literary description",
+    "context": "Her lucid explanation made the complicated sequence easy to follow.",
+    "meaning": "Clear and easy to understand.",
+    "parts": "Lucidity names clarity; lucid can also describe clear awareness.",
+    "example": "The revised paragraph gave a lucid account of the disagreement.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lucid",
+    "contrasts": [
+      "elusive",
+      "allegorical",
+      "ambivalent"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "ambivalent",
+    "topic": "Literary description",
+    "context": "He felt ambivalent about leaving: excited by the journey but reluctant to lose his home.",
+    "meaning": "Holding opposing feelings about the same thing.",
+    "parts": "Ambivalence names mixed feelings; it differs from indifference, or not caring.",
+    "example": "The narrator remains ambivalent about the city's growth.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ambivalent",
+    "contrasts": [
+      "resolute",
+      "skeptical",
+      "whimsical"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "pragmatic",
+    "topic": "Literary description",
+    "context": "The pragmatic solution used materials already available instead of waiting for the ideal design.",
+    "meaning": "Guided by practical conditions and likely results.",
+    "parts": "Pragmatically describes practical action; philosophical pragmatism has more specific meanings.",
+    "example": "Her pragmatic compromise kept the project moving.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/pragmatic",
+    "contrasts": [
+      "allegorical",
+      "ironic",
+      "pensive"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "skeptical",
+    "topic": "Literary description",
+    "context": "The skeptical reader checked whether the witness could really have seen the event.",
+    "meaning": "Doubtful and inclined to question a claim.",
+    "parts": "Skepticism names the questioning attitude; skeptical does not mean automatically rejecting everything.",
+    "example": "We remained skeptical until the second source confirmed the date.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/skeptical",
+    "contrasts": [
+      "resolute",
+      "ambivalent",
+      "whimsical"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "ironic",
+    "topic": "Rhetoric",
+    "context": "Her ironic remark, “What perfect weather,” came as rain poured through the broken roof.",
+    "meaning": "Using words to suggest the opposite of their surface meaning.",
+    "parts": "Irony has several forms; this context uses verbal irony.",
+    "example": "The character's ironic praise exposes his disappointment.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ironic",
+    "contrasts": [
+      "allegorical",
+      "lucid",
+      "poignant"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "allegorical",
+    "topic": "Rhetoric",
+    "context": "The allegorical tale makes Greed a merchant who tries to buy the sunrise.",
+    "meaning": "Using characters and events to represent broader ideas.",
+    "parts": "Allegory is the noun; allegorical interpretation connects the story with another level of meaning.",
+    "example": "Their allegorical journey stages a conflict between fear and curiosity.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/allegorical",
+    "contrasts": [
+      "ironic",
+      "pragmatic",
+      "intricate"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "rhetorical",
+    "topic": "Rhetoric",
+    "context": "We examined the speech's rhetorical choices, including repetition and direct address.",
+    "meaning": "Concerned with how language influences an audience.",
+    "parts": "Rhetoric concerns persuasive or effective expression; rhetorical does not simply mean dishonest.",
+    "example": "The rhetorical question invites agreement without requesting an answer.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/rhetorical",
+    "contrasts": [
+      "allegorical",
+      "pensive",
+      "elusive"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "premise",
+    "topic": "Rhetoric",
+    "context": "The argument rests on the premise that every participant had an equal chance.",
+    "meaning": "A starting statement on which reasoning depends.",
+    "parts": "Premises is the plural; a premise can be questioned even when the reasoning follows from it.",
+    "example": "Rejecting the premise changes how we assess the conclusion.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/premise",
+    "contrasts": [
+      "inference",
+      "analogy",
+      "concession"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "inference",
+    "topic": "Rhetoric",
+    "context": "The locked gate supported an inference that the visitors had arrived too late.",
+    "meaning": "A conclusion drawn from available information.",
+    "parts": "Infer is the verb; an inference goes beyond what is stated outright.",
+    "example": "My inference about her motive depends on the final letter.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/inference",
+    "contrasts": [
+      "premise",
+      "allusion",
+      "refutation"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "analogy",
+    "topic": "Rhetoric",
+    "context": "The writer uses an analogy between a town and a garden to explain shared responsibility.",
+    "meaning": "A comparison that explains something through a relevant similarity.",
+    "parts": "Analogous means similar in a relevant way; an analogy need not match in every respect.",
+    "example": "We tested where the analogy between memory and a library breaks down.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/analogy",
+    "contrasts": [
+      "allusion",
+      "concession",
+      "paradox"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "concession",
+    "topic": "Rhetoric",
+    "context": "Her concession that the plan would cost more came before her argument that it would last longer.",
+    "meaning": "An acknowledgment that an opposing point has some validity.",
+    "parts": "Concede is the verb; acknowledging one point need not surrender the whole argument.",
+    "example": "The concession made the writer's reply more credible.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/concession",
+    "contrasts": [
+      "refutation",
+      "inference",
+      "allusion"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "refutation",
+    "topic": "Rhetoric",
+    "context": "His refutation used the dated letter to show that the proposed timeline could not be correct.",
+    "meaning": "A reasoned demonstration that a claim is mistaken.",
+    "parts": "Refute is the verb; simple disagreement is not yet a refutation.",
+    "example": "The essay offers a refutation of the narrator's explanation.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/refutation",
+    "contrasts": [
+      "concession",
+      "analogy",
+      "premise"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "paradox",
+    "topic": "Rhetoric",
+    "context": "The claim that we gain freedom by accepting limits presents a paradox.",
+    "meaning": "An apparent contradiction that invites further thought.",
+    "parts": "Paradoxical is the adjective; an apparent contradiction may be resolved by distinguishing senses.",
+    "example": "The poem's paradox makes the reader reconsider what strength means.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/paradox",
+    "contrasts": [
+      "analogy",
+      "concession",
+      "allusion"
+    ]
+  },
+  {
+    "band": 3,
+    "word": "allusion",
+    "topic": "Rhetoric",
+    "context": "Calling the journey an odyssey creates an allusion to an earlier epic.",
+    "meaning": "An indirect reference to a person, work, or event.",
+    "parts": "Allude is the verb; do not confuse allusion with illusion.",
+    "example": "The allusion to a familiar fable changes how we judge the bargain.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/allusion",
+    "contrasts": [
+      "analogy",
+      "refutation",
+      "premise"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "diaphanous",
+    "topic": "Literary description",
+    "context": "The diaphanous curtain let us see the pale outline of the trees.",
+    "meaning": "So fine and thin that light passes through it.",
+    "parts": "This adjective often describes cloth; translucence is the useful association, not a guessed prefix.",
+    "example": "Her diaphanous scarf lifted in the breeze.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/diaphanous",
+    "contrasts": [
+      "luminous",
+      "sonorous",
+      "austere"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "luminous",
+    "topic": "Literary description",
+    "context": "The luminous dial remained visible after the room went dark.",
+    "meaning": "Emitting or reflecting noticeable light.",
+    "parts": "Luminosity names light-giving or light-reflecting brightness.",
+    "example": "A luminous trail marked the boat's passage through the water.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/luminous",
+    "contrasts": [
+      "diaphanous",
+      "spectral",
+      "austere"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "iridescent",
+    "topic": "Literary description",
+    "context": "The iridescent feather flashed green, then blue, as she turned it.",
+    "meaning": "Showing shifting colors as the viewing angle changes.",
+    "parts": "Iridescence names this changing color effect; brightness alone is not enough.",
+    "example": "An iridescent film spread across the puddle.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/iridescent",
+    "contrasts": [
+      "luminous",
+      "sonorous",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "opalescent",
+    "topic": "Literary description",
+    "context": "The opalescent glass glowed milkily with faint changing colors.",
+    "meaning": "Showing the milky, shifting sheen associated with an opal.",
+    "parts": "Opal is the related stone; opalescence names the effect.",
+    "example": "Light gave the bowl an opalescent sheen.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/opalescent",
+    "contrasts": [
+      "diaphanous",
+      "sonorous",
+      "inscrutable"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "ethereal",
+    "topic": "Literary description",
+    "context": "The ethereal melody seemed to hover without weight above the low accompaniment.",
+    "meaning": "So delicate or light that it seems unearthly.",
+    "parts": "Ethereally describes this delicate effect; ethereal need not mean frightening.",
+    "example": "Mist gave the distant towers an ethereal appearance.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ethereal",
+    "contrasts": [
+      "austere",
+      "mordant",
+      "capricious"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "spectral",
+    "topic": "Literary description",
+    "context": "A spectral figure appeared in the window, pale and almost transparent.",
+    "meaning": "Ghostlike or suggestive of an apparition.",
+    "parts": "Specter names a ghost; spectral also has a separate scientific sense involving a spectrum.",
+    "example": "The moon cast spectral shapes across the empty hall.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/spectral",
+    "contrasts": [
+      "bucolic",
+      "sonorous",
+      "sanguine"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "sonorous",
+    "topic": "Literary description",
+    "context": "The sonorous bell continued to vibrate long after the first strike.",
+    "meaning": "Deep, full, and resonant in sound.",
+    "parts": "Sonority names fullness of sound; sonorous describes sound rather than volume alone.",
+    "example": "His sonorous voice filled the stone chamber.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/sonorous",
+    "contrasts": [
+      "diaphanous",
+      "luminous",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "mellifluous",
+    "topic": "Literary description",
+    "context": "Her mellifluous reading joined the phrases in a gentle stream of sound.",
+    "meaning": "Smoothly flowing and pleasing to hear.",
+    "parts": "Mellifluously describes the sound; distinguish smooth flow from the depth of sonorous.",
+    "example": "A mellifluous melody carried through the open door.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/mellifluous",
+    "contrasts": [
+      "mordant",
+      "caustic",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "elegiac",
+    "topic": "Literary description",
+    "context": "The elegiac poem remembers a vanished landscape with affection and grief.",
+    "meaning": "Expressing mournful remembrance or lament.",
+    "parts": "Elegy names a poem of mourning or reflection on loss.",
+    "example": "The chapter's elegiac tone treats the old house as something already lost.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/elegiac",
+    "contrasts": [
+      "bucolic",
+      "sanguine",
+      "capricious"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "pastoral",
+    "topic": "Literary description",
+    "context": "The pastoral poem sets shepherds among peaceful fields and flowing streams.",
+    "meaning": "Portraying an idealized or traditional rural life.",
+    "parts": "A pastoral can be a rural literary work; the word also has other uses involving care and guidance.",
+    "example": "The pastoral opening contrasts with the later city scenes.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/pastoral",
+    "contrasts": [
+      "elegiac",
+      "spectral",
+      "mordant"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "bucolic",
+    "topic": "Literary description",
+    "context": "The bucolic scene includes grazing cattle and a lane between fields.",
+    "meaning": "Associated with country life and rustic settings.",
+    "parts": "Bucolic describes rural character; it does not by itself establish that rural life is easy.",
+    "example": "The painting's bucolic subject hides the labor behind the harvest.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/bucolic",
+    "contrasts": [
+      "spectral",
+      "sonorous",
+      "austere"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "sanguine",
+    "topic": "Literary description",
+    "context": "Despite the delay, she remained sanguine that the expedition would succeed.",
+    "meaning": "Confidently hopeful about an outcome.",
+    "parts": "This context uses the hopeful sense; sanguine can also mean blood-red.",
+    "example": "The committee's sanguine forecast overlooked several risks.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/sanguine",
+    "contrasts": [
+      "saturnine",
+      "inscrutable",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "saturnine",
+    "topic": "Literary description",
+    "context": "The saturnine host answered with a dark frown and little welcome.",
+    "meaning": "Gloomy and difficult to approach.",
+    "parts": "Saturnine describes temperament, not simply the temporary act of staying quiet.",
+    "example": "A saturnine mood settled over the defeated group.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/saturnine",
+    "contrasts": [
+      "sanguine",
+      "solicitous",
+      "capricious"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "mordant",
+    "topic": "Literary description",
+    "context": "Her mordant observation made the officials' grand promises sound absurd.",
+    "meaning": "Sharply critical in a biting, often humorous way.",
+    "parts": "Mordantly describes the critical tone; wit is central to this use.",
+    "example": "The essay's mordant humor exposes the vanity of its speaker.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/mordant",
+    "contrasts": [
+      "solicitous",
+      "elegiac",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "caustic",
+    "topic": "Literary description",
+    "context": "His caustic reply dismissed the proposal as an expensive display of ignorance.",
+    "meaning": "Cutting or hurtful in criticism.",
+    "parts": "Caustic can literally describe a corrosive substance; the verbal sense transfers that damaging effect.",
+    "example": "The caustic review attacked the author's judgment.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/caustic",
+    "contrasts": [
+      "solicitous",
+      "sanguine",
+      "inscrutable"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "austere",
+    "topic": "Literary description",
+    "context": "The austere room held only a chair, a desk, and bare shelves.",
+    "meaning": "Severely plain and free of unnecessary decoration.",
+    "parts": "Austerity names severe simplicity or restriction; austerely describes the style.",
+    "example": "The austere prose avoids decorative imagery.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/austere",
+    "contrasts": [
+      "opalescent",
+      "bucolic",
+      "mellifluous"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "taciturn",
+    "topic": "Literary description",
+    "context": "The taciturn guide answered most questions with a nod or a single word.",
+    "meaning": "Habitually sparing with words.",
+    "parts": "Taciturnity names this tendency; being quiet does not establish a person's mood.",
+    "example": "The taciturn character reveals more through actions than speeches.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/taciturn",
+    "contrasts": [
+      "sonorous",
+      "solicitous",
+      "mordant"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "solicitous",
+    "topic": "Literary description",
+    "context": "Her solicitous questions made sure the tired visitor had water and a seat.",
+    "meaning": "Showing attentive care for someone's comfort or needs.",
+    "parts": "Solicitude names this care; solicitous can sometimes suggest excessive concern.",
+    "example": "The solicitous neighbor checked whether the noise was disturbing us.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/solicitous",
+    "contrasts": [
+      "caustic",
+      "saturnine",
+      "inscrutable"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "inscrutable",
+    "topic": "Literary description",
+    "context": "His inscrutable expression gave no clue whether he welcomed the news.",
+    "meaning": "Very difficult to read or understand.",
+    "parts": "Inscrutability names the quality; inscrutable does not prove someone is deceptive.",
+    "example": "The letter ends with an inscrutable reference to a closed door.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/inscrutable",
+    "contrasts": [
+      "cogent",
+      "solicitous",
+      "sanguine"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "capricious",
+    "topic": "Literary description",
+    "context": "The capricious ruler approved the plan at dawn and condemned it by noon.",
+    "meaning": "Changing suddenly and unpredictably.",
+    "parts": "Caprice names a sudden whim; capriciously describes unpredictable action.",
+    "example": "The capricious weather unsettled every arrangement.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/capricious",
+    "contrasts": [
+      "taciturn",
+      "austere",
+      "solicitous"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "specious",
+    "topic": "Rhetoric",
+    "context": "The specious argument used impressive figures that did not measure the issue at all.",
+    "meaning": "Appearing convincing while actually unsound.",
+    "parts": "Speciously describes misleading plausibility; a polished presentation is not sufficient evidence.",
+    "example": "Her reply exposed the specious link between popularity and truth.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/specious",
+    "contrasts": [
+      "cogent",
+      "elegiac",
+      "taciturn"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "cogent",
+    "topic": "Rhetoric",
+    "context": "The cogent argument connected its evidence to the conclusion without a missing step.",
+    "meaning": "Clear, logically forceful, and convincing.",
+    "parts": "Cogency names persuasive force grounded in reasoning.",
+    "example": "A cogent explanation accounted for both the letter and the witness.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/cogent",
+    "contrasts": [
+      "specious",
+      "inscrutable",
+      "capricious"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "dialectic",
+    "topic": "Philosophy",
+    "context": "The seminar used dialectic: each proposed answer faced objections and a revised reply.",
+    "meaning": "Inquiry that develops through examining opposing positions.",
+    "parts": "Dialectical is the adjective; this entry uses the inquiry sense, not every philosophical theory of dialectic.",
+    "example": "The dialogue's dialectic gradually exposes an unexamined assumption.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/dialectic",
+    "contrasts": [
+      "ontology",
+      "analogy",
+      "allusion"
+    ]
+  },
+  {
+    "band": 4,
+    "word": "ontology",
+    "topic": "Philosophy",
+    "context": "The debate turned to ontology when we asked whether fictional characters exist in any sense.",
+    "meaning": "Philosophical inquiry into being and what kinds of things exist.",
+    "parts": "Ontological is the adjective; compare questions about existence with epistemic questions about knowledge.",
+    "example": "The essay's ontology treats events as more basic than objects.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ontology",
+    "contrasts": [
+      "dialectic",
+      "methodology",
+      "analysis"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "crepuscular",
+    "topic": "Literary description",
+    "context": "In the crepuscular light, the fields lost their sharp edges and the first bats appeared.",
+    "meaning": "Associated with the dim light of twilight.",
+    "parts": "The Latin source concerns twilight; the word can also describe animals active at dawn or dusk.",
+    "example": "A crepuscular hush fell over the harbor.",
+    "source": "https://www.merriam-webster.com/dictionary/crepuscular",
+    "contrasts": [
+      "cerulean",
+      "verdant",
+      "febrile"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "lambent",
+    "topic": "Literary description",
+    "context": "Lambent light moved gently across the polished wood.",
+    "meaning": "Glowing softly rather than glaring.",
+    "parts": "The word also describes light, graceful brilliance of expression; this context concerns illumination.",
+    "example": "The painting caught the lambent glow of a low fire.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lambent",
+    "contrasts": [
+      "stygian",
+      "lugubrious",
+      "sonorous"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "nacreous",
+    "topic": "Literary description",
+    "context": "The nacreous inside of the shell gleamed with a pearly luster.",
+    "meaning": "Having the pearly sheen of mother-of-pearl.",
+    "parts": "Nacre names mother-of-pearl; -ous forms an adjective describing its qualities.",
+    "example": "A nacreous shimmer crossed the pale clouds.",
+    "source": "https://www.merriam-webster.com/dictionary/nacreous",
+    "contrasts": [
+      "cerulean",
+      "umbral",
+      "febrile"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "argent",
+    "topic": "Literary description",
+    "context": "An argent streak of moonlight lay across the dark water.",
+    "meaning": "Silver or silvery white in color.",
+    "parts": "Argent also has a specialized use in heraldry; here it describes color.",
+    "example": "The illustrator gave the tower an argent roof.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/argent",
+    "contrasts": [
+      "cerulean",
+      "verdant",
+      "stygian"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "cerulean",
+    "topic": "Literary description",
+    "context": "A cerulean sky stretched above the white cliffs.",
+    "meaning": "A rich sky-blue color.",
+    "parts": "Cerulean is a color adjective; do not infer an emotional state from the color word alone.",
+    "example": "The bowl's cerulean glaze recalled open water.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/cerulean",
+    "contrasts": [
+      "argent",
+      "verdant",
+      "umbral"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "verdant",
+    "topic": "Literary description",
+    "context": "The verdant hillside was thick with new grass after the rain.",
+    "meaning": "Green with growing vegetation.",
+    "parts": "Verdure is a related noun for green vegetation; verdant describes the landscape here.",
+    "example": "A verdant courtyard interrupted the stone streets.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/verdant",
+    "contrasts": [
+      "cerulean",
+      "argent",
+      "stygian"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "umbral",
+    "topic": "Literary description",
+    "context": "The umbral corner beyond the candlelight concealed the stairway.",
+    "meaning": "Shaded or darkened by shadow.",
+    "parts": "Umbra means shadow; umbral adds the adjective ending -al.",
+    "example": "The moon entered the Earth's umbral shadow.",
+    "source": "https://www.merriam-webster.com/dictionary/umbral",
+    "contrasts": [
+      "lambent",
+      "argent",
+      "verdant"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "stygian",
+    "topic": "Literary description",
+    "context": "The stygian tunnel swallowed the last light from the entrance.",
+    "meaning": "Extremely dark and forbidding.",
+    "parts": "The name Styx belongs to classical underworld mythology; this literary use emphasizes darkness.",
+    "example": "A stygian passage led beneath the fortress.",
+    "source": "https://www.merriam-webster.com/dictionary/stygian",
+    "contrasts": [
+      "lambent",
+      "cerulean",
+      "nacreous"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "lugubrious",
+    "topic": "Literary description",
+    "context": "His lugubrious sigh made the minor delay sound like a great tragedy.",
+    "meaning": "Markedly mournful or doleful in manner.",
+    "parts": "Lugubriously describes the manner; the word often suggests exaggerated sorrow.",
+    "example": "The lugubrious narrator mourned even the arrival of spring.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lugubrious",
+    "contrasts": [
+      "febrile",
+      "protean",
+      "irenic"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "chthonic",
+    "topic": "Literary description",
+    "context": "The poem's chthonic imagery places its spirits beneath the earth.",
+    "meaning": "Connected with the underworld in myth.",
+    "parts": "This is a mythological and literary descriptor, not a claim about a real place.",
+    "example": "Chthonic figures emerge from the buried city in the tale.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/chthonic",
+    "contrasts": [
+      "crepuscular",
+      "oracular",
+      "verdant"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "evanescent",
+    "topic": "Literary description",
+    "context": "The evanescent rainbow disappeared before the sketch was finished.",
+    "meaning": "Fading away quickly.",
+    "parts": "Evanescence names brief duration; the word stresses disappearance rather than change alone.",
+    "example": "The memory had an evanescent clarity that soon dissolved.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/evanescent",
+    "contrasts": [
+      "protean",
+      "lapidary",
+      "immanent"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "fugitive",
+    "topic": "Literary description",
+    "context": "A fugitive impression of recognition passed across her face and vanished.",
+    "meaning": "Brief and difficult to hold onto.",
+    "parts": "Fugitive is an adjective here; as a noun it can mean someone fleeing pursuit.",
+    "example": "The poem captures a fugitive moment of confidence.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fugitive",
+    "contrasts": [
+      "immanent",
+      "lapidary",
+      "oracular"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "febrile",
+    "topic": "Literary description",
+    "context": "The newsroom's febrile atmosphere grew as rumors arrived faster than anyone could check them.",
+    "meaning": "Feverishly excited or intensely agitated.",
+    "parts": "Febrile also literally means associated with fever; this is a figurative use.",
+    "example": "The character's febrile speculation outruns the evidence.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/febrile",
+    "contrasts": [
+      "irenic",
+      "lugubrious",
+      "lapidary"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "protean",
+    "topic": "Literary description",
+    "context": "The protean narrator changes from witness to judge to participant within a page.",
+    "meaning": "Readily taking on many different forms.",
+    "parts": "Protean concerns changeability; do not confuse it with protein, a dietary nutrient.",
+    "example": "The artist's protean style resists a single label.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/protean",
+    "contrasts": [
+      "immanent",
+      "lapidary",
+      "gnomic"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "lapidary",
+    "topic": "Literary description",
+    "context": "The lapidary sentence seemed carved to its final shape, with no word to spare.",
+    "meaning": "Polished, exact, and elegantly compact in expression.",
+    "parts": "Lapidary also concerns cutting or engraving stone; the literary sense draws on that precision.",
+    "example": "Her lapidary conclusion condensed the dispute into one balanced sentence.",
+    "source": "https://www.merriam-webster.com/dictionary/lapidary",
+    "contrasts": [
+      "oracular",
+      "sententious",
+      "febrile"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "oracular",
+    "topic": "Literary description",
+    "context": "The guide's oracular answer sounded weighty but left the travelers unsure which road to take.",
+    "meaning": "Mysterious yet presented as authoritative or wise.",
+    "parts": "Oracle is the related noun; this figurative sense describes a manner of speaking.",
+    "example": "The oracular announcement invited more speculation than understanding.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/oracular",
+    "contrasts": [
+      "lapidary",
+      "epistemic",
+      "irenic"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "sententious",
+    "topic": "Literary description",
+    "context": "His sententious lecture turned a small mistake into a lesson about the failings of humankind.",
+    "meaning": "Annoyingly inclined to deliver moral pronouncements.",
+    "parts": "Sententiously describes this manner; the word usually conveys the speaker's disapproval.",
+    "example": "The satire gives its least reliable character the most sententious speeches.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/sententious",
+    "contrasts": [
+      "lapidary",
+      "irenic",
+      "protean"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "sibylline",
+    "topic": "Literary description",
+    "context": "Her sibylline warning promised that the door would open only when the road ended.",
+    "meaning": "Cryptic or ambiguously prophetic.",
+    "parts": "A sibyl is a prophetic figure in classical tradition; this entry uses the cryptic sense.",
+    "example": "The sibylline message could support several incompatible predictions.",
+    "source": "https://www.merriam-webster.com/dictionary/sibylline",
+    "contrasts": [
+      "epistemic",
+      "immanent",
+      "irenic"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "gnomic",
+    "topic": "Literary description",
+    "context": "The gnomic line, “The smallest key opens the longest road,” left us debating its meaning.",
+    "meaning": "Briefly and cryptically expressing an apparently wise observation.",
+    "parts": "Gnomic describes compressed wisdom or maxims; it is not a reference to garden gnomes.",
+    "example": "The essay closes with a gnomic sentence rather than an explanation.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/gnomic",
+    "contrasts": [
+      "febrile",
+      "protean",
+      "epistemic"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "antithesis",
+    "topic": "Rhetoric",
+    "context": "The line “Their doors were open; their minds were closed” uses antithesis.",
+    "meaning": "A balanced arrangement that sets contrasting ideas against each other.",
+    "parts": "Anti- suggests opposition; antithesis also has a broader sense of direct opposite.",
+    "example": "The speech's antithesis contrasts public generosity with private greed.",
+    "source": "https://www.merriam-webster.com/dictionary/antithesis",
+    "contrasts": [
+      "apostrophe",
+      "enthymeme",
+      "allusion"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "apostrophe",
+    "topic": "Rhetoric",
+    "context": "The poem uses apostrophe when the speaker calls, “Old river, keep my secret.”",
+    "meaning": "Direct address to an absent person or personified thing.",
+    "parts": "This rhetorical sense differs from the punctuation mark with the same spelling.",
+    "example": "An apostrophe to the silent city interrupts the narrative.",
+    "source": "https://www.merriam-webster.com/dictionary/apostrophe",
+    "contrasts": [
+      "antithesis",
+      "enthymeme",
+      "analogy"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "enthymeme",
+    "topic": "Rhetoric",
+    "context": "“She will judge fairly because she is honest” is an enthymeme that assumes honest people judge fairly.",
+    "meaning": "An argument that leaves one of its premises unstated.",
+    "parts": "The missing premise must be supplied and examined; leaving it unstated does not make it true.",
+    "example": "The advertisement's enthymeme depends on an assumption about popularity.",
+    "source": "https://www.merriam-webster.com/dictionary/enthymeme",
+    "contrasts": [
+      "antithesis",
+      "apostrophe",
+      "concession"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "epistemic",
+    "topic": "Philosophy",
+    "context": "The dispute is epistemic: what evidence would let us know which account is true?",
+    "meaning": "Concerned with knowledge or knowing.",
+    "parts": "Epistemology studies knowledge; epistemic describes a question or condition involving knowing.",
+    "example": "The missing records create an epistemic limit on our interpretation.",
+    "source": "https://www.merriam-webster.com/dictionary/epistemic",
+    "contrasts": [
+      "immanent",
+      "protean",
+      "lapidary"
+    ]
+  },
+  {
+    "band": 5,
+    "word": "immanent",
+    "topic": "Philosophy",
+    "context": "The critic finds the tension immanent in the poem's structure rather than imposed by its audience.",
+    "meaning": "Present within something as an inherent feature.",
+    "parts": "Do not confuse immanent with imminent, meaning about to happen.",
+    "example": "The conflict is immanent in the rule's two incompatible demands.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/immanent",
+    "contrasts": [
+      "epistemic",
+      "evanescent",
+      "oracular"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "atrabilious",
+    "topic": "Literary description",
+    "context": "The atrabilious commentator greeted every proposal with a sour complaint.",
+    "meaning": "Ill-tempered and inclined to gloomy irritation.",
+    "parts": "Its historical reference to black bile comes from an obsolete theory of temperament, not current medicine.",
+    "example": "An atrabilious voice interrupts the otherwise hopeful narrative.",
+    "source": "https://www.merriam-webster.com/dictionary/atrabilious",
+    "contrasts": [
+      "irenic",
+      "noetic",
+      "apodictic"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "fulgent",
+    "topic": "Literary description",
+    "context": "The fulgent disk of the sun flashed between the retreating clouds.",
+    "meaning": "Shining with intense brightness.",
+    "parts": "Fulgent is a rare descriptive adjective; brightness, not a particular hue, is central.",
+    "example": "A fulgent point of light appeared above the ridge.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fulgent",
+    "contrasts": [
+      "caliginous",
+      "niveous",
+      "vespertine"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "irenic",
+    "topic": "Literary description",
+    "context": "Her irenic reply acknowledged both sides and invited them to find an agreement.",
+    "meaning": "Aimed at peace or reconciliation.",
+    "parts": "Irenically describes a conciliatory manner; agreement need not mean avoiding disagreement.",
+    "example": "The irenic conclusion proposes dialogue after a severe critique.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/irenic",
+    "contrasts": [
+      "atrabilious",
+      "apodictic",
+      "noetic"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "refulgent",
+    "topic": "Literary description",
+    "context": "The refulgent metal caught the light and sent it across the room.",
+    "meaning": "Radiantly bright or gleaming.",
+    "parts": "Refulgence is the noun; this adjective emphasizes radiant brilliance.",
+    "example": "The crown appeared refulgent beneath the stage lights.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/refulgent",
+    "contrasts": [
+      "caliginous",
+      "niveous",
+      "matutinal"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "vespertine",
+    "topic": "Literary description",
+    "context": "Their vespertine walk began as the day's work ended and lamps came on.",
+    "meaning": "Occurring in or associated with the evening.",
+    "parts": "The Latin source vesper means evening; contrast matutinal, associated with morning.",
+    "example": "The chapter records the village's vespertine routines.",
+    "source": "https://www.merriam-webster.com/dictionary/vespertine",
+    "contrasts": [
+      "matutinal",
+      "caliginous",
+      "niveous"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "matutinal",
+    "topic": "Literary description",
+    "context": "Her matutinal reading took place just after sunrise, before the house awoke.",
+    "meaning": "Occurring in the morning.",
+    "parts": "Use the time of day to distinguish matutinal from vespertine.",
+    "example": "The narrator's matutinal walk supplies the novel's opening view.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/matutinal",
+    "contrasts": [
+      "vespertine",
+      "refulgent",
+      "caliginous"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "caliginous",
+    "topic": "Literary description",
+    "context": "The caliginous air concealed the far bank in layers of mist.",
+    "meaning": "Dark, misty, or difficult to see through.",
+    "parts": "The Latin source caligo concerns darkness; this rare word describes obscurity of atmosphere.",
+    "example": "A caliginous landscape surrounds the ruined tower.",
+    "source": "https://www.merriam-webster.com/dictionary/caliginous",
+    "contrasts": [
+      "fulgent",
+      "hyaline",
+      "niveous"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "niveous",
+    "topic": "Literary description",
+    "context": "Niveous petals stood out against the dark leaves.",
+    "meaning": "Snowlike, especially in whiteness.",
+    "parts": "The Latin source nix, with the stem niv-, means snow; the object need not be made of snow.",
+    "example": "A niveous ridge gleamed beyond the forest.",
+    "source": "https://www.merriam-webster.com/dictionary/niveous",
+    "contrasts": [
+      "fulgent",
+      "caliginous",
+      "hyaline"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "hyaline",
+    "topic": "Literary description",
+    "context": "The hyaline surface allowed us to see the stones beneath it.",
+    "meaning": "Clear or translucent like glass.",
+    "parts": "Hyaline is also used in descriptions of biological tissues; the descriptive sense here concerns glasslike clarity.",
+    "example": "The sculpture has a hyaline edge that catches the light.",
+    "source": "https://www.merriam-webster.com/dictionary/hyaline",
+    "contrasts": [
+      "niveous",
+      "caliginous",
+      "refulgent"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "adumbrate",
+    "topic": "Academic",
+    "context": "The opening remarks adumbrate the theory, leaving its detailed proof to later chapters.",
+    "meaning": "Outline or suggest something without fully developing it.",
+    "parts": "Adumbration is the noun; distinguish an outline from a complete demonstration.",
+    "example": "A recurring image begins to adumbrate the later conflict.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/adumbrate",
+    "contrasts": [
+      "hypostatize",
+      "evaluate",
+      "correlate"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "apodictic",
+    "topic": "Philosophy",
+    "context": "The philosopher treats the conclusion as apodictic, allowing no possibility of its being otherwise.",
+    "meaning": "Expressing necessary truth or absolute certainty.",
+    "parts": "Apodictically is the adverb; a speaker's certainty alone does not establish necessity.",
+    "example": "The essay questions the apodictic tone of an argument built on incomplete evidence.",
+    "source": "https://www.merriam-webster.com/dictionary/apodictic",
+    "contrasts": [
+      "defeasible",
+      "irenic",
+      "hermeneutic"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "defeasible",
+    "topic": "Philosophy",
+    "context": "The claim is defeasible: new evidence could overturn the grounds on which it rests.",
+    "meaning": "Able to be overturned or rendered invalid.",
+    "parts": "Defeasibility is the noun; defeasible does not mean already defeated.",
+    "example": "The historian presents a defeasible conclusion rather than a final verdict.",
+    "source": "https://www.merriam-webster.com/dictionary/defeasible",
+    "contrasts": [
+      "apodictic",
+      "noetic",
+      "intensional"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "intensional",
+    "topic": "Philosophy",
+    "context": "An intensional account asks how “the winner” and “the tallest runner” present their subject, even if they name the same person.",
+    "meaning": "Concerned with an expression's meaning rather than only what it refers to.",
+    "parts": "Intension concerns meaning; distinguish intensional from intentional, which concerns intention.",
+    "example": "The seminar's intensional analysis separates shared reference from shared meaning.",
+    "source": "https://plato.stanford.edu/entries/logic-intensional/",
+    "contrasts": [
+      "extensional",
+      "irenic",
+      "matutinal"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "extensional",
+    "topic": "Philosophy",
+    "context": "An extensional description of the club identifies its members rather than the meaning of membership.",
+    "meaning": "Concerned with what an expression applies to or designates.",
+    "parts": "Extension concerns the things a term covers; contrast intension, its meaning.",
+    "example": "The two labels have the same extensional coverage if they pick out exactly the same objects.",
+    "source": "https://plato.stanford.edu/entries/logic-intensional/",
+    "contrasts": [
+      "intensional",
+      "hermeneutic",
+      "noetic"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "hermeneutic",
+    "topic": "Philosophy",
+    "context": "The hermeneutic question asks how the reader's assumptions shape an interpretation of the passage.",
+    "meaning": "Concerned with interpreting texts and meaning.",
+    "parts": "Hermeneutics names the study or practice of interpretation.",
+    "example": "A hermeneutic approach compares the individual sentence with the work as a whole.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/hermeneutic",
+    "contrasts": [
+      "extensional",
+      "apodictic",
+      "irenic"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "phenomenology",
+    "topic": "Philosophy",
+    "context": "The course in phenomenology examines how remembering differs from perceiving, as experiences.",
+    "meaning": "Study of experience as it is lived or presented to consciousness.",
+    "parts": "Phenomenological is the adjective; this use concerns the structure of experience.",
+    "example": "Her phenomenology of waiting examines how time seems to stretch.",
+    "source": "https://plato.stanford.edu/entries/phenomenology/",
+    "contrasts": [
+      "teleology",
+      "axiology",
+      "mereology"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "teleology",
+    "topic": "Philosophy",
+    "context": "The passage's teleology explains the institution by the purpose it is supposed to serve.",
+    "meaning": "Explanation in terms of ends or purposes.",
+    "parts": "Teleological is the adjective; identifying a purpose differs from tracing an earlier cause.",
+    "example": "The essay challenges the teleology implied by calling every change progress.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/teleology",
+    "contrasts": [
+      "phenomenology",
+      "mereology",
+      "axiology"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "axiology",
+    "topic": "Philosophy",
+    "context": "The debate belongs to axiology because it asks what makes beauty or fairness valuable.",
+    "meaning": "Philosophical study of value and value judgments.",
+    "parts": "Axiological is the adjective; -logy marks a field of study.",
+    "example": "Their axiology distinguishes usefulness from moral worth.",
+    "source": "https://www.merriam-webster.com/dictionary/axiology",
+    "contrasts": [
+      "ontology",
+      "mereology",
+      "phenomenology"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "supervenience",
+    "topic": "Philosophy",
+    "context": "The claim of supervenience says that no change in the pattern is possible without some change in the arrangement of tiles.",
+    "meaning": "A relation in which one set of properties cannot differ unless another specified set also differs.",
+    "parts": "Supervene is the verb; this technical relation does not by itself establish causation or reduction.",
+    "example": "The argument tests whether aesthetic properties exhibit supervenience on physical features.",
+    "source": "https://plato.stanford.edu/entries/supervenience/",
+    "contrasts": [
+      "underdetermination",
+      "teleology",
+      "haecceity"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "underdetermination",
+    "topic": "Philosophy",
+    "context": "The two models predict all our measurements equally well, creating underdetermination by the current evidence.",
+    "meaning": "A situation in which available evidence does not uniquely settle which explanation to accept.",
+    "parts": "Under- plus determination suggests insufficient determination; it does not mean every explanation is equally good.",
+    "example": "The researcher sought a new test to address the underdetermination.",
+    "source": "https://plato.stanford.edu/entries/scientific-underdetermination/",
+    "contrasts": [
+      "supervenience",
+      "haecceity",
+      "axiology"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "mereology",
+    "topic": "Philosophy",
+    "context": "The problem belongs to mereology: when do several objects compose a further whole?",
+    "meaning": "The formal study of parts, wholes, and their relationships.",
+    "parts": "The ending -logy marks a field of study; mereology does not mean simply listing components.",
+    "example": "Their mereology asks whether every collection of objects forms a whole.",
+    "source": "https://www.merriam-webster.com/dictionary/mereology",
+    "contrasts": [
+      "ontology",
+      "axiology",
+      "teleology"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "haecceity",
+    "topic": "Philosophy",
+    "context": "The discussion of haecceity asks what makes this tree this individual, rather than merely a tree of a certain kind.",
+    "meaning": "The particular thisness that makes an individual this very thing.",
+    "parts": "Contrast haecceity with quiddity, which concerns what a thing is.",
+    "example": "The philosopher invokes haecceity to distinguish individuality from shared characteristics.",
+    "source": "https://www.merriam-webster.com/dictionary/haecceity",
+    "contrasts": [
+      "supervenience",
+      "axiology",
+      "underdetermination"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "hypostatize",
+    "topic": "Philosophy",
+    "context": "To say that History chose a winner may hypostatize an abstraction as an acting being.",
+    "meaning": "Treat an abstract concept as if it had an independent concrete identity.",
+    "parts": "Hypostatization names the process; this can be a deliberate literary device or a disputed philosophical move.",
+    "example": "The critique warns us not to hypostatize a statistical average into a typical person.",
+    "source": "https://www.merriam-webster.com/dictionary/hypostatize",
+    "contrasts": [
+      "adumbrate",
+      "interpret",
+      "correlate"
+    ]
+  },
+  {
+    "band": 6,
+    "word": "noetic",
+    "topic": "Philosophy",
+    "context": "The account separates the noetic act of understanding a proof from the physical act of writing it.",
+    "meaning": "Related to thought or intellectual activity.",
+    "parts": "The Greek source nous concerns mind; noesis is a related term for thinking or apprehending.",
+    "example": "The essay examines the noetic dimension of reading a difficult argument.",
+    "source": "https://www.merriam-webster.com/dictionary/noetic",
+    "contrasts": [
+      "irenic",
+      "matutinal",
+      "extensional"
+    ]
+  }
+]

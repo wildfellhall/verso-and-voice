@@ -27,12 +27,12 @@ function run(grade, decide, attempt = 0) {
   return { answers, writing: {} };
 }
 test("expanded vocabulary retains foundations and provides source-linked challenge words with distinct choices", () => {
-  assert.equal(words.length, 104);
-  assert.equal(new Set(words.map((w) => w.id)).size, 104);
+  assert.equal(words.length, 272);
+  assert.equal(new Set(words.map((w) => w.id)).size, 272);
   for (let b = 0; b < 7; b++)
     assert.equal(
       words.filter((w) => w.band === b).length,
-      [8, 8, 8, 8, 16, 24, 32][b],
+      [32, 32, 32, 32, 40, 48, 56][b],
     );
   for (const w of words) {
     const { options, answer } = vocabularyOptions(w);
@@ -41,9 +41,11 @@ test("expanded vocabulary retains foundations and provides source-linked challen
     assert.equal(options[answer], w.meaning);
     assert.ok(w.context.toLowerCase().includes(w.word));
     assert.ok(
-      ["www.merriam-webster.com", "dictionary.cambridge.org"].includes(
-        new URL(w.source).hostname,
-      ),
+      [
+        "www.merriam-webster.com",
+        "dictionary.cambridge.org",
+        "plato.stanford.edu",
+      ].includes(new URL(w.source).hostname),
     );
     assert.ok(w.parts && w.example);
   }
@@ -141,4 +143,40 @@ test("practice keeps the completed placement while a vocabulary retake is unfini
   const list = vocabularyStartingWords(state, words);
   assert.ok(list.some((w) => w.id === "quiddity"));
   assert.ok(list.every((w) => w.band === 6));
+});
+
+test("expanded subjects include elementary descriptions and specialized philosophy with reviewed contrasts", async () => {
+  const { expandedWords } = await import("../src/word-expansion.ts");
+  const { default: sourceReview } = await import(
+    "../research/diagnostics/word-expansion-sources.json",
+    { with: { type: "json" } }
+  );
+  const checked = new Set([
+    ...sourceReview.cambridgeDirectInspection,
+    ...sourceReview.merriamWebsterWebInspection,
+    ...Object.keys(sourceReview.stanfordEncyclopediaInspection),
+  ]);
+  assert.equal(expandedWords.length, 168);
+  for (const w of expandedWords) {
+    assert.ok(checked.has(w.id), w.id);
+    assert.ok(w.topic);
+  }
+  assert.ok(
+    expandedWords.filter((w) => w.topic === "Literary description").length >=
+      80,
+  );
+  assert.ok(words.every((w) => !!w.topic));
+  for (const id of [
+    "bright",
+    "wistful",
+    "empirical",
+    "lapidary",
+    "epistemic",
+    "haecceity",
+    "supervenience",
+  ])
+    assert.ok(
+      words.some((w) => w.id === id),
+      id,
+    );
 });

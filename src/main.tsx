@@ -19,3 +19,5 @@ createRoot(document.getElementById("root")!).render(
 );
 
 import "./course.css";
+
+import "./focus.css";

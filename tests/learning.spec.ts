@@ -350,6 +350,8 @@ test("a reviewed Primer path leads to Reader and updates the dashboard focus", a
     .click();
   await page.getByRole("button", { name: "Continue this path" }).click();
   await expect(page).toHaveURL(/#dashboard\/stage\/reader-retell$/);
-  await page.getByRole("link", { name: "My desk", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Back to dashboard", exact: true })
+    .click();
   await expect(page.locator(".desk-course")).toHaveText("Reader");
 });

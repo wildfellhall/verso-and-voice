@@ -1,3 +1,5 @@
+import { InlineWordmark } from "./Wordmark";
+import { AudioButton } from "./AudioGuide";
 import CourseOverview from "./CourseOverview";
 import CourseWorkshop from "./CourseWorkshop";
 import { PrimerCourse, PrimerLessonView } from "./PrimerCourse";
@@ -164,6 +166,11 @@ export default function App() {
       go("diagnostic");
   }, [route.view, state.profile, state.diagnosed, state.diagnosticRetaking]);
   const isHome = route.view === "home";
+  const focused =
+    ["lesson", "workshop", "stage", "project", "diagnostic"].includes(
+      route.view,
+    ) ||
+    (route.view === "vocabulary" && !!route.id);
   const xp = totalXp(state.xpEvents),
     completed = Object.values(state.lessons).filter((d) => d.completed).length;
   const lessonStart = (id: string) => {
@@ -263,7 +270,15 @@ export default function App() {
           />
         );
       case "vocabulary":
-        return <Vocabulary state={state} update={update} notify={notify} />;
+        return (
+          <Vocabulary
+            state={state}
+            update={update}
+            notify={notify}
+            id={route.id}
+            go={go}
+          />
+        );
       case "catalog":
         return <OnlineLibrary state={state} update={update} />;
       case "reading":
@@ -316,7 +331,7 @@ export default function App() {
   };
   return (
     <div
-      className={`${isHome ? "landing-shell" : "app-shell"} student-${(state.activeTrack ?? state.profile?.course ?? "Reader").toLowerCase()} view-${route.view} ${state.largeText ? "large-text" : ""}`}
+      className={`${isHome ? "landing-shell" : "app-shell"} ${focused ? "focus-shell" : ""} student-${(state.activeTrack ?? state.profile?.course ?? "Reader").toLowerCase()} view-${route.view} ${state.largeText ? "large-text" : ""}`}
     >
       <a
         className="skip-link"
@@ -328,7 +343,23 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Navigation view={route.view} />
+      {focused ? (
+        <header className="focus-header">
+          <a href="#dashboard" className="focus-exit">
+            <Arrow back /> Back to dashboard
+          </a>
+          <a
+            href="#home"
+            className="focus-brand"
+            aria-label="Verso & Voice home"
+          >
+            <InlineWordmark />
+          </a>
+          <span className="focus-save">Saved on this device</span>
+        </header>
+      ) : (
+        <Navigation view={route.view} />
+      )}
       {storageError && (
         <div role="alert" className="storage-warning">
           This browser could not save your work. Keep this tab open and export
@@ -341,19 +372,21 @@ export default function App() {
         tabIndex={-1}
         className={isHome ? "" : "main-content"}
       >
-        {!isHome && route.view !== "dashboard" && (
+        {!isHome && !focused && route.view !== "dashboard" && (
           <a className="workspace-return" href="#dashboard">
             <Arrow back /> Back to dashboard
           </a>
         )}
         {render()}
       </main>
-      <footer className="footer">
-        <a href="#home">Verso &amp; Voice</a>
-        {!isHome && state.profile && (
-          <span className="save-indicator">Saved on this device</span>
-        )}
-      </footer>
+      {!focused && (
+        <footer className="footer">
+          <a href="#home">Verso &amp; Voice</a>
+          {!isHome && state.profile && (
+            <span className="save-indicator">Saved on this device</span>
+          )}
+        </footer>
+      )}
       {notice && (
         <div className="toast" role="status">
           <TinyIcon name="check" />
@@ -1118,26 +1151,51 @@ function Vocabulary({
   state,
   update,
   notify,
+  id,
+  go,
 }: {
+  id?: string;
+  go: (view: View, id?: string) => void;
   state: State;
   update: (fn: (s: State) => State) => void;
   notify: (s: string) => void;
 }) {
-  const [active, setActive] = useState<string | null>(null),
-    [expanded, setExpanded] = useState(false);
-  const [placing, setPlacing] = useState(
-    !!state.vocabularyPlacement && !state.vocabularyPlacement.complete,
+  const active = id;
+  const setActive = (id: string | null) => go("vocabulary", id ?? undefined);
+  const [expanded, setExpanded] = useState(false);
+  const placing = id === "placement";
+  const resumePlacement = useRef(
+    !id && !!state.vocabularyPlacement && !state.vocabularyPlacement.complete,
   );
+  useEffect(() => {
+    if (resumePlacement.current) {
+      resumePlacement.current = false;
+      go("vocabulary", "placement");
+    }
+  }, [go]);
   const [bandFilter, setBandFilter] = useState("all");
+  const [shown, setShown] = useState(24);
+  const [search, setSearch] = useState("");
+  const [topic, setTopic] = useState("all");
   const list = expanded
-    ? words.filter((w) => bandFilter === "all" || w.band === Number(bandFilter))
+    ? words.filter(
+        (w) =>
+          (bandFilter === "all" || w.band === Number(bandFilter)) &&
+          (topic === "all" || w.topic === topic) &&
+          (!search.trim() ||
+            `${w.word} ${w.meaning}`
+              .toLowerCase()
+              .includes(search.trim().toLowerCase())),
+      )
     : vocabularyStartingWords(state, words);
   if (placing && state.vocabularyPlacement)
     return (
       <VocabularyCheck
         state={state}
         update={update}
-        close={() => setPlacing(false)}
+        close={() => {
+          go("vocabulary");
+        }}
       />
     );
   const due = list.filter((w) => state.words[w.id]?.due <= dateKey());
@@ -1145,10 +1203,6 @@ function Vocabulary({
   const word = words.find((w) => w.id === active);
   return (
     <>
-      <Heading title="Vocabulary">
-        Practice meanings, word roots, and usage. Review words at scheduled
-        intervals.
-      </Heading>
       {word ? (
         <WordPractice
           key={word.id}
@@ -1160,6 +1214,9 @@ function Vocabulary({
         />
       ) : (
         <>
+          <Heading title="Vocabulary">
+            Practice meanings, word relationships, and usage.
+          </Heading>
           <section className="vocabulary-placement-intro">
             <div>
               <p className="eyebrow">Your starting point</p>
@@ -1181,7 +1238,7 @@ function Vocabulary({
                     ...s,
                     vocabularyPlacement: { answers: [], writing: {} },
                   }));
-                setPlacing(true);
+                go("vocabulary", "placement");
               }}
             >
               {state.vocabularyPlacement?.complete
@@ -1227,23 +1284,64 @@ function Vocabulary({
             </button>
           </div>
           {expanded && (
-            <label className="word-band-filter">
-              Explore a word collection
-              <select
-                value={bandFilter}
-                onChange={(e) => setBandFilter(e.target.value)}
-              >
-                <option value="all">All {words.length} words</option>
-                {vocabularyBands.map((label, i) => (
-                  <option key={label} value={i}>
-                    {label}
+            <div className="word-filters">
+              <label>
+                Find a word
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setShown(24);
+                  }}
+                  placeholder="Word or meaning"
+                />
+              </label>
+              <label>
+                Explore a subject
+                <select
+                  value={topic}
+                  onChange={(e) => {
+                    setTopic(e.target.value);
+                    setShown(24);
+                  }}
+                >
+                  <option value="all">All subjects</option>
+                  <option value="Literary description">
+                    Literary description
                   </option>
-                ))}
-              </select>
-            </label>
+                  <option value="Everyday">Everyday</option>
+                  <option value="Academic">Academic</option>
+                  <option value="Philosophy">Philosophy</option>
+                  <option value="Rhetoric">Rhetoric</option>
+                </select>
+              </label>
+              <label className="word-band-filter">
+                Explore a word collection
+                <select
+                  value={bandFilter}
+                  onChange={(e) => {
+                    setBandFilter(e.target.value);
+                    setShown(24);
+                  }}
+                >
+                  <option value="all">All {words.length} words</option>
+                  {vocabularyBands.map((label, i) => (
+                    <option key={label} value={i}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          {expanded && (
+            <p className="word-result-count" role="status">
+              {list.length} words found
+            </p>
           )}
           <div className="word-grid">
-            {list.map((w) => (
+            {list.slice(0, shown).map((w) => (
               <button
                 className="word-card"
                 key={w.id}
@@ -1261,6 +1359,17 @@ function Vocabulary({
               </button>
             ))}
           </div>
+          {list.length > shown && (
+            <Button secondary onClick={() => setShown((n) => n + 24)}>
+              Show more words ({list.length - shown} remaining)
+            </Button>
+          )}
+          {expanded && !list.length && (
+            <p>
+              No words match these filters. Try a different word, subject, or
+              collection.
+            </p>
+          )}
           <p className="muted small">
             {words.length} words across seven editorial collections. Your
             diagnostic suggests a starting set; you can explore any collection.
@@ -1301,9 +1410,10 @@ function WordPractice({
       return { inference: "", associations: "", parts: "", sentence: "" };
     }
   });
-  const [reveal, setReveal] = useState(false);
+  const reveal = !!draft.revealed;
+  const setReveal = (value: boolean) => change("revealed", value);
   const young = (state.profile?.grade ?? 0) < 3;
-  const change = (field: string, value: string) => {
+  const change = (field: string, value: string | boolean) => {
     const next = { ...draft, [field]: value };
     setDraft(next);
     update((s) => ({
@@ -1341,101 +1451,131 @@ function WordPractice({
     close();
   };
   return (
-    <div className="word-practice narrow">
+    <div className="word-practice focused-word">
       <button className="back-link" onClick={close}>
         <Arrow back />
         My word collection
       </button>
-      <div className="panel">
-        <p className="eyebrow">
-          {state.words[word.id] ? "Word review" : "New word"}
+      <div className="activity-heading">
+        <p className="activity-context">
+          Vocabulary / {state.words[word.id] ? "Word review" : "New word"} ·{" "}
+          {reveal ? "2. Use & reflect" : "1. Infer & connect"}
         </p>
-        <h2 className="word-title">{word.word}</h2>
-        <blockquote>{word.context}</blockquote>
-        <label>
-          What do you think it means?
-          <textarea
-            rows={2}
-            value={draft.inference}
-            onChange={(e) => change("inference", e.target.value)}
-            placeholder={
-              young
-                ? "You can tell a grown-up."
-                : "Use the context, or recall what you know."
-            }
+        <h1 className="word-title">{word.word}</h1>
+      </div>
+      <div className="activity-spread">
+        <aside className="activity-source" aria-label="Word in context">
+          <blockquote>{word.context}</blockquote>
+          <AudioButton
+            text={word.context}
+            rate={state.audioRate}
+            voice={state.audioVoice}
+            label="Hear the context"
           />
-        </label>
-        <label>
-          {young
-            ? "What other word does it remind you of?"
-            : "Related words or synonyms you already know"}
-          <input
-            value={draft.associations}
-            onChange={(e) => change("associations", e.target.value)}
-          />
-        </label>
-        {!young && (
-          <label>
-            Do you recognize a root or word part?
-            <input
-              value={draft.parts}
-              onChange={(e) => change("parts", e.target.value)}
-              placeholder="An inference is welcome. We’ll check it next."
-            />
-          </label>
-        )}
-        <Button
-          secondary
-          disabled={
-            !draft.inference.trim() ||
-            !draft.associations.trim() ||
-            (!young && !draft.parts.trim())
-          }
-          onClick={() => setReveal(true)}
-        >
-          Compare with the meaning
-          <Arrow />
-        </Button>
-        {reveal && (
-          <div className="model-panel">
-            <h3>Meaning and word parts</h3>
-            <p>{word.meaning}</p>
-            <p>{word.parts}</p>
-            <p className="model-text">{word.example}</p>
-            <Source href={word.source}>Dictionary reference</Source>
-            <label>
-              Use the word in a sentence of your own
-              <textarea
-                rows={3}
-                value={draft.sentence}
-                onChange={(e) => change("sentence", e.target.value)}
-              />
-            </label>
-            <p>How did recalling the meaning feel?</p>
-            <div className="rating-buttons">
-              <Button
-                secondary
-                disabled={!draft.sentence.trim()}
-                onClick={() => finish("again")}
-              >
-                I need more practice
-              </Button>
-              <Button
-                secondary
-                disabled={!draft.sentence.trim()}
-                onClick={() => finish("help")}
-              >
-                I needed a little help
-              </Button>
-              <Button
-                disabled={!draft.sentence.trim()}
-                onClick={() => finish("remember")}
-              >
-                I remembered it
-              </Button>
+          {reveal && (
+            <div className="word-meaning">
+              <h2>Meaning and word parts</h2>
+              <p>{word.meaning}</p>
+              <p>{word.parts}</p>
+              <p className="model-text">{word.example}</p>
+              <Source href={word.source}>Word reference</Source>
             </div>
-          </div>
-        )}
+          )}
+        </aside>
+        <section className="activity-response lesson-sheet">
+          {!reveal ? (
+            <>
+              <h2>What can you work out?</h2>
+              <label>
+                What do you think it means?
+                <textarea
+                  rows={4}
+                  value={draft.inference}
+                  onChange={(e) => change("inference", e.target.value)}
+                  placeholder={
+                    young
+                      ? "Use a clue from the sentence."
+                      : "Use the context, or recall what you know."
+                  }
+                />
+              </label>
+              <label>
+                {young
+                  ? "What other word does it remind you of?"
+                  : "Related words or synonyms you already know"}
+                <input
+                  value={draft.associations}
+                  onChange={(e) => change("associations", e.target.value)}
+                />
+              </label>
+              {!young && (
+                <label>
+                  Do you recognize a root or word part?
+                  <input
+                    value={draft.parts}
+                    onChange={(e) => change("parts", e.target.value)}
+                    placeholder="An inference is welcome. We’ll check it next."
+                  />
+                </label>
+              )}
+              <Button
+                disabled={
+                  !draft.inference.trim() ||
+                  !draft.associations.trim() ||
+                  (!young && !draft.parts.trim())
+                }
+                onClick={() => setReveal(true)}
+              >
+                Compare with the meaning
+                <Arrow />
+              </Button>
+            </>
+          ) : (
+            <>
+              <h2>Make the word your own</h2>
+              <details>
+                <summary>Your first inference</summary>
+                <p>{draft.inference}</p>
+                <p>{draft.associations}</p>
+                <p>{draft.parts}</p>
+                <button className="plain-link" onClick={() => setReveal(false)}>
+                  Edit my inference
+                </button>
+              </details>
+              <label>
+                Use the word in a sentence of your own
+                <textarea
+                  rows={7}
+                  value={draft.sentence}
+                  onChange={(e) => change("sentence", e.target.value)}
+                />
+              </label>
+              <p>How did recalling the meaning feel?</p>
+              <div className="rating-buttons">
+                <Button
+                  secondary
+                  disabled={!draft.sentence.trim()}
+                  onClick={() => finish("again")}
+                >
+                  I need more practice
+                </Button>
+                <Button
+                  secondary
+                  disabled={!draft.sentence.trim()}
+                  onClick={() => finish("help")}
+                >
+                  I needed a little help
+                </Button>
+                <Button
+                  disabled={!draft.sentence.trim()}
+                  onClick={() => finish("remember")}
+                >
+                  I remembered it
+                </Button>
+              </div>
+            </>
+          )}
+        </section>
       </div>
     </div>
   );

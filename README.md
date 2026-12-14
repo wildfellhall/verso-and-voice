@@ -11,5 +11,6 @@ A K–12 literacy enrichment prototype centered on reading, independent interpre
 - 150 curated Project Gutenberg works across 13 genres, broader catalog search, and on-demand online reading.
 - 300 book-specific reading plans with editable schedules; 48 units offer arguments, creative adaptations, and comparisons.
 - Recommendations informed by 54 interests, saved books, and reading preferences.
-- 104 vocabulary entries with contextual inference, word-part study, original usage, and spaced review.
+- 272 vocabulary entries with contextual inference, word-part study, original usage, subject filters, and spaced review.
 - A close-reading demonstration, preserved drafts, a shared notebook, browser-local progress, and work export.
+- Focused lesson workspaces with collapsible tools, saved activity steps, and source/response layouts that adapt to screen size.

@@ -1,3 +1,5 @@
+import { wordTopic } from "./vocabulary-topics.ts";
+import { expandedWords } from "./word-expansion.ts";
 import { additionalWords, legacyWordLevels } from "./vocabulary-data.ts";
 import { rareWords } from "./rare-vocabulary.ts";
 import type { Lesson, Word } from "./types";
@@ -305,7 +307,8 @@ export const words: Word[] = [
   ...originalWords.map((w) => ({ ...w, ...legacyWordLevels[w.id] })),
   ...additionalWords,
   ...rareWords,
-];
+  ...expandedWords,
+].map((word) => ({ ...word, topic: wordTopic(word) }));
 export const phases = [
   {
     title: "Read & notice",

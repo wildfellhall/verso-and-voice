@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { courseUnits } from "./course-units";
 import {
   blankSession,
@@ -31,7 +30,6 @@ export default function CourseWorkshop({
 }) {
   const [unitId, part] = id.split("~"),
     unit = courseUnits.find((u) => u.id === unitId);
-  const [tab, setTab] = useState(0);
   if (!unit) return <Heading title="Choose a unit from your courses" />;
   const index = Math.max(
     0,
@@ -45,6 +43,7 @@ export default function CourseWorkshop({
   const session = unit.sessions[index],
     key = sessionKey(unit.id, index),
     draft = state.courseWork?.[key] ?? blankSession();
+  const tab = draft.step ?? 0;
   const change = (patch: Partial<SessionDraft>) =>
     update((s) => ({
       ...s,
@@ -86,10 +85,19 @@ export default function CourseWorkshop({
     !!draft.transfer.trim() &&
     !!draft.reflection.trim() &&
     session.review.every((c) => !!draft.ratings[c]);
+  const openPractice = () => {
+    const practice =
+      document.querySelector<HTMLDetailsElement>(".targeted-support");
+    if (!practice) return;
+    practice.open = true;
+    practice.scrollIntoView({ block: "start" });
+    practice.querySelector("textarea")?.focus({ preventScroll: true });
+  };
   const move = (tab: number) => {
     pinWords();
     window.speechSynthesis?.cancel();
-    setTab(tab);
+    change({ step: tab });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
   if (!state.diagnosed)
     return (
@@ -116,196 +124,103 @@ export default function CourseWorkshop({
     );
   return (
     <div className="course-workshop course-studio">
-      <a className="back-link" href={`#dashboard/courses/${unit.track}`}>
-        <Arrow back />
-        {unit.track} units
-      </a>
-      <Heading eyebrow={`${unit.track} · ${unit.skill}`} title={unit.title}>
-        {unit.goal}
-      </Heading>
-      <AudioSettings state={state} update={update} />
-      <div className="workshop-layout">
-        <aside className="unit-sidebar">
-          <p className="eyebrow">Unit sequence</p>
-          <nav aria-label="Unit lessons">
-            {unit.sessions.map((s, i) => (
-              <a
-                key={s.title}
-                href={`#dashboard/workshop/${unit.id}~${i}`}
-                aria-current={i === index ? "step" : undefined}
-              >
-                <span>{i + 1}</span>
-                <span>
-                  {s.title}
-                  <small>
-                    {state.courseWork?.[sessionKey(unit.id, i)]?.completed
-                      ? "Completed · revisit"
-                      : i === index
-                        ? "Working here"
-                        : "Available"}
-                  </small>
-                </span>
-              </a>
-            ))}
-          </nav>
-          <details className="project-connection" open={!!draft.projectId}>
-            <summary>Connect a book project</summary>
-            <label>
-              Project for this lesson
-              <select
-                value={draft.projectId ?? ""}
-                onChange={(e) => change({ projectId: e.target.value })}
-              >
-                <option value="">Choose an ongoing project</option>
-                {state.projects.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {books.find((b) => b.id === p.bookId)?.title ?? p.bookId}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {selected && projectSession ? (
-              <div>
-                <strong>{projectSession.reading}</strong>
-                <p>{projectSession.prompt}</p>
-                <p>
-                  {projectSession.activities.find(
-                    (a) =>
-                      a.title === selected.activities?.[nextPhase(selected)],
-                  )?.prompt ?? projectSession.activities[0]?.prompt}
-                </p>
+      <div className="activity-heading">
+        <p className="activity-context">
+          {unit.track} / {unit.title} · Lesson {index + 1} of{" "}
+          {unit.sessions.length}
+        </p>
+        <h1>{session.title}</h1>
+      </div>
+      <details className="lesson-tools">
+        <summary>Lesson tools & unit outline</summary>
+        <div className="lesson-tools-content">
+          <a className="back-link" href={`#dashboard/courses/${unit.track}`}>
+            <Arrow back />
+            {unit.track} units
+          </a>
+          <p>{unit.goal}</p>
+          <AudioSettings state={state} update={update} />
+          <aside className="unit-sidebar">
+            <p className="eyebrow">Unit sequence</p>
+            <nav aria-label="Unit lessons">
+              {unit.sessions.map((s, i) => (
                 <a
-                  className="plain-link"
-                  href={`#dashboard/project/${selected.id}`}
+                  key={s.title}
+                  href={`#dashboard/workshop/${unit.id}~${i}`}
+                  aria-current={i === index ? "step" : undefined}
                 >
-                  Open this project
-                  <Arrow />
+                  <span>{i + 1}</span>
+                  <span>
+                    {s.title}
+                    <small>
+                      {state.courseWork?.[sessionKey(unit.id, i)]?.completed
+                        ? "Completed · revisit"
+                        : i === index
+                          ? "Working here"
+                          : "Available"}
+                    </small>
+                  </span>
                 </a>
-              </div>
-            ) : (
-              <p>
-                Choose a project to keep its current reading and book-specific
-                question alongside your unit work.
-              </p>
-            )}
-            <a className="plain-link" href="#dashboard/library">
-              Choose a book project
-              <Arrow />
-            </a>
-          </details>
-        </aside>
-        <div className="workshop-main">
-          <div className="workshop-session-heading">
-            <p className="eyebrow">
-              Lesson {index + 1} of {unit.sessions.length}
-            </p>
-            <h2>{session.title}</h2>
-            <p>{session.teaching}</p>
-            <AudioButton
-              {...audio}
-              text={`${session.title}. ${session.teaching}`}
-              label="Listen to the instruction"
-            />
-          </div>
-          {finished && (
-            <section className="review-return">
-              <h3>
-                {ready
-                  ? "Lesson and self-review saved"
-                  : "Targeted practice is recommended"}
-              </h3>
-              <p>
-                {ready
-                  ? "Return after a pause to apply the skill again."
-                  : "Your rubric identifies a skill to revisit. Use the focused practice below before revising; the next lesson and challenge remain available."}{" "}
-                Next review: {draft.due}.
-              </p>
+              ))}
+            </nav>
+            <details className="project-connection">
+              <summary>Connect a book project</summary>
               <label>
-                Return task: {session.transfer}
-                <textarea
-                  value={draft.reviewResponse}
-                  onChange={(e) => change({ reviewResponse: e.target.value })}
-                  rows={4}
-                />
-              </label>
-              <label>
-                Review after returning
+                Project for this lesson
                 <select
-                  value={draft.reviewRating ?? ""}
-                  onChange={(e) =>
-                    change({
-                      reviewRating: e.target
-                        .value as SessionDraft["reviewRating"],
-                    })
-                  }
+                  value={draft.projectId ?? ""}
+                  onChange={(e) => change({ projectId: e.target.value })}
                 >
-                  <option value="">Choose</option>
-                  <option value="independent">Applied independently</option>
-                  <option value="support">Used support</option>
-                  <option value="again">Need another round</option>
+                  <option value="">Choose an ongoing project</option>
+                  {state.projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {books.find((b) => b.id === p.bookId)?.title ?? p.bookId}
+                    </option>
+                  ))}
                 </select>
               </label>
-              <Button
-                disabled={!draft.reviewResponse.trim() || !draft.reviewRating}
-                onClick={() =>
-                  change({
-                    due: addDays(
-                      dateKey(),
-                      draft.reviewRating === "independent" ? 7 : 1,
-                    ),
-                  })
-                }
-              >
-                Save this return
-              </Button>
-            </section>
-          )}
-          {(support || (finished && !ready)) && (
-            <section className="targeted-support">
-              <p className="eyebrow">Selected practice · {unit.skill}</p>
-              <h3>Work on one part first</h3>
-              <p>{unit.support.teaching}</p>
-              <p>{unit.support.task}</p>
-              {session.review
-                .filter(
-                  (c) => draft.ratings[c] && draft.ratings[c] !== "independent",
-                )
-                .map((c) => (
-                  <p key={c}>
-                    <strong>Your selected focus:</strong> {c} Revisit a specific
-                    sentence in your draft, improve this part, and explain the
-                    difference in your focused practice.
+              {selected && projectSession ? (
+                <div>
+                  <strong>{projectSession.reading}</strong>
+                  <p>{projectSession.prompt}</p>
+                  <p>
+                    {projectSession.activities.find(
+                      (a) =>
+                        a.title === selected.activities?.[nextPhase(selected)],
+                    )?.prompt ?? projectSession.activities[0]?.prompt}
                   </p>
-                ))}
-              <AudioButton
-                {...audio}
-                text={`${unit.support.teaching} ${unit.support.task}`}
-                label="Hear the focused practice"
-              />
-              <label>
-                Your focused practice
-                <textarea
-                  rows={3}
-                  value={draft.supportResponse}
-                  onChange={(e) => change({ supportResponse: e.target.value })}
-                />
-              </label>
-              <details>
-                <summary>Compare after trying</summary>
-                <p>{unit.support.model}</p>
-              </details>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={!!draft.supportReviewed}
-                  disabled={!draft.supportResponse.trim()}
-                  onChange={(e) =>
-                    change({ supportReviewed: e.target.checked })
-                  }
-                />
-                I compared my work and identified a next step.
-              </label>
-            </section>
+                  <a
+                    className="plain-link"
+                    href={`#dashboard/project/${selected.id}`}
+                  >
+                    Open this project
+                    <Arrow />
+                  </a>
+                </div>
+              ) : (
+                <p>
+                  Choose a project to keep its current reading and book-specific
+                  question alongside your unit work.
+                </p>
+              )}
+              <a className="plain-link" href="#dashboard/library">
+                Choose a book project
+                <Arrow />
+              </a>
+            </details>
+          </aside>
+        </div>
+      </details>
+      <div className="workshop-layout">
+        <div className="workshop-main">
+          {(support || (finished && !ready)) && (
+            <button
+              className="recommended-practice-link plain-link"
+              onClick={openPractice}
+            >
+              Open recommended practice · {unit.skill}
+              <Arrow />
+            </button>
           )}
           <nav className="workshop-tabs" aria-label="Lesson workspace">
             <button
@@ -327,14 +242,17 @@ export default function CourseWorkshop({
               Transfer & review
             </button>
           </nav>
-          {tab === 0 && (
-            <section className="lesson-sheet">
-              <p className="lesson-task">{session.task}</p>
-              <AudioButton
-                {...audio}
-                text={session.task}
-                label="Hear the task"
-              />
+          <div className="activity-spread" data-step={tab}>
+            <aside className="activity-source" aria-label="Lesson source">
+              <details className="instruction-note" open={tab === 0}>
+                <summary>Instruction</summary>
+                <p>{session.teaching}</p>
+                <AudioButton
+                  {...audio}
+                  text={`${session.title}. ${session.teaching}`}
+                  label="Listen to the instruction"
+                />
+              </details>
               {unit.track === "Vocabulary" ? (
                 <div className="unit-word-set">
                   <p>
@@ -416,177 +334,292 @@ export default function CourseWorkshop({
                   </article>
                 ))
               )}
-              <label>
-                Your reading notes or first attempt
-                <textarea
-                  rows={8}
-                  value={draft.response}
-                  onChange={(e) => {
-                    pinWords();
-                    change({
-                      response: e.target.value,
-                      ...(!draft.wordIds && unit.track === "Vocabulary"
-                        ? { wordIds: currentWords.map((w) => w.id) }
-                        : {}),
-                    });
-                  }}
-                />
-              </label>
-              <Button
-                disabled={!draft.response.trim()}
-                onClick={() => {
-                  change({ modelSeen: true });
-                  move(1);
-                }}
-              >
-                Develop this work
-                <Arrow />
-              </Button>
-            </section>
-          )}
-          {tab === 1 && (
-            <section className="lesson-sheet">
-              <h3>Keep the first attempt; develop the next version</h3>
-              <details open>
-                <summary>Your first attempt</summary>
-                <p className="preserve-lines">
-                  {draft.response ||
-                    "Return to Read & investigate to make a first attempt."}
-                </p>
-              </details>
-              {draft.response.trim() && (
-                <div className="comparison-note">
-                  <p className="eyebrow">
-                    A worked approach · original commentary
-                  </p>
-                  <p>{session.model}</p>
-                  <p>
-                    This demonstrates a method. Your interpretation can differ
-                    when its evidence and reasoning hold.
-                  </p>
-                </div>
-              )}
-              <label>
-                Developed draft or revision
-                <textarea
-                  rows={11}
-                  value={draft.revision}
-                  onChange={(e) => change({ revision: e.target.value })}
-                />
-              </label>
-              <label>
-                What did you change, and why does it improve the work?
-                <textarea
-                  rows={4}
-                  value={draft.reflection}
-                  onChange={(e) => change({ reflection: e.target.value })}
-                />
-              </label>
-              <Button
-                disabled={
-                  !draft.response.trim() ||
-                  !draft.revision.trim() ||
-                  !draft.reflection.trim()
-                }
-                onClick={() => move(2)}
-              >
-                Apply the method again
-                <Arrow />
-              </Button>
-            </section>
-          )}
-          {tab === 2 && (
-            <section className="lesson-sheet">
-              <h3>Use fresh evidence</h3>
-              <p>{session.transfer}</p>
-              {projectSession && (
-                <div className="project-application">
-                  <h4>In your book project</h4>
-                  <p>
-                    <strong>{projectSession.reading}</strong>
-                  </p>
-                  <p>{projectSession.prompt}</p>
-                  <p>
-                    Apply this unit’s method to that book-specific question.
-                    Save the connection here; your project draft stays separate.
-                  </p>
-                </div>
-              )}
-              <label>
-                Independent transfer
-                <textarea
-                  rows={8}
-                  value={draft.transfer}
-                  onChange={(e) => change({ transfer: e.target.value })}
-                />
-              </label>
-              <h3>Review with evidence</h3>
-              <p>
-                Choose the description that matches what you actually did. A
-                different interpretation can meet the same criteria.
-              </p>
-              {session.review.map((c) => (
-                <label className="unit-criterion" key={c}>
-                  <span>{c}</span>
-                  <select
-                    aria-label={c}
-                    value={draft.ratings[c] ?? ""}
-                    onChange={(e) =>
-                      change({
-                        ratings: {
-                          ...draft.ratings,
-                          [c]: e.target.value as
-                            "independent" | "support" | "again",
-                        },
-                      })
-                    }
+            </aside>
+            <div className="activity-response">
+              {tab === 0 && (
+                <section className="lesson-sheet">
+                  <p className="lesson-task">{session.task}</p>
+                  <AudioButton
+                    {...audio}
+                    text={session.task}
+                    label="Hear the task"
+                  />
+                  <label>
+                    Your reading notes or first attempt
+                    <textarea
+                      rows={8}
+                      value={draft.response}
+                      onChange={(e) => {
+                        pinWords();
+                        change({
+                          response: e.target.value,
+                          ...(!draft.wordIds && unit.track === "Vocabulary"
+                            ? { wordIds: currentWords.map((w) => w.id) }
+                            : {}),
+                        });
+                      }}
+                    />
+                  </label>
+                  <Button
+                    disabled={!draft.response.trim()}
+                    onClick={() => {
+                      change({ modelSeen: true });
+                      move(1);
+                    }}
                   >
-                    <option value="">Choose a review</option>
-                    <option value="independent">
-                      I can show this independently
-                    </option>
-                    <option value="support">I did this with support</option>
-                    <option value="again">I need more practice</option>
-                  </select>
-                </label>
-              ))}
-              <Button
-                disabled={!canFinish}
-                onClick={() => {
-                  const updated = {
-                    ...draft,
-                    completed: new Date().toISOString(),
-                    due: addDays(dateKey(), ready ? 3 : 1),
-                  };
-                  update((s) => ({
-                    ...s,
-                    activeTrack: unit.track,
-                    courseWork: { ...s.courseWork, [key]: updated },
-                    xpEvents: award(s.xpEvents, `course-${key}`, 30),
-                  }));
-                }}
-              >
-                Save lesson and review
-                <Arrow />
-              </Button>
-              {finished && (
-                <div className="button-row">
-                  <a
-                    className="button secondary"
-                    href={
-                      index < unit.sessions.length - 1
-                        ? `#dashboard/workshop/${unit.id}~${index + 1}`
-                        : `#dashboard/courses/${unit.track}`
-                    }
-                  >
-                    {index < unit.sessions.length - 1
-                      ? "Continue the unit"
-                      : "Return to course"}
+                    Develop this work
                     <Arrow />
-                  </a>
-                </div>
+                  </Button>
+                </section>
               )}
-            </section>
+              {tab === 1 && (
+                <section className="lesson-sheet">
+                  <h3>Keep the first attempt; develop the next version</h3>
+                  <details>
+                    <summary>Your first attempt</summary>
+                    <p className="preserve-lines">
+                      {draft.response ||
+                        "Return to Read & investigate to make a first attempt."}
+                    </p>
+                  </details>
+                  {draft.response.trim() && (
+                    <div className="comparison-note">
+                      <p className="eyebrow">
+                        A worked approach · original commentary
+                      </p>
+                      <p>{session.model}</p>
+                      <p>
+                        This demonstrates a method. Your interpretation can
+                        differ when its evidence and reasoning hold.
+                      </p>
+                    </div>
+                  )}
+                  <label>
+                    Developed draft or revision
+                    <textarea
+                      rows={11}
+                      value={draft.revision}
+                      onChange={(e) => change({ revision: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    What did you change, and why does it improve the work?
+                    <textarea
+                      rows={4}
+                      value={draft.reflection}
+                      onChange={(e) => change({ reflection: e.target.value })}
+                    />
+                  </label>
+                  <Button
+                    disabled={
+                      !draft.response.trim() ||
+                      !draft.revision.trim() ||
+                      !draft.reflection.trim()
+                    }
+                    onClick={() => move(2)}
+                  >
+                    Apply the method again
+                    <Arrow />
+                  </Button>
+                </section>
+              )}
+              {tab === 2 && (
+                <section className="lesson-sheet">
+                  <h3>Use fresh evidence</h3>
+                  <p>{session.transfer}</p>
+                  {projectSession && (
+                    <div className="project-application">
+                      <h4>In your book project</h4>
+                      <p>
+                        <strong>{projectSession.reading}</strong>
+                      </p>
+                      <p>{projectSession.prompt}</p>
+                      <p>
+                        Apply this unit’s method to that book-specific question.
+                        Save the connection here; your project draft stays
+                        separate.
+                      </p>
+                    </div>
+                  )}
+                  <label>
+                    Independent transfer
+                    <textarea
+                      rows={8}
+                      value={draft.transfer}
+                      onChange={(e) => change({ transfer: e.target.value })}
+                    />
+                  </label>
+                  <h3>Review with evidence</h3>
+                  <p>
+                    Choose the description that matches what you actually did. A
+                    different interpretation can meet the same criteria.
+                  </p>
+                  {session.review.map((c) => (
+                    <label className="unit-criterion" key={c}>
+                      <span>{c}</span>
+                      <select
+                        aria-label={c}
+                        value={draft.ratings[c] ?? ""}
+                        onChange={(e) =>
+                          change({
+                            ratings: {
+                              ...draft.ratings,
+                              [c]: e.target.value as
+                                "independent" | "support" | "again",
+                            },
+                          })
+                        }
+                      >
+                        <option value="">Choose a review</option>
+                        <option value="independent">
+                          I can show this independently
+                        </option>
+                        <option value="support">I did this with support</option>
+                        <option value="again">I need more practice</option>
+                      </select>
+                    </label>
+                  ))}
+                  <Button
+                    disabled={!canFinish}
+                    onClick={() => {
+                      const updated = {
+                        ...draft,
+                        completed: new Date().toISOString(),
+                        due: addDays(dateKey(), ready ? 3 : 1),
+                      };
+                      update((s) => ({
+                        ...s,
+                        activeTrack: unit.track,
+                        courseWork: { ...s.courseWork, [key]: updated },
+                        xpEvents: award(s.xpEvents, `course-${key}`, 30),
+                      }));
+                    }}
+                  >
+                    Save lesson and review
+                    <Arrow />
+                  </Button>
+                  {finished && (
+                    <div className="button-row">
+                      <a
+                        className="button secondary"
+                        href={
+                          index < unit.sessions.length - 1
+                            ? `#dashboard/workshop/${unit.id}~${index + 1}`
+                            : `#dashboard/courses/${unit.track}`
+                        }
+                      >
+                        {index < unit.sessions.length - 1
+                          ? "Continue the unit"
+                          : "Return to course"}
+                        <Arrow />
+                      </a>
+                    </div>
+                  )}
+                </section>
+              )}
+            </div>
+          </div>
+          {finished && (
+            <details className="review-return">
+              <summary>Saved lesson & return practice</summary>
+              <h3>
+                {ready
+                  ? "Lesson and self-review saved"
+                  : "Targeted practice is recommended"}
+              </h3>
+              <p>
+                {ready
+                  ? "Return after a pause to apply the skill again."
+                  : "Your rubric identifies a skill to revisit. Use the focused practice below before revising; the next lesson and challenge remain available."}{" "}
+                Next review: {draft.due}.
+              </p>
+              <label>
+                Return task: {session.transfer}
+                <textarea
+                  value={draft.reviewResponse}
+                  onChange={(e) => change({ reviewResponse: e.target.value })}
+                  rows={4}
+                />
+              </label>
+              <label>
+                Review after returning
+                <select
+                  value={draft.reviewRating ?? ""}
+                  onChange={(e) =>
+                    change({
+                      reviewRating: e.target
+                        .value as SessionDraft["reviewRating"],
+                    })
+                  }
+                >
+                  <option value="">Choose</option>
+                  <option value="independent">Applied independently</option>
+                  <option value="support">Used support</option>
+                  <option value="again">Need another round</option>
+                </select>
+              </label>
+              <Button
+                disabled={!draft.reviewResponse.trim() || !draft.reviewRating}
+                onClick={() =>
+                  change({
+                    due: addDays(
+                      dateKey(),
+                      draft.reviewRating === "independent" ? 7 : 1,
+                    ),
+                  })
+                }
+              >
+                Save this return
+              </Button>
+            </details>
+          )}
+          {(support || (finished && !ready)) && (
+            <details className="targeted-support" open={!draft.supportReviewed}>
+              <summary>Targeted practice for {unit.skill}</summary>
+              <p className="eyebrow">Selected practice · {unit.skill}</p>
+              <h3>Work on one part first</h3>
+              <p>{unit.support.teaching}</p>
+              <p>{unit.support.task}</p>
+              {session.review
+                .filter(
+                  (c) => draft.ratings[c] && draft.ratings[c] !== "independent",
+                )
+                .map((c) => (
+                  <p key={c}>
+                    <strong>Your selected focus:</strong> {c} Revisit a specific
+                    sentence in your draft, improve this part, and explain the
+                    difference in your focused practice.
+                  </p>
+                ))}
+              <AudioButton
+                {...audio}
+                text={`${unit.support.teaching} ${unit.support.task}`}
+                label="Hear the focused practice"
+              />
+              <label>
+                Your focused practice
+                <textarea
+                  rows={3}
+                  value={draft.supportResponse}
+                  onChange={(e) => change({ supportResponse: e.target.value })}
+                />
+              </label>
+              <details>
+                <summary>Compare after trying</summary>
+                <p>{unit.support.model}</p>
+              </details>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={!!draft.supportReviewed}
+                  disabled={!draft.supportResponse.trim()}
+                  onChange={(e) =>
+                    change({ supportReviewed: e.target.checked })
+                  }
+                />
+                I compared my work and identified a next step.
+              </label>
+            </details>
           )}
           <details className="course-challenge">
             <summary>Challenge path</summary>

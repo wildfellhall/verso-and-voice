@@ -144,7 +144,13 @@ export interface State {
   words: Record<string, WordReview>;
   wordDrafts?: Record<
     string,
-    { inference: string; associations: string; parts: string; sentence: string }
+    {
+      inference: string;
+      associations: string;
+      parts: string;
+      sentence: string;
+      revealed?: boolean;
+    }
   >;
   projects: Project[];
   xpEvents: Record<string, number>;
@@ -207,6 +213,12 @@ export interface Book {
   question: string;
 }
 export interface Word {
+  topic?:
+    | "Everyday"
+    | "Literary description"
+    | "Academic"
+    | "Philosophy"
+    | "Rhetoric";
   band?: number;
   distractors?: string[];
   id: string;
