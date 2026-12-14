@@ -171,7 +171,7 @@ test("lesson slides reflow, keep a single primary action, and respect reduced mo
     }
   }
 });
-test("vocabulary history navigation and dashboard resume preserve the active slide", async ({
+test("vocabulary history and individual drafts remain available beside the session trainer", async ({
   page,
 }) => {
   await setup(page);
@@ -198,6 +198,13 @@ test("vocabulary history navigation and dashboard resume preserve the active sli
       exact: true,
     })
     .click();
+  await expect(
+    page.getByRole("button", {
+      name: "Plan a vocabulary session",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.goto("/#dashboard/vocabulary/lambent");
   await expect(page.getByLabel("What do you think it means?")).toHaveValue(
     "A gentle light.",
   );

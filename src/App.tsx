@@ -1,3 +1,4 @@
+import VocabularyTrainer, { VocabularySessionNotes } from "./VocabularyTrainer";
 import { blankSession } from "./course-engine";
 import { StudyToolsProvider } from "./StudyTools";
 import { DecoTopBorder } from "./Deco";
@@ -1174,15 +1175,6 @@ function Vocabulary({
   const setActive = (id: string | null) => go("vocabulary", id ?? undefined);
   const [expanded, setExpanded] = useState(false);
   const placing = id === "placement";
-  const resumePlacement = useRef(
-    !id && !!state.vocabularyPlacement && !state.vocabularyPlacement.complete,
-  );
-  useEffect(() => {
-    if (resumePlacement.current) {
-      resumePlacement.current = false;
-      go("vocabulary", "placement");
-    }
-  }, [go]);
   const [bandFilter, setBandFilter] = useState("all");
   const [shown, setShown] = useState(24);
   const [search, setSearch] = useState("");
@@ -1209,7 +1201,16 @@ function Vocabulary({
       />
     );
   const due = list.filter((w) => state.words[w.id]?.due <= dateKey());
-  const ready = [...due, ...list.filter((w) => !state.words[w.id])];
+  const ongoingSession =
+    state.vocabularySession && state.vocabularySession.status !== "finished";
+  if (id === "session")
+    return (
+      <VocabularyTrainer
+        state={state}
+        update={update}
+        close={() => go("vocabulary")}
+      />
+    );
   const word = words.find((w) => w.id === active);
   return (
     <>
@@ -1227,6 +1228,31 @@ function Vocabulary({
           <Heading title="Vocabulary">
             Practice meanings, word relationships, and usage.
           </Heading>
+          <section className="vocabulary-session-intro">
+            <div>
+              <h2>
+                {ongoingSession
+                  ? "Your session is waiting"
+                  : "Practice a set of words"}
+              </h2>
+              <p>
+                {ongoingSession
+                  ? "Continue with your saved answer and remaining time."
+                  : "Choose 5, 10, or 15 minutes. Mix written recall, original sentences, and quick meaning checks across several words."}
+              </p>
+              <p className="muted">
+                {due.length
+                  ? `${due.length} words are ready for review.`
+                  : "Words are selected from your placement and earlier practice."}
+              </p>
+            </div>
+            <Button onClick={() => go("vocabulary", "session")}>
+              {ongoingSession
+                ? "Resume vocabulary session"
+                : "Plan a vocabulary session"}
+              <Arrow />
+            </Button>
+          </section>
           <section className="vocabulary-placement-intro">
             <div>
               <p className="eyebrow">Your starting point</p>
@@ -1257,32 +1283,6 @@ function Vocabulary({
                   ? "Continue vocabulary diagnostic"
                   : "Start vocabulary diagnostic"}
             </Button>
-          </section>
-          <section className="vocabulary-intro butter">
-            <div>
-              <p className="eyebrow">
-                {due.length ? "Ready to revisit" : "Your next discovery"}
-              </p>
-              <h2>
-                {due.length
-                  ? `${due.length} word${due.length === 1 ? " is" : "s are"} ready for you.`
-                  : ready.length
-                    ? "Learn a new word"
-                    : "Reviews are up to date"}
-              </h2>
-              <p>
-                {ready.length
-                  ? "Try recalling the meaning before looking at the explanation."
-                  : "Your next review dates are below. You can still revisit any word."}
-              </p>
-              {ready.length > 0 && (
-                <Button onClick={() => setActive(ready[0].id)}>
-                  {due.length ? "Begin a review" : "Explore a word"}
-                  <Arrow />
-                </Button>
-              )}
-            </div>
-            <CourseGlyph course="Vocabulary" />
           </section>
           <div className="section-heading spaced">
             <h2>Your word collection</h2>
@@ -1350,6 +1350,10 @@ function Vocabulary({
               {list.length} words found
             </p>
           )}
+          <p className="muted">
+            Open a word for individual study, or practice a set in a timed
+            session above.
+          </p>
           <div className="word-grid">
             {list.slice(0, shown).map((w) => (
               <button
@@ -1700,7 +1704,9 @@ function Notebook({
     stageNotes.length ||
     bookNotes.length ||
     Object.values(state.annotations ?? {}).some((a) => a.items.length) ||
-    Object.keys(state.annotationDrafts ?? {}).length;
+    Object.keys(state.annotationDrafts ?? {}).length ||
+    state.vocabularySession ||
+    state.vocabularySessions?.length;
   return (
     <>
       <Heading title="My notebook" />
@@ -2045,6 +2051,16 @@ function Notebook({
             </article>
           );
         })}
+        {[
+          ...(state.vocabularySessions ?? []),
+          ...(state.vocabularySession ? [state.vocabularySession] : []),
+        ].map((session) => (
+          <VocabularySessionNotes
+            key={session.id}
+            session={session}
+            canReturn={session.id === state.vocabularySession?.id}
+          />
+        ))}
         {Object.entries(state.words).map(([id, w]) => (
           <article className="notebook-entry" key={id}>
             <span className="entry-kind">Vocabulary</span>

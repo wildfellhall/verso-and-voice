@@ -12,6 +12,7 @@ A K–12 literacy enrichment prototype centered on reading, independent interpre
 - 300 book-specific reading plans with editable schedules; 48 units offer arguments, creative adaptations, and comparisons.
 - Recommendations informed by 54 interests, saved books, and reading preferences.
 - 272 vocabulary entries with contextual inference, word-part study, original usage, subject filters, and spaced review.
+- Vocabulary sessions of 5, 10, or 15 minutes, mixing written recall and usage with quick meaning checks, adaptive returns, pausing, and saved session history.
 - A close-reading demonstration, preserved drafts, a shared notebook, browser-local progress, and work export.
 - Guided lessons and projects with Back/Continue navigation, automatic draft saving, and passages alongside close-reading responses.
 - Source-linked highlights, margin notes, sticky notes, and callouts, with saved annotation drafts and notebook access.

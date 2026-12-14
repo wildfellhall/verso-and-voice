@@ -25,3 +25,4 @@ import "./focus.css";
 import "./lesson-player.css";
 
 import "./study-tools.css";
+import "./vocabulary-session.css";

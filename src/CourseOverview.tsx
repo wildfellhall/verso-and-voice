@@ -62,6 +62,25 @@ export default function CourseOverview({
           >
             {trackDescription[track]}
           </Heading>
+          {track === "Vocabulary" && (
+            <section className="vocabulary-session-intro">
+              <div>
+                <h2>Vocabulary practice sessions</h2>
+                <p>
+                  Practice several words with written recall, original usage,
+                  and quick review questions.
+                </p>
+              </div>
+              <Button
+                onClick={() =>
+                  state.diagnosed ? go("vocabulary", "session") : start()
+                }
+              >
+                Open vocabulary trainer
+                <Arrow />
+              </Button>
+            </section>
+          )}
           <section className="course-next">
             <div>
               <p className="eyebrow">
@@ -101,7 +120,7 @@ export default function CourseOverview({
           </div>
           {track === "Vocabulary" && (
             <a className="button secondary" href="#dashboard/vocabulary">
-              Vocabulary placement & spaced practice
+              Vocabulary placement & word collection
               <Arrow />
             </a>
           )}

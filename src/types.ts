@@ -8,6 +8,7 @@ import type {
 import type { PrimerDraft, SessionDraft } from "./course-types";
 import type { Annotation, AnnotationSource } from "./annotation-tools";
 import type { FormattedWriting } from "./StudyTools";
+import type { VocabularySession } from "./vocabulary-session";
 export type Course = "Primer" | "Reader" | "Cultivator";
 export type View =
   | "home"
@@ -119,6 +120,8 @@ export interface LandingStudyDraft {
   step: 0 | 1 | 2;
 }
 export interface State {
+  vocabularySession?: VocabularySession;
+  vocabularySessions?: VocabularySession[];
   annotations?: Record<string, AnnotationSource>;
   annotationDrafts?: Record<string, Annotation>;
   writingFormats?: Record<string, FormattedWriting>;

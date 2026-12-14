@@ -40,7 +40,8 @@ export default function Dashboard({
       (w) => learner.words[w.id] && learner.words[w.id].due <= dateKey(),
     ).length,
     xp = totalXp(learner.xpEvents);
-  const unfinishedWord = words.find((w) => state.wordDrafts?.[w.id]);
+  const unfinishedSession =
+    state.vocabularySession && state.vocabularySession.status !== "finished";
   const foundation = primerNext(state),
     courseNext = nextCourse(state, track);
   const openLearning = () =>
@@ -217,7 +218,9 @@ export default function Dashboard({
               className="desk-word"
               aria-label="Vocabulary Practice and review"
               onClick={() =>
-                preview ? start() : go("vocabulary", unfinishedWord?.id)
+                preview
+                  ? start()
+                  : go("vocabulary", unfinishedSession ? "session" : undefined)
               }
             >
               <span className="desk-word-letter" aria-hidden="true">
@@ -226,13 +229,13 @@ export default function Dashboard({
               <span>
                 <strong>{young ? "Word time" : "Vocabulary"}</strong>
                 <span>
-                  {unfinishedWord
-                    ? `Continue ${unfinishedWord.word}`
+                  {unfinishedSession
+                    ? "Continue your vocabulary session"
                     : due
                       ? `${due} words ready to revisit`
                       : young
-                        ? "Try a new word."
-                        : "Explore a word and make it your own."}
+                        ? "Practice a few words."
+                        : "Choose a 5, 10, or 15-minute session."}
                 </span>
               </span>
               <Arrow />

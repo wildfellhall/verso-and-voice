@@ -108,9 +108,7 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
   await page
     .getByRole("button", { name: /Vocabulary Practice and review/ })
     .click();
-  await page
-    .getByRole("button", { name: "Explore a word", exact: true })
-    .click();
+  await page.getByRole("button", { name: /sprout New word/ }).click();
   await advanceTo(page, page.getByLabel("What do you think it means?"));
   await page
     .getByLabel("What do you think it means?")
