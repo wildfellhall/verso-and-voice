@@ -1,3 +1,4 @@
+import { advanceTo, continueSlide } from "./slide-helpers";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const seed = {
@@ -20,7 +21,8 @@ const seed = {
 };
 async function setup(page: any, state = seed) {
   await page.addInitScript((state: any) => {
-    localStorage.setItem("literacy-garden-v1", JSON.stringify(state));
+    if (!localStorage.getItem("literacy-garden-v1"))
+      localStorage.setItem("literacy-garden-v1", JSON.stringify(state));
     const speech = {
       getVoices: () => [],
       cancel: () => {},
@@ -38,7 +40,7 @@ async function setup(page: any, state = seed) {
     });
   }, state);
 }
-test("Primer audio, spelling errors, transfer, writing and a targeted next-day return", async ({
+test("Primer slides preserve audio support, first spelling attempts, writing, and targeted return", async ({
   page,
 }) => {
   await setup(page);
@@ -49,12 +51,7 @@ test("Primer audio, spelling errors, transfer, writing and a targeted next-day r
   expect(await page.evaluate(() => (window as any).__spoken)).toContain(
     "Close your lips",
   );
-  for (let i = 0; i < 3; i++)
-    await page.getByRole("button", { name: "Next sound", exact: true }).click();
-  await page.getByRole("button", { name: "Build words", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Listen and spell", exact: true })
-    .click();
+  await advanceTo(page, page.getByLabel("Your spelling", { exact: true }));
   for (const [i, word] of ["mat", "am", "at", "Sam"].entries()) {
     await page
       .getByRole("button", { name: "Hear the word", exact: true })
@@ -63,39 +60,44 @@ test("Primer audio, spelling errors, transfer, writing and a targeted next-day r
       .poll(() => page.evaluate(() => (window as any).__spoken))
       .toBe(word);
     await page
-      .getByRole("textbox", { name: "Your spelling", exact: true })
+      .getByLabel("Your spelling", { exact: true })
       .fill(i === 2 ? "ta" : word);
-    await page
-      .getByRole("button", { name: "Check my spelling", exact: true })
-      .click();
+    await continueSlide(page);
     if (i === 2) {
       await expect(
         page.getByRole("status").filter({ hasText: "Check the beginning" }),
       ).toBeVisible();
       await page
-        .getByRole("button", { name: "Show the word for practice" })
+        .getByRole("button", {
+          name: "Show the word for practice",
+          exact: true,
+        })
         .click();
-      await page.getByRole("button", { name: "Hide the model" }).click();
       await page
-        .getByRole("textbox", { name: "Your spelling", exact: true })
-        .fill(word);
-      await page
-        .getByRole("button", { name: "Check my spelling", exact: true })
+        .getByRole("button", { name: "Hide the model", exact: true })
         .click();
+      await page.getByLabel("Your spelling", { exact: true }).fill(word);
+      await expect(
+        page.getByLabel("Your spelling", { exact: true }),
+      ).toBeFocused();
+      await continueSlide(page);
     }
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await continueSlide(page);
   }
+  await advanceTo(
+    page,
+    page.getByRole("radio", { name: "I worked out the words myself" }),
+  );
   await page
     .getByRole("radio", { name: "I worked out the words myself" })
     .check();
-  await page.getByRole("button", { name: "Make your own sentence" }).click();
-  await page
-    .getByRole("textbox", { name: "Your sentence or story" })
-    .fill("Sam sat.");
-  await page.getByRole("button", { name: "Look back", exact: true }).click();
+  await continueSlide(page);
+  await page.getByLabel("Your sentence or story").fill("Sam sat.");
+  await continueSlide(page);
   await page.getByRole("checkbox").nth(0).check();
   await page.getByRole("checkbox").nth(1).check();
-  await page.getByRole("button", { name: "Save this lesson" }).click();
+  await continueSlide(page);
+  await continueSlide(page);
   await expect(
     page.getByText("A new practice round is planned for tomorrow.", {
       exact: false,
@@ -107,6 +109,7 @@ test("Primer audio, spelling errors, transfer, writing and a targeted next-day r
   expect(s.primerWork["p-01"].attempts).toHaveLength(5);
   expect(s.primerWork["p-01"].attempts[3].supported).toBe(true);
   expect(s.xpEvents["primer-p-01"]).toBe(30);
+  await page.getByText("Lesson tools", { exact: true }).click();
   await page
     .getByRole("button", { name: "Practice this pattern again" })
     .click();
@@ -121,7 +124,7 @@ test("Primer audio, spelling errors, transfer, writing and a targeted next-day r
   await page.goto("/#dashboard/notebook");
   await expect(page.getByText("Sam sat.", { exact: true })).toBeVisible();
 });
-test("workshop preserves first draft and revision, inserts focused practice and resumes a specific lesson", async ({
+test("workshop slides keep separate drafts, assign focused practice, and resume the next lesson", async ({
   page,
 }) => {
   await setup(page, {
@@ -129,46 +132,56 @@ test("workshop preserves first draft and revision, inserts focused practice and 
     profile: { ...seed.profile, course: "Reader" },
   });
   await page.goto("/#dashboard/workshop/r-cause~0");
+  await advanceTo(page, page.getByLabel("Your reading notes or first attempt"));
   await page
-    .getByRole("textbox", { name: "Your reading notes or first attempt" })
+    .getByLabel("Your reading notes or first attempt")
     .fill("The crow changes the height of the water.");
-  await page.getByRole("button", { name: "Develop this work" }).click();
+  await continueSlide(page);
+  await continueSlide(page);
   await page
-    .getByRole("textbox", { name: "Developed draft or revision" })
+    .getByLabel("Developed draft or revision")
     .fill("The pebbles raise the water so the crow can reach it.");
+  await continueSlide(page);
   await page
-    .getByRole("textbox", {
-      name: "What did you change, and why does it improve the work?",
-    })
+    .getByLabel("What did you change, and why does it improve the work?")
     .fill("I named the action and its effect.");
-  await page.getByRole("button", { name: "Apply the method again" }).click();
+  await continueSlide(page);
   await page
-    .getByRole("textbox", { name: "Independent transfer", exact: true })
+    .getByLabel("Independent transfer", { exact: true })
     .fill("The hare’s choice makes the outcome possible.");
-  for (const select of await page.locator(".unit-criterion select").all())
-    await select.selectOption("again");
-  await page.getByRole("button", { name: "Save lesson and review" }).click();
+  await continueSlide(page);
+  for (let i = 0; i < 3; i++) {
+    await page
+      .getByRole("radio", { name: "I need more practice", exact: true })
+      .check();
+    await continueSlide(page);
+  }
   await expect(
     page.getByRole("heading", { name: "Work on one part first" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: /Open recommended practice/ }).click();
-  await expect(
-    page.getByLabel("Your focused practice", { exact: true }),
-  ).toBeFocused();
   await page
-    .getByRole("link", { name: "Continue the unit", exact: true })
-    .click();
+    .getByLabel("Your focused practice", { exact: true })
+    .fill("I can explain the crow's action with an exact detail.");
+  await continueSlide(page);
+  await page
+    .getByRole("checkbox", {
+      name: "I compared my work and identified a next step.",
+    })
+    .check();
+  await continueSlide(page);
+  await page.getByRole("button", { name: "Next lesson", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Test an interpretation", exact: true }),
   ).toBeVisible();
+  await advanceTo(page, page.getByLabel("Your reading notes or first attempt"));
   await page
-    .getByRole("textbox", { name: "Your reading notes or first attempt" })
+    .getByLabel("Your reading notes or first attempt")
     .fill("A second saved attempt.");
   await page.goto("/#dashboard");
   await page.getByRole("button", { name: "Continue learning" }).click();
   await expect(page).toHaveURL(/r-cause~1/);
   await expect(
-    page.getByRole("textbox", { name: "Your reading notes or first attempt" }),
+    page.getByLabel("Your reading notes or first attempt"),
   ).toHaveValue("A second saved attempt.");
 });
 test("new workspaces reflow and meet automated accessibility checks", async ({

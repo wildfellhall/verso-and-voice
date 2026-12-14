@@ -1,3 +1,4 @@
+import LessonPlayer from "./LessonPlayer";
 import { InlineWordmark } from "./Wordmark";
 import { AudioButton } from "./AudioGuide";
 import CourseOverview from "./CourseOverview";
@@ -1410,8 +1411,6 @@ function WordPractice({
       return { inference: "", associations: "", parts: "", sentence: "" };
     }
   });
-  const reveal = !!draft.revealed;
-  const setReveal = (value: boolean) => change("revealed", value);
   const young = (state.profile?.grade ?? 0) < 3;
   const change = (field: string, value: string | boolean) => {
     const next = { ...draft, [field]: value };
@@ -1450,21 +1449,94 @@ function WordPractice({
     );
     close();
   };
+  const steps = [
+    "context",
+    "infer",
+    "connect",
+    ...(!young ? ["parts"] : []),
+    "compare",
+    "use",
+    "review",
+  ];
+  const savedStep =
+    draft.flowStep ??
+    (draft.revealed
+      ? draft.sentence.trim()
+        ? "use"
+        : "compare"
+      : draft.inference.trim()
+        ? "infer"
+        : "context");
+  const step = steps.includes(savedStep) ? savedStep : "context";
+  const index = steps.indexOf(step);
+  const move = (flowStep: string) => change("flowStep", flowStep);
+  const titles: Record<string, string> = {
+    context: word.word,
+    infer: "What can you work out?",
+    connect: "Connect it to words you know",
+    parts: "Look for word parts",
+    compare: "Compare with the meaning",
+    use: "Make the word your own",
+    review: "Review your recall",
+  };
+  const disabled =
+    step === "infer"
+      ? !draft.inference.trim()
+      : step === "connect"
+        ? !draft.associations.trim()
+        : step === "parts"
+          ? !draft.parts.trim()
+          : step === "use"
+            ? !draft.sentence.trim()
+            : step === "review"
+              ? !draft.recall || !draft.sentence.trim()
+              : false;
+  const next = () => {
+    if (disabled) return;
+    if (step === "review") {
+      finish(draft.recall);
+      return;
+    }
+    const nextStep = steps[index + 1];
+    const nextDraft = {
+      ...draft,
+      flowStep: nextStep,
+      ...(nextStep === "compare" ? { revealed: true } : {}),
+    };
+    setDraft(nextDraft);
+    update((s) => ({
+      ...s,
+      wordDrafts: { ...s.wordDrafts, [word.id]: nextDraft },
+    }));
+  };
   return (
-    <div className="word-practice focused-word">
-      <button className="back-link" onClick={close}>
-        <Arrow back />
-        My word collection
-      </button>
-      <div className="activity-heading">
-        <p className="activity-context">
-          Vocabulary / {state.words[word.id] ? "Word review" : "New word"} ·{" "}
-          {reveal ? "2. Use & reflect" : "1. Infer & connect"}
-        </p>
-        <h1 className="word-title">{word.word}</h1>
-      </div>
-      <div className="activity-spread">
-        <aside className="activity-source" aria-label="Word in context">
+    <LessonPlayer
+      context={`Vocabulary / ${word.word}`}
+      title={titles[step]}
+      stepKey={`${word.id}:${step}`}
+      position={index + 1}
+      total={steps.length}
+      onBack={index > 0 ? () => move(steps[index - 1]) : undefined}
+      onContinue={next}
+      disabled={disabled}
+      hint={
+        step === "review"
+          ? "Choose how recalling the meaning felt."
+          : "Add your response before continuing."
+      }
+      tools={
+        <>
+          <button className="plain-link" onClick={close}>
+            My word collection
+          </button>
+          <button className="plain-link" onClick={() => move("context")}>
+            Return to the context
+          </button>
+        </>
+      }
+    >
+      {step === "context" && (
+        <>
           <blockquote>{word.context}</blockquote>
           <AudioButton
             text={word.context}
@@ -1472,112 +1544,114 @@ function WordPractice({
             voice={state.audioVoice}
             label="Hear the context"
           />
-          {reveal && (
-            <div className="word-meaning">
-              <h2>Meaning and word parts</h2>
-              <p>{word.meaning}</p>
-              <p>{word.parts}</p>
-              <p className="model-text">{word.example}</p>
-              <Source href={word.source}>Word reference</Source>
-            </div>
-          )}
-        </aside>
-        <section className="activity-response lesson-sheet">
-          {!reveal ? (
-            <>
-              <h2>What can you work out?</h2>
-              <label>
-                What do you think it means?
-                <textarea
-                  rows={4}
-                  value={draft.inference}
-                  onChange={(e) => change("inference", e.target.value)}
-                  placeholder={
-                    young
-                      ? "Use a clue from the sentence."
-                      : "Use the context, or recall what you know."
-                  }
-                />
-              </label>
-              <label>
-                {young
-                  ? "What other word does it remind you of?"
-                  : "Related words or synonyms you already know"}
+        </>
+      )}
+      {step === "infer" && (
+        <>
+          <blockquote>{word.context}</blockquote>
+          <label>
+            What do you think it means?
+            <textarea
+              rows={5}
+              value={draft.inference}
+              onChange={(e) => change("inference", e.target.value)}
+              placeholder="Use a clue from the sentence, or recall what you know."
+            />
+          </label>
+        </>
+      )}
+      {step === "connect" && (
+        <>
+          <label>
+            {young
+              ? "What other word does it remind you of?"
+              : "Related words or synonyms you already know"}
+            <textarea
+              rows={4}
+              value={draft.associations}
+              onChange={(e) => change("associations", e.target.value)}
+            />
+          </label>
+          <details className="slide-reference">
+            <summary>Context and your inference</summary>
+            <p>{word.context}</p>
+            <p>{draft.inference}</p>
+          </details>
+        </>
+      )}
+      {step === "parts" && (
+        <>
+          <p>{word.word}</p>
+          <label>
+            Do you recognize a root or word part?
+            <textarea
+              rows={4}
+              value={draft.parts}
+              onChange={(e) => change("parts", e.target.value)}
+              placeholder="An inference is welcome. We’ll check it next."
+            />
+          </label>
+        </>
+      )}
+      {step === "compare" && (
+        <>
+          <p>{word.meaning}</p>
+          <p>{word.parts}</p>
+          <blockquote className="model-text">{word.example}</blockquote>
+          <Source href={word.source}>Word reference</Source>
+          <details className="slide-reference">
+            <summary>Your first inference</summary>
+            <p>{draft.inference}</p>
+            <p>{draft.associations}</p>
+            <p>{draft.parts}</p>
+          </details>
+        </>
+      )}
+      {step === "use" && (
+        <>
+          <p>
+            <strong>{word.word}</strong> — {word.meaning}
+          </p>
+          <label>
+            Use the word in a sentence of your own
+            <textarea
+              rows={7}
+              value={draft.sentence}
+              onChange={(e) => change("sentence", e.target.value)}
+            />
+          </label>
+          <details className="slide-reference">
+            <summary>Word parts and example</summary>
+            <p>{word.parts}</p>
+            <p className="model-text">{word.example}</p>
+            <Source href={word.source}>Word reference</Source>
+          </details>
+        </>
+      )}
+      {step === "review" && (
+        <>
+          <blockquote>{draft.sentence}</blockquote>
+          <fieldset className="review-options">
+            <legend>How did recalling the meaning feel?</legend>
+            {[
+              ["again", "I need more practice"],
+              ["help", "I needed a little help"],
+              ["remember", "I remembered it"],
+            ].map(([v, l]) => (
+              <label key={v}>
                 <input
-                  value={draft.associations}
-                  onChange={(e) => change("associations", e.target.value)}
+                  type="radio"
+                  name="word-recall"
+                  checked={draft.recall === v}
+                  onChange={() => change("recall", v)}
                 />
+                {l}
               </label>
-              {!young && (
-                <label>
-                  Do you recognize a root or word part?
-                  <input
-                    value={draft.parts}
-                    onChange={(e) => change("parts", e.target.value)}
-                    placeholder="An inference is welcome. We’ll check it next."
-                  />
-                </label>
-              )}
-              <Button
-                disabled={
-                  !draft.inference.trim() ||
-                  !draft.associations.trim() ||
-                  (!young && !draft.parts.trim())
-                }
-                onClick={() => setReveal(true)}
-              >
-                Compare with the meaning
-                <Arrow />
-              </Button>
-            </>
-          ) : (
-            <>
-              <h2>Make the word your own</h2>
-              <details>
-                <summary>Your first inference</summary>
-                <p>{draft.inference}</p>
-                <p>{draft.associations}</p>
-                <p>{draft.parts}</p>
-                <button className="plain-link" onClick={() => setReveal(false)}>
-                  Edit my inference
-                </button>
-              </details>
-              <label>
-                Use the word in a sentence of your own
-                <textarea
-                  rows={7}
-                  value={draft.sentence}
-                  onChange={(e) => change("sentence", e.target.value)}
-                />
-              </label>
-              <p>How did recalling the meaning feel?</p>
-              <div className="rating-buttons">
-                <Button
-                  secondary
-                  disabled={!draft.sentence.trim()}
-                  onClick={() => finish("again")}
-                >
-                  I need more practice
-                </Button>
-                <Button
-                  secondary
-                  disabled={!draft.sentence.trim()}
-                  onClick={() => finish("help")}
-                >
-                  I needed a little help
-                </Button>
-                <Button
-                  disabled={!draft.sentence.trim()}
-                  onClick={() => finish("remember")}
-                >
-                  I remembered it
-                </Button>
-              </div>
-            </>
-          )}
-        </section>
-      </div>
-    </div>
+            ))}
+          </fieldset>
+        </>
+      )}
+    </LessonPlayer>
   );
 }
 

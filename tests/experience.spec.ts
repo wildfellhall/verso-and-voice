@@ -1,3 +1,4 @@
+import { advanceTo, continueSlide } from "./slide-helpers";
 import { mockReading } from "./gutenberg-fixture";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -110,15 +111,28 @@ test("onboarding, diagnostic, reflection, saved revisions, XP, and vocabulary re
   await page
     .getByRole("button", { name: "Explore a word", exact: true })
     .click();
+  await advanceTo(page, page.getByLabel("What do you think it means?"));
   await page
     .getByLabel("What do you think it means?")
     .fill("A seed begins to grow.");
+  await advanceTo(
+    page,
+    page.getByLabel("What other word does it remind you of?"),
+  );
   await page.getByLabel("What other word does it remind you of?").fill("grow");
-  await page.getByRole("button", { name: "Compare with the meaning" }).click();
+  await continueSlide(page);
+  await advanceTo(
+    page,
+    page.getByLabel("Use the word in a sentence of your own"),
+  );
   await page
     .getByLabel("Use the word in a sentence of your own")
     .fill("My bean will sprout.");
-  await page.getByRole("button", { name: "I remembered it" }).click();
+  await continueSlide(page);
+  await page
+    .getByRole("radio", { name: "I remembered it", exact: true })
+    .check();
+  await continueSlide(page);
   await expect(
     page.getByRole("button", { name: /sprout Review/ }),
   ).toBeVisible();
@@ -322,6 +336,10 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     .selectOption("1");
   await page.getByRole("button", { name: "Save project & begin" }).click();
   await expect(page.getByText("Chapters I–VI", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Session 1 of 7 · Planned for Dec 25", { exact: true }),
+  ).toBeVisible();
+
   await page
     .getByRole("link", { name: "Read assigned text", exact: true })
     .click();
@@ -333,12 +351,18 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     .getByRole("link", { name: "Return to my project", exact: true })
     .click();
   await expect(page.getByText("Chapters I–VI", { exact: true })).toBeVisible();
-  await expect(page.locator(".curated-prompt")).toContainText(
-    "first-impression note",
-  );
   await expect(
     page.getByText("Session 1 of 7 · Planned for Dec 25", { exact: true }),
   ).toBeVisible();
+
+  await advanceTo(page, page.locator(".curated-prompt"));
+  await expect(page.locator(".curated-prompt")).toContainText(
+    "first-impression note",
+  );
+  await advanceTo(
+    page,
+    page.getByRole("textbox", { name: "Your work", exact: true }),
+  );
   await page
     .getByRole("textbox", { name: "Your work", exact: true })
     .fill(
@@ -361,14 +385,20 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     .click();
   await page.reload();
   for (let i = 0; i < 7; i++) {
+    await advanceTo(
+      page,
+      page.getByRole("textbox", { name: "Your work", exact: true }),
+    );
     await page
       .getByRole("textbox", { name: "Your work", exact: true })
       .fill(
         `Session ${i + 1}: I connect the garden’s enclosure with changing relationships, while distinguishing the novel’s beliefs from medical claims.`,
       );
-    await page
-      .getByRole("button", { name: "Review your response", exact: true })
-      .click();
+    await continueSlide(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Consider your next revision",
+    );
+    await continueSlide(page);
     await page
       .getByRole("textbox", {
         name: "What would you keep, change, or think about further?",
@@ -377,12 +407,7 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
       .fill(
         "I would use a more precise detail and consider an alternative explanation.",
       );
-    await page
-      .getByRole("button", {
-        name: i === 6 ? "Finish my project" : "Complete session",
-        exact: true,
-      })
-      .click();
+    await continueSlide(page);
     if (i === 3) {
       await navigate(page, "My desk");
       await expect(
@@ -404,12 +429,13 @@ test("a curated book unit honors choices, custom dates, progress and saved work"
     .click();
   await page.getByText("Project outline & timeline", { exact: true }).click();
   await page.getByLabel("Go to session").selectOption("0");
-  await page
-    .getByRole("button", { name: "Review your response", exact: true })
-    .click();
-  await page
-    .getByRole("button", { name: "Save revision", exact: true })
-    .click();
+  await expect(
+    page.getByRole("textbox", {
+      name: "What would you keep, change, or think about further?",
+      exact: true,
+    }),
+  ).toHaveValue(/precise detail/);
+  await continueSlide(page);
   await navigate(page, "My desk");
   await expect(page.getByText("280 XP", { exact: true })).toBeVisible();
   await navigate(page, "Notebook");
@@ -598,9 +624,13 @@ test("library direct links preserve a young learner’s age filter", async ({
   await page.getByRole("tab", { name: "Plan a project" }).click();
   await page.getByRole("button", { name: /Passage project/ }).click();
   await page.getByRole("button", { name: "Save project & begin" }).click();
-  await expect(page.locator(".reading-panel")).toContainText("a thirsty Crow");
+  await expect(page.locator(".literary-passage")).toContainText(
+    "a thirsty Crow",
+  );
   await page.reload();
-  await expect(page.locator(".reading-panel")).toContainText("a thirsty Crow");
+  await expect(page.locator(".literary-passage")).toContainText(
+    "a thirsty Crow",
+  );
 });
 
 test("a guest keeps a passage plan through check-in and uses mobile project navigation", async ({
@@ -678,6 +708,10 @@ test("a guest keeps a passage plan through check-in and uses mobile project navi
   ).toHaveValue("1");
   await page.getByRole("button", { name: "Save project & begin" }).click();
   await expect(page.locator(".literary-passage")).toContainText("roses");
+  await advanceTo(
+    page,
+    page.getByRole("textbox", { name: "Your work", exact: true }),
+  );
   await page
     .getByRole("textbox", { name: "Your work", exact: true })
     .fill("The enclosing walls make the garden feel like a secret.");
@@ -774,6 +808,8 @@ test("existing passage projects retain their writing and selected creative forma
   await expect(
     page.getByText("An illustrated reading.", { exact: true }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(
     page.getByText("Session 3 of 4 · Planned for Dec 24", { exact: true }),
   ).toBeVisible();

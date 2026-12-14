@@ -1,3 +1,4 @@
+import { advanceTo, continueSlide } from "./slide-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { emptyState } from "../src/logic";
@@ -77,9 +78,11 @@ test("a new book saves its third curated choice, schedule, and response through 
   await page
     .getByRole("combobox", { name: "Go to session", exact: true })
     .selectOption("3");
+  await advanceTo(page, page.locator(".curated-prompt"));
   await expect(page.locator(".curated-prompt")).toContainText(
     "Compare the Woozle tracks with the discovered pole",
   );
+  await advanceTo(page, page.getByLabel("Your work", { exact: true }));
   await page
     .getByLabel("Your work", { exact: true })
     .fill(
@@ -122,25 +125,39 @@ test("rare words remain legible on phones and original word work survives saving
   await page
     .getByRole("button", { name: /floccinaucinihilipilification/ })
     .click();
+  await advanceTo(page, page.getByLabel("What do you think it means?"));
   await page
     .getByLabel("What do you think it means?")
     .fill("Dismissing something as worthless.");
+  await advanceTo(
+    page,
+    page.getByLabel("Related words or synonyms you already know"),
+  );
   await page
     .getByLabel("Related words or synonyms you already know")
     .fill("dismissal, devaluation");
+  await advanceTo(
+    page,
+    page.getByLabel("Do you recognize a root or word part?"),
+  );
   await page
     .getByLabel("Do you recognize a root or word part?")
     .fill("I am unsure about the parts.");
-  await page.getByRole("button", { name: "Compare with the meaning" }).click();
+  await continueSlide(page);
   await expect(
     page.getByRole("link", { name: "Word reference" }),
   ).toHaveAttribute("href", /dictionary.cambridge.org/);
+  await advanceTo(
+    page,
+    page.getByLabel("Use the word in a sentence of your own"),
+  );
   await page
     .getByLabel("Use the word in a sentence of your own")
     .fill(
       "The critic’s floccinaucinihilipilification ignored the notebook’s careful observations.",
     );
   await accessible(page);
+  await page.getByText("Word parts and example", { exact: true }).click();
   expect(
     await page
       .locator(".model-text")
@@ -150,9 +167,11 @@ test("rare words remain legible on phones and original word work survives saving
     path: "artifacts/balanced-long-word-320.png",
     fullPage: true,
   });
+  await continueSlide(page);
   await page
-    .getByRole("button", { name: "I needed a little help", exact: true })
-    .click();
+    .getByRole("radio", { name: "I needed a little help", exact: true })
+    .check();
+  await continueSlide(page);
   await page.reload();
   const saved = await page.evaluate(
     () =>

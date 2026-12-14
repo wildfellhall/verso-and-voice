@@ -13,4 +13,4 @@ A K–12 literacy enrichment prototype centered on reading, independent interpre
 - Recommendations informed by 54 interests, saved books, and reading preferences.
 - 272 vocabulary entries with contextual inference, word-part study, original usage, subject filters, and spaced review.
 - A close-reading demonstration, preserved drafts, a shared notebook, browser-local progress, and work export.
-- Focused lesson workspaces with collapsible tools, saved activity steps, and source/response layouts that adapt to screen size.
+- Guided lessons and projects with one changing activity slide, Back/Continue navigation, automatic draft saving, and optional reference text.

@@ -96,6 +96,7 @@ export interface PendingPlan {
   activities: string[];
 }
 export interface Project {
+  activitySteps?: Record<string, string>;
   plan?: BookPlan;
   sessionDates?: string[];
   id: string;
@@ -150,6 +151,8 @@ export interface State {
       parts: string;
       sentence: string;
       revealed?: boolean;
+      flowStep?: string;
+      recall?: "again" | "help" | "remember";
     }
   >;
   projects: Project[];

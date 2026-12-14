@@ -9,6 +9,7 @@ export function Button({
   disabled = false,
   type = "button",
   className = "",
+  describedBy,
 }: {
   children: ReactNode;
   onClick?: () => void;
@@ -16,6 +17,7 @@ export function Button({
   disabled?: boolean;
   type?: "button" | "submit";
   className?: string;
+  describedBy?: string;
 }) {
   return (
     <button
@@ -23,6 +25,7 @@ export function Button({
       className={`button ${secondary ? "secondary" : ""} ${className}`}
       onClick={onClick}
       disabled={disabled}
+      aria-describedby={describedBy}
     >
       {children}
     </button>

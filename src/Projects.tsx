@@ -1,3 +1,4 @@
+import LessonPlayer from "./LessonPlayer";
 import { useState } from "react";
 import { books } from "./books";
 import { formats } from "./content";
@@ -164,7 +165,6 @@ export function ProjectWorkspace({
   const [phase, setPhase] = useState(
     Math.min(project?.phase ?? 0, Math.max(0, sessions.length - 1)),
   );
-  const [review, setReview] = useState(false);
   const [editing, setEditing] = useState(false);
   const [dates, setDates] = useState(
     project ? sessions.map((_, i) => projectDate(project, i)) : [],
@@ -191,7 +191,6 @@ export function ProjectWorkspace({
     }));
   const navigate = (n: number) => {
     setPhase(n);
-    setReview(false);
     change({ phase: n });
   };
   const finish = () => {
@@ -213,25 +212,81 @@ export function ProjectWorkspace({
         : "Session complete. 40 XP added.",
     );
     if (projectComplete(updated)) go("projects", "completed");
-    else {
-      setPhase(next);
-      setReview(false);
-      document
-        .querySelector(".activity-heading")
-        ?.scrollIntoView({ block: "start" });
-    }
+    else setPhase(next);
+  };
+  const steps = ["read", "choose", "write", "compare", "reflect"];
+  const savedStep =
+    project.activitySteps?.[String(phase)] ??
+    (response.trim() ? "write" : "read");
+  const step = steps.includes(savedStep) ? savedStep : "read";
+  const position = steps.indexOf(step);
+  const move = (activityStep: string) =>
+    change({
+      activitySteps: {
+        ...project.activitySteps,
+        [String(phase)]: activityStep,
+      },
+    });
+  const disabled =
+    step === "write"
+      ? !response.trim()
+      : step === "reflect"
+        ? !response.trim() || !reflection.trim()
+        : false;
+  const next = () => {
+    if (disabled) return;
+    if (step === "reflect") finish();
+    else move(steps[position + 1]);
+  };
+  const reading = (
+    <>
+      <h2>{session.reading}</h2>
+      {(session.excerpt || !project.plan) && (
+        <blockquote className="literary-passage">
+          {session.excerpt ?? book.excerpt}
+        </blockquote>
+      )}
+      <p>
+        <a
+          className="plain-link"
+          href={`#dashboard/library/${book.id}?read=1&project=${project.id}`}
+        >
+          Read assigned text
+          <Arrow />
+        </a>
+      </p>
+      <Source href={session.source || book.source}>
+        Open the text on Project Gutenberg
+      </Source>
+      {!session.excerpt && project.plan && (
+        <p>
+          Read the named chapters or selections before responding. You can
+          adjust the dates in the project timeline.
+        </p>
+      )}
+    </>
+  );
+  const titles: Record<string, string> = {
+    read: "Read the selection",
+    choose: "Choose your activity",
+    write: "Your response",
+    compare: "Consider your next revision",
+    reflect: "Reflect on your work",
   };
   return (
-    <>
-      <div className="activity-heading">
-        <p className="activity-context">
-          {book.title} / Session {phase + 1} of {sessions.length}
-        </p>
-        <h1>{session.title}</h1>
-      </div>
-      <details className="lesson-tools">
-        <summary>Project outline & timeline</summary>
-        <div className="lesson-tools-content">
+    <LessonPlayer
+      context={`${book.title} / Session ${phase + 1} of ${sessions.length} · ${session.title}`}
+      title={titles[step]}
+      stepKey={`${id}:${phase}:${step}`}
+      position={position + 1}
+      total={steps.length}
+      toolsLabel="Project outline & timeline"
+      onBack={position > 0 ? () => move(steps[position - 1]) : undefined}
+      onContinue={next}
+      disabled={disabled}
+      hint="Add your response before continuing."
+      tools={
+        <>
           <a href="#dashboard/projects" className="back-link">
             <Arrow back />
             My projects
@@ -358,58 +413,37 @@ export function ProjectWorkspace({
               </button>
             )}
           </details>
-        </div>
-      </details>
-      <div className="learning-columns project-columns curated-workspace">
-        <section className="reading-panel">
-          <p className="eyebrow">Assigned reading</p>
-          <h2>{session.reading}</h2>
-          {(session.excerpt || !project.plan) && (
-            <blockquote className="literary-passage">
-              {session.excerpt ?? book.excerpt}
-            </blockquote>
-          )}
-          <a
-            className="button secondary"
-            href={`#dashboard/library/${book.id}?read=1&project=${project.id}`}
-          >
-            Read assigned text
-            <Arrow />
-          </a>
-          <Source href={session.source || book.source}>
-            Open the text on Project Gutenberg
-          </Source>
-          {!session.excerpt && project.plan && (
-            <p className="reading-help">
-              Read the named chapters or selections before responding. You may
-              spread the reading over several days and adjust the timeline.
-            </p>
-          )}
-          <details className="support">
-            <summary>Reading context</summary>
-            <p>{book.note}</p>
-          </details>
-        </section>
-        <section className="writing-panel">
-          <p className="eyebrow">
+        </>
+      }
+    >
+      {step === "read" && (
+        <>
+          <p className="muted">
             Session {phase + 1} of {sessions.length} · Planned for{" "}
             {dateLabel(projectDate(project, phase))}
           </p>
-
+          {reading}
+          <details className="slide-reference">
+            <summary>Reading context</summary>
+            <p>{book.note}</p>
+          </details>
+        </>
+      )}
+      {step === "choose" && (
+        <>
           <label>
             Your activity
             <select
               value={choice}
-              onChange={(e) => {
+              onChange={(e) =>
                 change({
                   activities: sessions.map((_, i) =>
                     i === phase
                       ? e.target.value
                       : (project.activities?.[i] ?? "0"),
                   ),
-                });
-                setReview(false);
-              }}
+                })
+              }
             >
               {session.activities.map((a, i) => (
                 <option key={i} value={i}>
@@ -418,6 +452,11 @@ export function ProjectWorkspace({
               ))}
             </select>
           </label>
+          <p className="curated-prompt">{activity.prompt}</p>
+        </>
+      )}
+      {step === "write" && (
+        <>
           <p className="curated-prompt">{activity.prompt}</p>
           {!project.plan &&
             phase === 2 &&
@@ -431,7 +470,7 @@ export function ProjectWorkspace({
           <label>
             Your work
             <textarea
-              rows={10}
+              rows={9}
               value={response}
               onChange={(e) =>
                 change({
@@ -441,50 +480,47 @@ export function ProjectWorkspace({
               placeholder="Write your response, or describe and explain work made on paper."
             />
           </label>
-          <Button
-            secondary
-            disabled={!response.trim()}
-            onClick={() => setReview(!review)}
-          >
-            {review ? "Hide reflection guide" : "Review your response"}
-          </Button>
-          {review && (
-            <div className="model-panel">
-              <h3>Reflect before completing</h3>
-              <p>{session.comparison}</p>
-              <label>
-                What would you keep, change, or think about further?
-                <textarea
-                  rows={4}
-                  value={reflection}
-                  onChange={(e) =>
-                    change({
-                      reflections: {
-                        ...project.reflections,
-                        [phase]: e.target.value,
-                      },
-                    })
-                  }
-                />
-              </label>
-            </div>
-          )}
-          <div className="session-finish">
-            <Button
-              disabled={!response.trim() || !reflection.trim()}
-              onClick={finish}
-            >
-              {project.completed.includes(String(phase))
-                ? "Save revision"
-                : completedCount(project) === sessions.length - 1
-                  ? "Finish my project"
-                  : "Complete session"}
-              <Arrow />
-            </Button>
-            <p>Your response and reflection save as you write.</p>
-          </div>
-        </section>
-      </div>
-    </>
+          <details className="slide-reference">
+            <summary>Refer to the reading</summary>
+            {reading}
+          </details>
+        </>
+      )}
+      {step === "compare" && (
+        <>
+          <p>{session.comparison}</p>
+          <details className="slide-reference">
+            <summary>Your response</summary>
+            <p className="preserve-lines">{response}</p>
+          </details>
+        </>
+      )}
+      {step === "reflect" && (
+        <>
+          <label>
+            What would you keep, change, or think about further?
+            <textarea
+              rows={6}
+              value={reflection}
+              onChange={(e) =>
+                change({
+                  reflections: {
+                    ...project.reflections,
+                    [phase]: e.target.value,
+                  },
+                })
+              }
+            />
+          </label>
+          <details className="slide-reference">
+            <summary>Your response</summary>
+            <p className="preserve-lines">{response}</p>
+          </details>
+          <p className="muted">
+            Continue saves this session and opens the next activity.
+          </p>
+        </>
+      )}
+    </LessonPlayer>
   );
 }

@@ -11,10 +11,11 @@ import { projectSessions, nextPhase } from "./project-plans";
 import { AudioButton, AudioSettings } from "./AudioGuide";
 import { addDays, award, dateKey } from "./logic";
 import { Button, Heading, Source } from "./ui";
-import { Arrow } from "./art";
 import { evidence } from "./curriculum";
+import LessonPlayer from "./LessonPlayer";
 import type { State, View } from "./types";
-import type { SessionDraft } from "./course-types";
+import type { SessionDraft, PracticeRating } from "./course-types";
+
 export default function CourseWorkshop({
   id,
   state,
@@ -43,7 +44,6 @@ export default function CourseWorkshop({
   const session = unit.sessions[index],
     key = sessionKey(unit.id, index),
     draft = state.courseWork?.[key] ?? blankSession();
-  const tab = draft.step ?? 0;
   const change = (patch: Partial<SessionDraft>) =>
     update((s) => ({
       ...s,
@@ -53,12 +53,11 @@ export default function CourseWorkshop({
         [key]: { ...(s.courseWork?.[key] ?? blankSession()), ...patch },
       },
     }));
-  const support = needsSupport(state, unit, draft),
-    audio = { rate: state.audioRate, voice: state.audioVoice };
-  const selected = state.projects.find((p) => p.id === draft.projectId),
-    projectSession = selected
-      ? projectSessions(selected)[nextPhase(selected)]
-      : undefined;
+  const audio = { rate: state.audioRate, voice: state.audioVoice };
+  const selected = state.projects.find((p) => p.id === draft.projectId);
+  const projectSession = selected
+    ? projectSessions(selected)[nextPhase(selected)]
+    : undefined;
   const sourceBooks = unit.books
     .map((id) => books.find((b) => b.id === id))
     .filter((b) => !!b);
@@ -67,44 +66,194 @@ export default function CourseWorkshop({
       ?.map((id) => words.find((w) => w.id === id))
       .filter((w) => !!w) ??
     vocabularyStartingWords(state, words)
-      .sort((a, b) => {
-        const ad = state.words[a.id]?.due ?? "9999",
-          bd = state.words[b.id]?.due ?? "9999";
-        return ad.localeCompare(bd);
-      })
+      .sort((a, b) =>
+        (state.words[a.id]?.due ?? "9999").localeCompare(
+          state.words[b.id]?.due ?? "9999",
+        ),
+      )
       .slice(0, 3);
-  const pinWords = () => {
-    if (unit.track === "Vocabulary" && !draft.wordIds)
-      change({ wordIds: currentWords.map((w) => w.id) });
-  };
-  const finished = !!draft.completed,
-    ready = sessionReady(draft, session.review);
+  const support = draft.supportAssigned ?? needsSupport(state, unit, draft);
+  const ready = sessionReady(draft, session.review);
   const canFinish =
     !!draft.response.trim() &&
     !!draft.revision.trim() &&
     !!draft.transfer.trim() &&
     !!draft.reflection.trim() &&
     session.review.every((c) => !!draft.ratings[c]);
-  const openPractice = () => {
-    const practice =
-      document.querySelector<HTMLDetailsElement>(".targeted-support");
-    if (!practice) return;
-    practice.open = true;
-    practice.scrollIntoView({ block: "start" });
-    practice.querySelector("textarea")?.focus({ preventScroll: true });
+  const sourceSteps =
+    unit.track === "Vocabulary"
+      ? currentWords.map((_, i) => `word:${i}`)
+      : sourceBooks.map((b) => `source:${b.id}`);
+  const steps = [
+    ...(support ? ["support", "support-compare"] : []),
+    "instruction",
+    ...sourceSteps,
+    "respond",
+    "compare",
+    ...(unit.track === "Vocabulary"
+      ? currentWords.map((_, i) => `meaning:${i}`)
+      : []),
+    "revise",
+    "reflect",
+    "transfer",
+    ...session.review.map((_, i) => `review:${i}`),
+    "done",
+  ];
+  // Earlier three-tab drafts map to their unfinished work without replacing it.
+  const initial = draft.completed
+    ? "done"
+    : draft.step === 2
+      ? "transfer"
+      : draft.step === 1
+        ? draft.revision.trim()
+          ? "revise"
+          : "compare"
+        : draft.response.trim()
+          ? "respond"
+          : support
+            ? "support"
+            : "instruction";
+  const savedStep = draft.flowStep ?? initial;
+  const step = [
+    ...steps,
+    "challenge",
+    "return",
+    "return-rating",
+    "support",
+    "support-compare",
+  ].includes(savedStep)
+    ? savedStep
+    : "instruction";
+  const position = Math.max(0, steps.indexOf(step));
+  const returnStep = steps.includes(draft.returnStep ?? "")
+    ? draft.returnStep!
+    : draft.completed
+      ? "done"
+      : "instruction";
+  const move = (flowStep: string, patch: Partial<SessionDraft> = {}) =>
+    change({
+      flowStep,
+      supportAssigned: support,
+      ...(unit.track === "Vocabulary" && !draft.wordIds
+        ? { wordIds: currentWords.map((w) => w.id) }
+        : {}),
+      ...patch,
+    });
+  const reference = (
+    <details className="slide-reference">
+      <summary>Refer to the reading</summary>
+      {sourceBooks.map((b) => (
+        <article key={b.id}>
+          <h3>{b.title}</h3>
+          <blockquote>{b.excerpt}</blockquote>
+          <Source href={b.source}>{b.author} · Project Gutenberg</Source>
+        </article>
+      ))}
+      {unit.track === "Vocabulary" &&
+        currentWords.map((w, i) => (
+          <article key={`${w.id}:${i}`}>
+            <h3>{w.word}</h3>
+            <p>{w.context}</p>
+            {draft.modelSeen && <p>{w.meaning}</p>}
+          </article>
+        ))}
+    </details>
+  );
+  const prior = (
+    <details className="slide-reference">
+      <summary>Your earlier writing</summary>
+      <p className="preserve-lines">{draft.revision || draft.response}</p>
+    </details>
+  );
+  const word = currentWords[Number(step.split(":")[1])];
+  const book = sourceBooks.find((b) => b.id === step.split(":")[1]);
+  const criterion = session.review[Number(step.split(":")[1])];
+  const titles: Record<string, string> = {
+    instruction: session.title,
+    respond: "Try your interpretation",
+    compare: "Consider a worked approach",
+    revise: "Develop your draft",
+    reflect: "Explain your revision",
+    transfer: "Use fresh evidence",
+    done: "Your lesson is saved",
+    support: "Work on one part first",
+    "support-compare": "Review your focused practice",
+    challenge: "Try a challenge",
+    return: "Try the skill again",
+    "return-rating": "Review your return",
   };
-  const move = (tab: number) => {
-    pinWords();
-    window.speechSynthesis?.cancel();
-    change({ step: tab });
-    window.scrollTo({ top: 0, behavior: "instant" });
+  const title = step.startsWith("source:")
+    ? (book?.title ?? "Read the selection")
+    : step.startsWith("word:")
+      ? (word?.word ?? "Read the context")
+      : step.startsWith("meaning:")
+        ? `Consider ${word?.word ?? "the meaning"}`
+        : step.startsWith("review:")
+          ? "Review one part of your work"
+          : titles[step];
+  const disabled =
+    step === "respond"
+      ? !draft.response.trim()
+      : step === "compare" || step.startsWith("meaning:")
+        ? !draft.response.trim()
+        : step === "revise"
+          ? !draft.revision.trim()
+          : step === "reflect"
+            ? !draft.reflection.trim()
+            : step === "transfer"
+              ? !draft.transfer.trim()
+              : step.startsWith("review:")
+                ? !draft.ratings[criterion] ||
+                  (position === steps.length - 2 && !canFinish)
+                : step === "support"
+                  ? !draft.supportResponse.trim()
+                  : step === "support-compare"
+                    ? !draft.supportReviewed
+                    : step === "return"
+                      ? !draft.reviewResponse.trim()
+                      : step === "return-rating"
+                        ? !draft.reviewRating
+                        : false;
+  const next = () => {
+    if (disabled) return;
+    if (step === "done") {
+      if (index === unit.sessions.length - 1) go("courses", unit.track);
+      else go("workshop", `${unit.id}~${index + 1}`);
+      return;
+    }
+    if (step === "challenge") return move(returnStep);
+    if (step === "return") return move("return-rating");
+    if (step === "return-rating")
+      return move("done", {
+        due: addDays(dateKey(), draft.reviewRating === "independent" ? 7 : 1),
+      });
+    if (step === "support-compare" && draft.completed) return move("done");
+    if (position === steps.length - 2) {
+      update((s) => ({
+        ...s,
+        activeTrack: unit.track,
+        courseWork: {
+          ...s.courseWork,
+          [key]: {
+            ...(s.courseWork?.[key] ?? draft),
+            completed: new Date().toISOString(),
+            due: addDays(dateKey(), ready ? 3 : 1),
+            flowStep: !ready && !draft.supportReviewed ? "support" : "done",
+            supportAssigned: support || !ready,
+          },
+        },
+        xpEvents: award(s.xpEvents, `course-${key}`, 30),
+      }));
+      return;
+    }
+    move(steps[position + 1], step === "respond" ? { modelSeen: true } : {});
   };
   if (!state.diagnosed)
     return (
-      <div>
+      <>
         <Heading title={unit.title}>{unit.goal}</Heading>
         <Button onClick={start}>Start check-in to save your work</Button>
-      </div>
+      </>
     );
   if (
     unit.track === "Cultivator" &&
@@ -112,555 +261,452 @@ export default function CourseWorkshop({
     state.profile.grade < unit.minGrade
   )
     return (
-      <div>
+      <>
         <Heading title="A unit for a later reading collection">
-          This unit uses the older-learner collection. Your current courses
-          offer other ways to practice the same kinds of reading and writing.
+          Your courses offer other ways to practice these reading and writing
+          skills.
         </Heading>
         <Button onClick={() => go("courses", "Reader")}>
           Open Reader units
         </Button>
-      </div>
+      </>
     );
-  return (
-    <div className="course-workshop course-studio">
-      <div className="activity-heading">
-        <p className="activity-context">
-          {unit.track} / {unit.title} · Lesson {index + 1} of{" "}
-          {unit.sessions.length}
-        </p>
-        <h1>{session.title}</h1>
-      </div>
-      <details className="lesson-tools">
-        <summary>Lesson tools & unit outline</summary>
-        <div className="lesson-tools-content">
-          <a className="back-link" href={`#dashboard/courses/${unit.track}`}>
-            <Arrow back />
-            {unit.track} units
-          </a>
-          <p>{unit.goal}</p>
-          <AudioSettings state={state} update={update} />
-          <aside className="unit-sidebar">
-            <p className="eyebrow">Unit sequence</p>
-            <nav aria-label="Unit lessons">
-              {unit.sessions.map((s, i) => (
-                <a
-                  key={s.title}
-                  href={`#dashboard/workshop/${unit.id}~${i}`}
-                  aria-current={i === index ? "step" : undefined}
-                >
-                  <span>{i + 1}</span>
-                  <span>
-                    {s.title}
-                    <small>
-                      {state.courseWork?.[sessionKey(unit.id, i)]?.completed
-                        ? "Completed · revisit"
-                        : i === index
-                          ? "Working here"
-                          : "Available"}
-                    </small>
-                  </span>
-                </a>
-              ))}
-            </nav>
-            <details className="project-connection">
-              <summary>Connect a book project</summary>
-              <label>
-                Project for this lesson
-                <select
-                  value={draft.projectId ?? ""}
-                  onChange={(e) => change({ projectId: e.target.value })}
-                >
-                  <option value="">Choose an ongoing project</option>
-                  {state.projects.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {books.find((b) => b.id === p.bookId)?.title ?? p.bookId}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {selected && projectSession ? (
-                <div>
-                  <strong>{projectSession.reading}</strong>
-                  <p>{projectSession.prompt}</p>
-                  <p>
-                    {projectSession.activities.find(
-                      (a) =>
-                        a.title === selected.activities?.[nextPhase(selected)],
-                    )?.prompt ?? projectSession.activities[0]?.prompt}
-                  </p>
-                  <a
-                    className="plain-link"
-                    href={`#dashboard/project/${selected.id}`}
-                  >
-                    Open this project
-                    <Arrow />
-                  </a>
-                </div>
-              ) : (
-                <p>
-                  Choose a project to keep its current reading and book-specific
-                  question alongside your unit work.
-                </p>
-              )}
-              <a className="plain-link" href="#dashboard/library">
-                Choose a book project
-                <Arrow />
-              </a>
-            </details>
-          </aside>
-        </div>
-      </details>
-      <div className="workshop-layout">
-        <div className="workshop-main">
-          {(support || (finished && !ready)) && (
-            <button
-              className="recommended-practice-link plain-link"
-              onClick={openPractice}
-            >
-              Open recommended practice · {unit.skill}
-              <Arrow />
-            </button>
-          )}
-          <nav className="workshop-tabs" aria-label="Lesson workspace">
-            <button
-              aria-current={tab === 0 ? "step" : undefined}
-              onClick={() => move(0)}
-            >
-              Read & investigate
-            </button>
-            <button
-              aria-current={tab === 1 ? "step" : undefined}
-              onClick={() => move(1)}
-            >
-              Develop & revise
-            </button>
-            <button
-              aria-current={tab === 2 ? "step" : undefined}
-              onClick={() => move(2)}
-            >
-              Transfer & review
-            </button>
-          </nav>
-          <div className="activity-spread" data-step={tab}>
-            <aside className="activity-source" aria-label="Lesson source">
-              <details className="instruction-note" open={tab === 0}>
-                <summary>Instruction</summary>
-                <p>{session.teaching}</p>
-                <AudioButton
-                  {...audio}
-                  text={`${session.title}. ${session.teaching}`}
-                  label="Listen to the instruction"
-                />
-              </details>
-              {unit.track === "Vocabulary" ? (
-                <div className="unit-word-set">
-                  <p>
-                    These words come from your placement and scheduled reviews.
-                    Save an inference before checking their meanings.
-                  </p>
-                  <details className="word-selection">
-                    <summary>Choose this lesson’s words</summary>
-                    {[0, 1, 2].map((i) => (
-                      <label key={i}>
-                        Word {i + 1}
-                        <select
-                          value={currentWords[i]?.id ?? ""}
-                          onChange={(e) => {
-                            const ids = currentWords.map((w) => w.id);
-                            ids[i] = e.target.value;
-                            change({ wordIds: ids });
-                          }}
-                        >
-                          {words.map((w) => (
-                            <option key={w.id} value={w.id}>
-                              {w.word}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    ))}
-                  </details>
-                  <a className="plain-link" href="#dashboard/vocabulary">
-                    Placement, collections & spaced word practice
-                    <Arrow />
-                  </a>
-                  {currentWords.map((w) => (
-                    <article key={w.id}>
-                      <h3>{w.word}</h3>
-                      <p>{w.context}</p>
-                      <AudioButton
-                        {...audio}
-                        text={`${w.word}. ${w.context}`}
-                        label={`Hear ${w.word} in context`}
-                      />
-                      <details>
-                        <summary onClick={pinWords}>
-                          Check meaning and word parts
-                        </summary>
-                        <p>{w.meaning}</p>
-                        <p>{w.parts}</p>
-                        <p>{w.example}</p>
-                        <Source href={w.source}>Dictionary source</Source>
-                      </details>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                sourceBooks.map((b) => (
-                  <article className="unit-reading" key={b.id}>
-                    <h3>{b.title}</h3>
-                    <p className="source-location">
-                      {b.location} · Opening reference for this unit
-                    </p>
-                    <blockquote>{b.excerpt}</blockquote>
-                    <AudioButton
-                      {...audio}
-                      text={b.excerpt}
-                      label={`Listen to ${b.title} excerpt`}
-                    />
-                    <div className="button-row">
-                      <a
-                        className="plain-link"
-                        href={`#dashboard/reading/${b.id}`}
-                      >
-                        Read the assigned chapters
-                        <Arrow />
-                      </a>
-                      <Source href={b.source}>
-                        {b.author} · Project Gutenberg
-                      </Source>
-                    </div>
-                  </article>
-                ))
-              )}
-            </aside>
-            <div className="activity-response">
-              {tab === 0 && (
-                <section className="lesson-sheet">
-                  <p className="lesson-task">{session.task}</p>
-                  <AudioButton
-                    {...audio}
-                    text={session.task}
-                    label="Hear the task"
-                  />
-                  <label>
-                    Your reading notes or first attempt
-                    <textarea
-                      rows={8}
-                      value={draft.response}
-                      onChange={(e) => {
-                        pinWords();
-                        change({
-                          response: e.target.value,
-                          ...(!draft.wordIds && unit.track === "Vocabulary"
-                            ? { wordIds: currentWords.map((w) => w.id) }
-                            : {}),
-                        });
-                      }}
-                    />
-                  </label>
-                  <Button
-                    disabled={!draft.response.trim()}
-                    onClick={() => {
-                      change({ modelSeen: true });
-                      move(1);
-                    }}
-                  >
-                    Develop this work
-                    <Arrow />
-                  </Button>
-                </section>
-              )}
-              {tab === 1 && (
-                <section className="lesson-sheet">
-                  <h3>Keep the first attempt; develop the next version</h3>
-                  <details>
-                    <summary>Your first attempt</summary>
-                    <p className="preserve-lines">
-                      {draft.response ||
-                        "Return to Read & investigate to make a first attempt."}
-                    </p>
-                  </details>
-                  {draft.response.trim() && (
-                    <div className="comparison-note">
-                      <p className="eyebrow">
-                        A worked approach · original commentary
-                      </p>
-                      <p>{session.model}</p>
-                      <p>
-                        This demonstrates a method. Your interpretation can
-                        differ when its evidence and reasoning hold.
-                      </p>
-                    </div>
-                  )}
-                  <label>
-                    Developed draft or revision
-                    <textarea
-                      rows={11}
-                      value={draft.revision}
-                      onChange={(e) => change({ revision: e.target.value })}
-                    />
-                  </label>
-                  <label>
-                    What did you change, and why does it improve the work?
-                    <textarea
-                      rows={4}
-                      value={draft.reflection}
-                      onChange={(e) => change({ reflection: e.target.value })}
-                    />
-                  </label>
-                  <Button
-                    disabled={
-                      !draft.response.trim() ||
-                      !draft.revision.trim() ||
-                      !draft.reflection.trim()
-                    }
-                    onClick={() => move(2)}
-                  >
-                    Apply the method again
-                    <Arrow />
-                  </Button>
-                </section>
-              )}
-              {tab === 2 && (
-                <section className="lesson-sheet">
-                  <h3>Use fresh evidence</h3>
-                  <p>{session.transfer}</p>
-                  {projectSession && (
-                    <div className="project-application">
-                      <h4>In your book project</h4>
-                      <p>
-                        <strong>{projectSession.reading}</strong>
-                      </p>
-                      <p>{projectSession.prompt}</p>
-                      <p>
-                        Apply this unit’s method to that book-specific question.
-                        Save the connection here; your project draft stays
-                        separate.
-                      </p>
-                    </div>
-                  )}
-                  <label>
-                    Independent transfer
-                    <textarea
-                      rows={8}
-                      value={draft.transfer}
-                      onChange={(e) => change({ transfer: e.target.value })}
-                    />
-                  </label>
-                  <h3>Review with evidence</h3>
-                  <p>
-                    Choose the description that matches what you actually did. A
-                    different interpretation can meet the same criteria.
-                  </p>
-                  {session.review.map((c) => (
-                    <label className="unit-criterion" key={c}>
-                      <span>{c}</span>
-                      <select
-                        aria-label={c}
-                        value={draft.ratings[c] ?? ""}
-                        onChange={(e) =>
-                          change({
-                            ratings: {
-                              ...draft.ratings,
-                              [c]: e.target.value as
-                                "independent" | "support" | "again",
-                            },
-                          })
-                        }
-                      >
-                        <option value="">Choose a review</option>
-                        <option value="independent">
-                          I can show this independently
-                        </option>
-                        <option value="support">I did this with support</option>
-                        <option value="again">I need more practice</option>
-                      </select>
-                    </label>
-                  ))}
-                  <Button
-                    disabled={!canFinish}
-                    onClick={() => {
-                      const updated = {
-                        ...draft,
-                        completed: new Date().toISOString(),
-                        due: addDays(dateKey(), ready ? 3 : 1),
-                      };
-                      update((s) => ({
-                        ...s,
-                        activeTrack: unit.track,
-                        courseWork: { ...s.courseWork, [key]: updated },
-                        xpEvents: award(s.xpEvents, `course-${key}`, 30),
-                      }));
-                    }}
-                  >
-                    Save lesson and review
-                    <Arrow />
-                  </Button>
-                  {finished && (
-                    <div className="button-row">
-                      <a
-                        className="button secondary"
-                        href={
-                          index < unit.sessions.length - 1
-                            ? `#dashboard/workshop/${unit.id}~${index + 1}`
-                            : `#dashboard/courses/${unit.track}`
-                        }
-                      >
-                        {index < unit.sessions.length - 1
-                          ? "Continue the unit"
-                          : "Return to course"}
-                        <Arrow />
-                      </a>
-                    </div>
-                  )}
-                </section>
-              )}
-            </div>
-          </div>
-          {finished && (
-            <details className="review-return">
-              <summary>Saved lesson & return practice</summary>
-              <h3>
-                {ready
-                  ? "Lesson and self-review saved"
-                  : "Targeted practice is recommended"}
-              </h3>
-              <p>
-                {ready
-                  ? "Return after a pause to apply the skill again."
-                  : "Your rubric identifies a skill to revisit. Use the focused practice below before revising; the next lesson and challenge remain available."}{" "}
-                Next review: {draft.due}.
-              </p>
-              <label>
-                Return task: {session.transfer}
-                <textarea
-                  value={draft.reviewResponse}
-                  onChange={(e) => change({ reviewResponse: e.target.value })}
-                  rows={4}
-                />
-              </label>
-              <label>
-                Review after returning
-                <select
-                  value={draft.reviewRating ?? ""}
-                  onChange={(e) =>
-                    change({
-                      reviewRating: e.target
-                        .value as SessionDraft["reviewRating"],
-                    })
-                  }
-                >
-                  <option value="">Choose</option>
-                  <option value="independent">Applied independently</option>
-                  <option value="support">Used support</option>
-                  <option value="again">Need another round</option>
-                </select>
-              </label>
-              <Button
-                disabled={!draft.reviewResponse.trim() || !draft.reviewRating}
-                onClick={() =>
-                  change({
-                    due: addDays(
-                      dateKey(),
-                      draft.reviewRating === "independent" ? 7 : 1,
-                    ),
-                  })
-                }
+  const tools = (
+    <>
+      <a href={`#dashboard/courses/${unit.track}`}>{unit.track} units</a>
+      <p>
+        {unit.title} · {unit.goal}
+      </p>
+      <AudioSettings state={state} update={update} />
+      <details>
+        <summary>Unit outline</summary>
+        <nav className="unit-sidebar" aria-label="Unit lessons">
+          {unit.sessions.map((s, i) => (
+            <p key={s.title}>
+              <a
+                href={`#dashboard/workshop/${unit.id}~${i}`}
+                aria-current={i === index ? "step" : undefined}
               >
-                Save this return
-              </Button>
-            </details>
-          )}
-          {(support || (finished && !ready)) && (
-            <details className="targeted-support" open={!draft.supportReviewed}>
-              <summary>Targeted practice for {unit.skill}</summary>
-              <p className="eyebrow">Selected practice · {unit.skill}</p>
-              <h3>Work on one part first</h3>
-              <p>{unit.support.teaching}</p>
-              <p>{unit.support.task}</p>
-              {session.review
-                .filter(
-                  (c) => draft.ratings[c] && draft.ratings[c] !== "independent",
-                )
-                .map((c) => (
-                  <p key={c}>
-                    <strong>Your selected focus:</strong> {c} Revisit a specific
-                    sentence in your draft, improve this part, and explain the
-                    difference in your focused practice.
-                  </p>
-                ))}
-              <AudioButton
-                {...audio}
-                text={`${unit.support.teaching} ${unit.support.task}`}
-                label="Hear the focused practice"
-              />
-              <label>
-                Your focused practice
-                <textarea
-                  rows={3}
-                  value={draft.supportResponse}
-                  onChange={(e) => change({ supportResponse: e.target.value })}
-                />
-              </label>
-              <details>
-                <summary>Compare after trying</summary>
-                <p>{unit.support.model}</p>
-              </details>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={!!draft.supportReviewed}
-                  disabled={!draft.supportResponse.trim()}
-                  onChange={(e) =>
-                    change({ supportReviewed: e.target.checked })
-                  }
-                />
-                I compared my work and identified a next step.
-              </label>
-            </details>
-          )}
-          <details className="course-challenge">
-            <summary>Challenge path</summary>
-            <p>{unit.challenge}</p>
-            <p>
-              The challenge remains available while you revisit another skill.
+                {i + 1}. {s.title}
+              </a>
             </p>
-          </details>
-          <details className="earlier-work">
-            <summary>Earlier work in this unit</summary>
-            {unit.sessions.slice(0, index).map((s, i) => {
-              const d = state.courseWork?.[sessionKey(unit.id, i)];
-              return (
-                <div key={s.title}>
-                  <h3>{s.title}</h3>
-                  <p className="preserve-lines">
-                    {d?.revision || d?.response || "No saved work yet."}
-                  </p>
-                </div>
-              );
-            })}
-          </details>
-        </div>
-      </div>
-      <details className="curriculum-evidence">
+          ))}
+        </nav>
+      </details>
+      <details>
+        <summary>Connect a book project</summary>
+        <label>
+          Project for this lesson
+          <select
+            value={draft.projectId ?? ""}
+            onChange={(e) => change({ projectId: e.target.value })}
+          >
+            <option value="">Choose an ongoing project</option>
+            {state.projects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {books.find((b) => b.id === p.bookId)?.title ?? p.bookId}
+              </option>
+            ))}
+          </select>
+        </label>
+        {selected && (
+          <a href={`#dashboard/project/${selected.id}`}>Open this project</a>
+        )}
+        <p>
+          <a href="#dashboard/library">Choose a book project</a>
+        </p>
+      </details>
+      {unit.track === "Vocabulary" && (
+        <details>
+          <summary>Choose this lesson’s words</summary>
+          {currentWords.map((w, i) => (
+            <label key={i}>
+              Word {i + 1}
+              <select
+                value={w.id}
+                onChange={(e) => {
+                  const ids = currentWords.map((w) => w.id);
+                  ids[i] = e.target.value;
+                  change({ wordIds: ids, flowStep: "instruction" });
+                }}
+              >
+                {words.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.word}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <a href="#dashboard/vocabulary">Word collections and placement</a>
+        </details>
+      )}
+      <button className="plain-link" onClick={() => move("instruction")}>
+        Return to the first step
+      </button>
+      <button
+        className="plain-link"
+        onClick={() =>
+          move("challenge", {
+            returnStep: step === "challenge" ? returnStep : step,
+          })
+        }
+      >
+        Challenge path
+      </button>
+      {(support || (!ready && draft.completed)) && (
+        <button className="plain-link" onClick={() => move("support")}>
+          Open recommended practice
+        </button>
+      )}
+      {draft.completed && (
+        <button className="plain-link" onClick={() => move("return")}>
+          Practice after a pause
+        </button>
+      )}
+      <details>
+        <summary>Earlier work in this unit</summary>
+        {unit.sessions.slice(0, index).map((s, i) => (
+          <div key={s.title}>
+            <h3>{s.title}</h3>
+            <p>
+              {state.courseWork?.[sessionKey(unit.id, i)]?.revision ||
+                state.courseWork?.[sessionKey(unit.id, i)]?.response ||
+                "No saved work yet."}
+            </p>
+          </div>
+        ))}
+      </details>
+      <details>
         <summary>Instructional sources and progression</summary>
         <p>
-          Original units use modeling, extended practice, revision, and
-          transfer. Rubric self-reviews guide the next practice; the app does
-          not score essay quality or claim validated mastery. Recognition
-          results suggest a starting focus, not a limit.
+          These original units use modeling, practice, revision, and transfer.
+          Self-review guides practice; it is not an automatic writing score.
         </p>
         {unit.sources.map((k) => {
-          const source = evidence[k as keyof typeof evidence];
+          const s = evidence[k as keyof typeof evidence];
           return (
             <p key={k}>
-              <Source href={source.url}>{source.title}</Source> {source.detail}
+              <Source href={s.url}>{s.title}</Source> {s.detail}
             </p>
           );
         })}
       </details>
-    </div>
+    </>
+  );
+  const auxiliary =
+    ["challenge", "return", "return-rating"].includes(step) ||
+    (draft.completed && ["support", "support-compare"].includes(step));
+  return (
+    <LessonPlayer
+      context={`${unit.track} / ${unit.title} · Lesson ${index + 1} of ${unit.sessions.length}`}
+      title={title}
+      stepKey={`${key}:${step}`}
+      position={
+        auxiliary
+          ? step.endsWith("rating") || step.endsWith("compare")
+            ? 2
+            : 1
+          : position + 1
+      }
+      total={auxiliary ? (step === "challenge" ? 1 : 2) : steps.length}
+      tools={tools}
+      onBack={
+        step === "challenge"
+          ? () => move(returnStep)
+          : step === "return-rating"
+            ? () => move("return")
+            : auxiliary
+              ? () => move(draft.completed ? "done" : "instruction")
+              : position > 0
+                ? () => move(steps[position - 1])
+                : undefined
+      }
+      onContinue={next}
+      disabled={disabled}
+      hint={
+        step.startsWith("review:") || step === "return-rating"
+          ? "Choose the description that matches your work."
+          : "Add your response before continuing."
+      }
+      nextLabel={
+        step === "done"
+          ? index < unit.sessions.length - 1
+            ? "Next lesson"
+            : "Return to course"
+          : "Continue"
+      }
+    >
+      {step === "instruction" && (
+        <>
+          <p>{session.teaching}</p>
+          <AudioButton
+            {...audio}
+            text={`${session.title}. ${session.teaching}`}
+            label="Listen to the instruction"
+          />
+        </>
+      )}
+      {step.startsWith("source:") && book && (
+        <>
+          <p className="source-location">{book.location}</p>
+          <blockquote>{book.excerpt}</blockquote>
+          <AudioButton
+            {...audio}
+            text={book.excerpt}
+            label="Hear the selection"
+          />
+          <p>
+            <a href={`#dashboard/reading/${book.id}`}>
+              Read the assigned chapters
+            </a>
+          </p>
+          <Source href={book.source}>{book.author} · Project Gutenberg</Source>
+        </>
+      )}
+      {step.startsWith("word:") && word && (
+        <>
+          <blockquote>{word.context}</blockquote>
+          <AudioButton
+            {...audio}
+            text={word.context}
+            label="Hear the context"
+          />
+          <p>Consider the clues before checking the meaning.</p>
+        </>
+      )}
+      {step === "respond" && (
+        <>
+          <p>{session.task}</p>
+          <AudioButton {...audio} text={session.task} label="Hear the task" />
+          <label>
+            Your reading notes or first attempt
+            <textarea
+              rows={7}
+              value={draft.response}
+              onChange={(e) =>
+                change({
+                  response: e.target.value,
+                  ...(!draft.wordIds && unit.track === "Vocabulary"
+                    ? { wordIds: currentWords.map((w) => w.id) }
+                    : {}),
+                })
+              }
+            />
+          </label>
+          {reference}
+        </>
+      )}
+      {step === "compare" && (
+        <>
+          <p className="muted">A worked approach · original commentary</p>
+          <p>
+            {draft.response.trim()
+              ? session.model
+              : "Use Back to make a first attempt before comparing."}
+          </p>
+          <p>
+            Your interpretation can differ when its evidence and reasoning hold.
+          </p>
+          {prior}
+        </>
+      )}
+      {step.startsWith("meaning:") && word && (
+        <>
+          <p>{word.meaning}</p>
+          <p>{word.parts}</p>
+          <blockquote>{word.example}</blockquote>
+          <Source href={word.source}>Word reference</Source>
+          {prior}
+        </>
+      )}
+      {step === "revise" && (
+        <>
+          <p>{session.task}</p>
+          <label>
+            Developed draft or revision
+            <textarea
+              rows={9}
+              value={draft.revision}
+              onChange={(e) => change({ revision: e.target.value })}
+            />
+          </label>
+          <details className="slide-reference">
+            <summary>Your first attempt and worked approach</summary>
+            <p className="preserve-lines">{draft.response}</p>
+            <p>{draft.response.trim() ? session.model : ""}</p>
+          </details>
+          {reference}
+        </>
+      )}
+      {step === "reflect" && (
+        <>
+          <label>
+            What did you change, and why does it improve the work?
+            <textarea
+              rows={6}
+              value={draft.reflection}
+              onChange={(e) => change({ reflection: e.target.value })}
+            />
+          </label>
+          {prior}
+        </>
+      )}
+      {step === "transfer" && (
+        <>
+          <p>{session.transfer}</p>
+          {projectSession && (
+            <details>
+              <summary>Apply this to your book project</summary>
+              <p>{projectSession.reading}</p>
+              <p>{projectSession.prompt}</p>
+            </details>
+          )}
+          <label>
+            Independent transfer
+            <textarea
+              rows={8}
+              value={draft.transfer}
+              onChange={(e) => change({ transfer: e.target.value })}
+            />
+          </label>
+          {reference}
+        </>
+      )}
+      {step.startsWith("review:") && (
+        <>
+          <fieldset className="review-options">
+            <legend>{criterion}</legend>
+            {[
+              ["independent", "I can show this independently"],
+              ["support", "I did this with support"],
+              ["again", "I need more practice"],
+            ].map(([value, label]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="criterion"
+                  value={value}
+                  checked={draft.ratings[criterion] === value}
+                  onChange={() =>
+                    change({
+                      ratings: {
+                        ...draft.ratings,
+                        [criterion]: value as PracticeRating,
+                      },
+                    })
+                  }
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          {prior}
+          <details className="slide-reference">
+            <summary>Your transfer response</summary>
+            <p className="preserve-lines">{draft.transfer}</p>
+          </details>
+        </>
+      )}
+      {step === "support" && (
+        <>
+          <p>{unit.support.teaching}</p>
+          <p>{unit.support.task}</p>
+          {session.review
+            .filter(
+              (c) => draft.ratings[c] && draft.ratings[c] !== "independent",
+            )
+            .map((c) => (
+              <p key={c}>
+                <strong>Your selected focus:</strong> {c}
+              </p>
+            ))}
+          <AudioButton
+            {...audio}
+            text={`${unit.support.teaching} ${unit.support.task}`}
+            label="Hear the focused practice"
+          />
+          <label>
+            Your focused practice
+            <textarea
+              rows={5}
+              value={draft.supportResponse}
+              onChange={(e) => change({ supportResponse: e.target.value })}
+            />
+          </label>
+          {reference}
+        </>
+      )}
+      {step === "support-compare" && (
+        <>
+          <p>{unit.support.model}</p>
+          <blockquote>{draft.supportResponse}</blockquote>
+          <label>
+            <input
+              type="checkbox"
+              checked={!!draft.supportReviewed}
+              onChange={(e) => change({ supportReviewed: e.target.checked })}
+            />
+            I compared my work and identified a next step.
+          </label>
+        </>
+      )}
+      {step === "challenge" && (
+        <>
+          <p>{unit.challenge}</p>
+          <AudioButton
+            {...audio}
+            text={unit.challenge}
+            label="Hear the challenge"
+          />
+        </>
+      )}
+      {step === "return" && (
+        <>
+          <p>{session.transfer}</p>
+          <label>
+            Return task
+            <textarea
+              rows={7}
+              value={draft.reviewResponse}
+              onChange={(e) => change({ reviewResponse: e.target.value })}
+            />
+          </label>
+          {reference}
+        </>
+      )}
+      {step === "return-rating" && (
+        <fieldset className="review-options">
+          <legend>Review after returning</legend>
+          {[
+            ["independent", "Applied independently"],
+            ["support", "Used support"],
+            ["again", "Need another round"],
+          ].map(([v, l]) => (
+            <label key={v}>
+              <input
+                type="radio"
+                name="return-rating"
+                checked={draft.reviewRating === v}
+                onChange={() => change({ reviewRating: v as PracticeRating })}
+              />
+              {l}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {step === "done" && (
+        <>
+          <p>Your draft, revision, and self-review are in your notebook.</p>
+          <p>
+            {ready
+              ? "Return after a pause to apply the skill again."
+              : "Your self-review identified a skill to keep practicing. Your challenge path and the next lesson remain available."}
+          </p>
+          <p>Next review: {draft.due}</p>
+          <a href="#dashboard/notebook">Read your saved work</a>
+        </>
+      )}
+    </LessonPlayer>
   );
 }

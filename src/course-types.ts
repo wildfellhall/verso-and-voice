@@ -8,6 +8,10 @@ export interface SpellingAttempt {
   date: string;
 }
 export interface PrimerDraft {
+  flowStep?: string;
+  returnStep?: string;
+  spellDrafts?: Record<string, string>;
+  oralTaps?: number;
   teachIndex?: number;
   roundStart?: number;
   step: number;
@@ -69,6 +73,9 @@ export interface CourseUnit {
   sessions: WorkshopSession[];
 }
 export interface SessionDraft {
+  flowStep?: string;
+  returnStep?: string;
+  supportAssigned?: boolean;
   step?: number;
   response: string;
   revision: string;

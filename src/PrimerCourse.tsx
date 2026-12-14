@@ -1,3 +1,4 @@
+import LessonPlayer from "./LessonPlayer";
 import { lessons } from "./content";
 import { useState } from "react";
 import { AudioButton, AudioSettings } from "./AudioGuide";
@@ -153,12 +154,10 @@ export function PrimerLessonView({
   go,
   start,
 }: Props & { id: string }) {
-  const lesson = primerLessons.find((l) => l.id === id)!;
+  const lesson = primerLessons.find((l) => l.id === id);
   const draft = state.primerWork?.[id] ?? blankPrimer();
-  const [oralShown, setOralShown] = useState(false),
-    [counters, setCounters] = useState(0),
-    [feedback, setFeedback] = useState(""),
-    [showModel, setShowModel] = useState(false);
+  const [showModel, setShowModel] = useState(false);
+  if (!lesson) return <Heading title="Choose a Primer lesson" />;
   const change = (patch: Partial<PrimerDraft>) =>
     update((s) => ({
       ...s,
@@ -167,11 +166,8 @@ export function PrimerLessonView({
         [id]: { ...(s.primerWork?.[id] ?? blankPrimer()), ...patch },
       },
     }));
-  if (!lesson) return <Heading title="Choose a Primer lesson" />;
   const audio = { rate: state.audioRate, voice: state.audioVoice };
-  const teachingSteps = lesson.instructionSteps ?? [lesson.instruction],
-    teachingIndex = Math.min(draft.teachIndex ?? 0, teachingSteps.length - 1),
-    lastTeaching = teachingIndex === teachingSteps.length - 1;
+  const teaching = lesson.instructionSteps ?? [lesson.instruction];
   const previous = draft.attempts
     .slice(0, draft.roundStart ?? 0)
     .filter((a) => !a.correct || a.supported)
@@ -179,32 +175,110 @@ export function PrimerLessonView({
   const queue = [
     ...new Set([...previous.slice(-2), ...lesson.spell, ...lesson.transfer]),
   ];
-  const target = queue[draft.item];
-  const current = draft.attempts
+  const steps = [
+    ...teaching.map((_, i) => `teach:${i}`),
+    "oral",
+    "oral-compare",
+    ...lesson.model.map((_, i) => `blend:${i}`),
+    "chain",
+    ...queue.map((_, i) => `spell:${i}`),
+    ...(lesson.supportedWords.length ? ["supported"] : []),
+    "read",
+    "understand",
+    "reading-review",
+    "write",
+    "writing-review",
+    "reflect",
+    "done",
+  ];
+  const legacy = draft.completed
+    ? "done"
+    : ([
+        `teach:${Math.min(draft.teachIndex ?? 0, teaching.length - 1)}`,
+        "blend:0",
+        `spell:${Math.min(draft.item, queue.length - 1)}`,
+        "read",
+        "write",
+        "writing-review",
+      ][draft.step] ?? "teach:0");
+  const step =
+    steps.includes(draft.flowStep ?? legacy) || draft.flowStep === "challenge"
+      ? (draft.flowStep ?? legacy)
+      : "teach:0";
+  const returnStep = steps.includes(draft.returnStep ?? "")
+    ? draft.returnStep!
+    : legacy;
+  const position = Math.max(0, steps.indexOf(step)),
+    sub = Number(step.split(":")[1]);
+  const target = queue[sub];
+  const spelling =
+    draft.spellDrafts?.[String(sub)] ??
+    (draft.item === sub ? draft.spelling : "");
+  const attempts = draft.attempts
     .slice(draft.roundStart ?? 0)
     .filter((a) => a.word === target);
-  const helped = draft.helpItems?.includes(draft.item) ?? false;
-  const heard = draft.heardItems?.includes(draft.item) ?? false;
+  const checked = !!attempts.length && attempts.at(-1)!.response === spelling;
+  const helped = draft.helpItems?.includes(sub) ?? false,
+    heard = draft.heardItems?.includes(sub) ?? false;
   const letters = primerLetters(primerLessons.indexOf(lesson));
-  const move = (step: number) => {
-    window.speechSynthesis?.cancel();
-    change({ step });
-    setFeedback("");
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
-  const reveal = () => {
-    setShowModel(true);
+  const spellChange = (value: string) =>
     change({
-      helpItems: [...new Set([...(draft.helpItems ?? []), draft.item])],
+      item: sub,
+      spelling: value,
+      spellDrafts: { ...draft.spellDrafts, [String(sub)]: value },
+    });
+  const move = (flowStep: string) => {
+    setShowModel(false);
+    const broad =
+      flowStep.startsWith("teach") || flowStep.startsWith("oral")
+        ? 0
+        : flowStep.startsWith("blend") || flowStep === "chain"
+          ? 1
+          : flowStep.startsWith("spell")
+            ? 2
+            : ["supported", "read", "understand", "reading-review"].includes(
+                  flowStep,
+                )
+              ? 3
+              : flowStep === "write"
+                ? 4
+                : 5;
+    change({
+      flowStep,
+      step: broad,
+      ...(flowStep.startsWith("teach:")
+        ? { teachIndex: Number(flowStep.split(":")[1]) }
+        : {}),
     });
   };
+  const canFinish =
+    draft.checks.length >= 2 &&
+    !!draft.reading &&
+    !!draft.writing.trim() &&
+    queue.every((w) =>
+      draft.attempts.slice(draft.roundStart ?? 0).some((a) => a.word === w),
+    );
+  const disabled = step.startsWith("spell:")
+    ? !spelling.trim() || (!heard && !helped)
+    : step === "reading-review"
+      ? !draft.reading
+      : step === "write"
+        ? !draft.writing.trim()
+        : step === "writing-review"
+          ? draft.checks.length < 2
+          : step === "reflect"
+            ? !canFinish
+            : false;
   const restart = () =>
     change({
       completed: undefined,
+      flowStep: "teach:0",
       teachIndex: 0,
       step: 0,
       item: 0,
       spelling: "",
+      spellDrafts: {},
+      oralTaps: 0,
       roundStart: draft.attempts.length,
       helpItems: [],
       heardItems: [],
@@ -212,547 +286,498 @@ export function PrimerLessonView({
       readingHelp: false,
       checks: [],
     });
-  const complete = () =>
-    update((s) => ({
-      ...s,
-      primerWork: {
-        ...s.primerWork,
-        [id]: finishPrimer(id, s.primerWork?.[id] ?? draft),
-      },
-      xpEvents: award(s.xpEvents, `primer-${id}`, 30),
-    }));
+  const next = () => {
+    if (disabled) return;
+    if (step === "challenge") return move(returnStep);
+    if (step === "done") {
+      const following = primerLessons[primerLessons.indexOf(lesson) + 1];
+      return following ? go("lesson", following.id) : go("primer");
+    }
+    if (step.startsWith("spell:") && !checked) {
+      change({
+        item: sub,
+        spelling,
+        attempts: [...draft.attempts, checkSpelling(target, spelling, helped)],
+      });
+      return;
+    }
+    if (step === "reflect") {
+      update((s) => ({
+        ...s,
+        primerWork: {
+          ...s.primerWork,
+          [id]: {
+            ...finishPrimer(id, s.primerWork?.[id] ?? draft),
+            flowStep: "done",
+          },
+        },
+        xpEvents: award(s.xpEvents, `primer-${id}`, 30),
+      }));
+      return;
+    }
+    move(steps[position + 1]);
+  };
+  const titles: Record<string, string> = {
+    oral: "Listen for the sounds",
+    "oral-compare": "Compare the sounds",
+    chain: "What changes?",
+    supported: "Words to hear first",
+    read: "Read a little at a time",
+    understand: "Think about the reading",
+    "reading-review": "How did the reading go?",
+    write: "Say it, then write it",
+    "writing-review": "Check your own work",
+    reflect: "Look back",
+    done: "Your work is saved",
+    challenge: "Try a challenge",
+  };
+  const title = step.startsWith("teach:")
+    ? "Start with the sounds"
+    : step.startsWith("blend:")
+      ? "Read this word"
+      : step.startsWith("spell:")
+        ? "Listen. Say it. Spell it."
+        : titles[step];
   if (!state.diagnosed)
     return (
-      <div>
+      <>
         <Heading title={lesson.title}>
           Start your check-in to save a personal learning path.
         </Heading>
         <Button onClick={start}>Start check-in</Button>
-      </div>
+      </>
     );
   return (
-    <div className="primer-studio course-studio">
-      <div className="activity-heading primer-activity-heading">
-        <p className="activity-context">
-          Primer / Lesson {Number(id.slice(2))} of {primerLessons.length}
-        </p>
-        <h1>{lesson.title}</h1>
-      </div>
-      <details className="lesson-tools">
-        <summary>Lesson tools</summary>
-        <div className="lesson-tools-content">
-          <a className="back-link" href="#dashboard/primer">
-            <Arrow back />
-            Primer lessons
-          </a>
+    <LessonPlayer
+      context={`Primer / ${lesson.title} · Lesson ${Number(id.slice(2))} of ${primerLessons.length}`}
+      title={title}
+      stepKey={`${id}:${step}`}
+      position={step === "challenge" ? 1 : position + 1}
+      total={step === "challenge" ? 1 : steps.length}
+      onBack={
+        step === "challenge"
+          ? () => move(returnStep)
+          : position > 0
+            ? () => move(steps[position - 1])
+            : undefined
+      }
+      onContinue={next}
+      disabled={disabled}
+      hint={
+        step.startsWith("spell:")
+          ? "Hear the word, then add your spelling."
+          : step === "write"
+            ? "Write your own idea before continuing."
+            : "Review this step before continuing."
+      }
+      nextLabel={
+        step === "done"
+          ? id === primerLessons.at(-1)?.id
+            ? "Return to Primer"
+            : "Next lesson"
+          : "Continue"
+      }
+      tools={
+        <>
+          <a href="#dashboard/primer">Primer lessons</a>
           <p>{lesson.focus}</p>
           <AudioSettings state={state} update={update} />
-          <p className="course-source-note">
+          <button
+            className="plain-link"
+            onClick={() =>
+              change({
+                flowStep: "challenge",
+                returnStep: step === "challenge" ? returnStep : step,
+              })
+            }
+          >
+            Try a challenge
+          </button>
+          {draft.completed && (
+            <button className="plain-link" onClick={restart}>
+              Practice this pattern again
+            </button>
+          )}
+          <p>
             Original practice text. Spelling is checked directly; spoken reading
             and original ideas are self-reviewed.
           </p>
-        </div>
-      </details>
-      {draft.completed ? (
-        <section className="lesson-finished">
-          <h2>Your work is saved</h2>
+        </>
+      }
+    >
+      {step.startsWith("teach:") && (
+        <>
+          <AudioButton
+            {...audio}
+            text={teaching[sub]}
+            label="Hear the instruction"
+          />
+          <p className="lesson-direction">{teaching[sub]}</p>
+          <div className="sound-print" aria-label="New patterns">
+            {lesson.newLetters.map((l) => (
+              <span key={l}>{l.replace("_", " · ")}</span>
+            ))}
+          </div>
+        </>
+      )}
+      {step === "oral" && (
+        <>
+          <p>{lesson.oral}</p>
+          <AudioButton
+            {...audio}
+            text={lesson.oral}
+            label="Hear the sound task"
+          />
+          <div className="sound-counters">
+            <Button
+              secondary
+              onClick={() =>
+                change({ oralTaps: Math.min(8, (draft.oralTaps ?? 0) + 1) })
+              }
+            >
+              Tap a sound
+            </Button>
+            <span aria-live="polite">{draft.oralTaps ?? 0} taps</span>
+            <button
+              className="plain-link"
+              onClick={() => change({ oralTaps: 0 })}
+            >
+              Clear taps
+            </button>
+          </div>
+        </>
+      )}
+      {step === "oral-compare" && (
+        <>
+          <p>{lesson.oralModel}</p>
+          <AudioButton
+            {...audio}
+            text={lesson.oralModel}
+            label="Hear the sound explanation"
+          />
+        </>
+      )}
+      {step.startsWith("blend:") && (
+        <>
+          <p>
+            Point to each letter or letter team. Make its sound, then slide the
+            sounds together. Try reading the word before you hear it.
+          </p>
+          <AudioButton
+            {...audio}
+            text="Point to each letter or letter team. Make its sound, then slide the sounds together. Try reading the word before you hear it."
+            label="Hear the instruction"
+          />
+          <div className="sound-print">
+            <span>{lesson.model[sub]}</span>
+          </div>
+          <AudioButton
+            {...audio}
+            text={lesson.model[sub]}
+            label={`Hear ${lesson.model[sub]}`}
+          />
+        </>
+      )}
+      {step === "chain" && (
+        <>
+          <p className="word-chain">{lesson.chain.join(" → ")}</p>
+          <p>
+            Say the change, then read the new word. A letter team can make one
+            sound; a blend keeps its separate sounds.
+          </p>
+          <AudioButton
+            {...audio}
+            text="Say the change, then read the new word. A letter team can make one sound; a blend keeps its separate sounds."
+            label="Hear the instruction"
+          />
+        </>
+      )}
+      {step.startsWith("spell:") && (
+        <>
+          <p className="muted">
+            Word {sub + 1} of {queue.length} ·{" "}
+            {lesson.transfer.includes(target)
+              ? "Apply the pattern"
+              : "Spelling practice"}
+          </p>
+          <AudioButton
+            {...audio}
+            text="Press Hear the word. Say it slowly, then write it or use the letter buttons. Press Continue to check your spelling."
+            label="Hear the instruction"
+          />
+          <AudioButton
+            {...audio}
+            text={target}
+            label="Hear the word"
+            onListen={() =>
+              change({
+                heardItems: [...new Set([...(draft.heardItems ?? []), sub])],
+              })
+            }
+          />
+          <label className="spelling-entry">
+            Your spelling
+            <input
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              value={spelling}
+              onChange={(e) => spellChange(e.target.value)}
+            />
+          </label>
+          <div
+            className="spelling-tiles"
+            aria-label="Letters to build your spelling"
+          >
+            {letters.map((l) => (
+              <button
+                type="button"
+                key={l}
+                aria-label={`Add ${l}`}
+                onClick={() => spellChange(spelling + l)}
+              >
+                {l}
+              </button>
+            ))}
+            <button onClick={() => spellChange(spelling.slice(0, -1))}>
+              Erase
+            </button>
+          </div>
+          <button
+            className="plain-link"
+            onClick={() => {
+              setShowModel(!showModel);
+              if (!showModel)
+                change({
+                  helpItems: [...new Set([...(draft.helpItems ?? []), sub])],
+                });
+            }}
+          >
+            {showModel ? "Hide the model" : "Show the word for practice"}
+          </button>
+          {showModel && (
+            <div className="comparison-note">
+              <strong className="spelling-model">{target}</strong>
+              <p>
+                Look at every letter, then hide the word and try again. This is
+                saved as practice with a model.
+              </p>
+            </div>
+          )}
+          {checked ? (
+            <div className="spelling-feedback" role="status">
+              <p>{spellingHint(target, spelling)}</p>
+              <AudioButton
+                {...audio}
+                text={spellingHint(target, spelling)}
+                label="Hear the feedback"
+              />
+              <p>
+                {attempts.at(-1)?.correct
+                  ? "Continue to the next activity."
+                  : "You can edit your spelling and try again, or continue and return to this word for practice."}
+              </p>
+            </div>
+          ) : (
+            <p className="muted">Continue checks your spelling.</p>
+          )}
+        </>
+      )}
+      {step === "supported" && (
+        <>
+          <p>
+            These words include patterns beyond this lesson. Listen, notice
+            their spellings, and read them in the passage.
+          </p>
+          <AudioButton
+            {...audio}
+            text="These words include patterns beyond this lesson. Listen, notice their spellings, and read them in the passage."
+            label="Hear the instruction"
+          />
+          <div className="support-word-list">
+            {lesson.supportedWords.map((w) => (
+              <AudioButton {...audio} key={w} text={w} label={w} />
+            ))}
+          </div>
+        </>
+      )}
+      {step === "read" && (
+        <>
+          <p>Work out the words, then read the passage again smoothly.</p>
+          <AudioButton
+            {...audio}
+            text="Work out the words, then read the passage again smoothly. You can hear the passage if you need help."
+            label="Hear the instruction"
+          />
+          <blockquote className="primer-connected-text">
+            {lesson.passage}
+          </blockquote>
+          <AudioButton
+            {...audio}
+            text={lesson.passage}
+            label="Hear the passage"
+            onListen={() => change({ readingHelp: true, reading: "support" })}
+          />
+        </>
+      )}
+      {step === "understand" && (
+        <>
+          <p>{lesson.question}</p>
+          <AudioButton
+            {...audio}
+            text={`${lesson.question} Say your answer. Point to the part that helped you.`}
+            label="Hear the question"
+          />
+          <p>Say your answer. Point to the part that helped you.</p>
+          <blockquote>{lesson.passage}</blockquote>
+        </>
+      )}
+      {step === "reading-review" && (
+        <fieldset className="review-options">
+          <legend>Choose what matches your reading.</legend>
+          <AudioButton
+            {...audio}
+            text="Choose what matches your reading. I worked out the words myself. I used the spoken passage. Or, I need another try."
+            label="Hear the choices"
+          />
+          {(
+            [
+              ["independent", "I worked out the words myself"],
+              ["support", "I used the spoken passage"],
+              ["again", "I need another try"],
+            ] as const
+          ).map(([v, l]) => (
+            <label key={v}>
+              <input
+                type="radio"
+                name="reading-rating"
+                checked={draft.reading === v}
+                disabled={v === "independent" && draft.readingHelp}
+                onChange={() => change({ reading: v })}
+              />
+              {l}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {step === "write" && (
+        <>
+          <p>{lesson.compose}</p>
+          <AudioButton
+            {...audio}
+            text={lesson.compose}
+            label="Hear the writing prompt"
+          />
+          <label>
+            Your sentence or story
+            <textarea
+              rows={5}
+              value={draft.writing}
+              onChange={(e) => change({ writing: e.target.value })}
+            />
+          </label>
+          <AudioButton
+            {...audio}
+            text={draft.writing || "Write your idea first, then listen to it."}
+            label="Hear my writing"
+          />
+          <details className="slide-reference">
+            <summary>Reading and words you can use</summary>
+            <blockquote>{lesson.passage}</blockquote>
+            <div className="composition-words">
+              {[...new Set(lesson.passage.match(/[A-Za-z]+/g)), ".", "?"].map(
+                (w) => (
+                  <button
+                    key={w}
+                    onClick={() =>
+                      change({
+                        writing:
+                          draft.writing +
+                          (draft.writing &&
+                          !draft.writing.endsWith(" ") &&
+                          !/[.?]/.test(w)
+                            ? " "
+                            : "") +
+                          w,
+                      })
+                    }
+                  >
+                    {w}
+                  </button>
+                ),
+              )}
+            </div>
+          </details>
+        </>
+      )}
+      {step === "writing-review" && (
+        <>
+          <blockquote>{draft.writing}</blockquote>
+          <AudioButton
+            {...audio}
+            text="Read or listen to your sentence. Does it tell a whole idea? Check its beginning, spaces, and ending. You can go back to change it."
+            label="Hear the review"
+          />
+          {[
+            "My writing tells my own idea.",
+            "I checked the sounds, spaces, and sentence ending.",
+          ].map((c) => (
+            <label key={c}>
+              <input
+                type="checkbox"
+                checked={draft.checks.includes(c)}
+                onChange={(e) =>
+                  change({
+                    checks: e.target.checked
+                      ? [...draft.checks, c]
+                      : draft.checks.filter((x) => x !== c),
+                  })
+                }
+              />
+              {c}
+            </label>
+          ))}
+        </>
+      )}
+      {step === "reflect" && (
+        <>
+          <AudioButton
+            {...audio}
+            text="You can write something you noticed or changed. This is optional. Press Continue to save this lesson and plan your next practice."
+            label="Hear the instruction"
+          />
+          <label>
+            Something I noticed or changed (optional)
+            <textarea
+              rows={3}
+              value={draft.reflection}
+              onChange={(e) => change({ reflection: e.target.value })}
+            />
+          </label>
+          <p>Continue to save this lesson and plan your next practice.</p>
+        </>
+      )}
+      {step === "done" && (
+        <>
           <p>
             {primerReady(id, draft)
               ? "You applied this spelling pattern and reviewed your reading and sentence. It will return after a pause."
               : "A new practice round is planned for tomorrow. Your attempts show what to revisit; you can also explore the next lesson."}
           </p>
           <p>Next review: {draft.due}</p>
-          <div className="button-row">
-            <Button onClick={restart}>Practice this pattern again</Button>
-            <Button
-              secondary
-              onClick={() =>
-                go(
-                  "lesson",
-                  primerLessons[primerLessons.indexOf(lesson) + 1]?.id ??
-                    primerLessons[0].id,
-                )
-              }
-            >
-              Try the next lesson
-              <Arrow />
-            </Button>
-          </div>
-          <details>
-            <summary>Read my saved sentence</summary>
-            <p className="preserve-lines">{draft.writing}</p>
-          </details>
-        </section>
-      ) : (
-        <>
-          <details className="activity-progress" key={draft.step}>
-            <summary>
-              <span>Step {draft.step + 1} of 6</span>{" "}
-              {
-                ["Listen", "Build", "Spell", "Read", "Write", "Review"][
-                  draft.step
-                ]
-              }{" "}
-              <span className="progress-change">View steps</span>
-            </summary>
-            <nav className="course-stepper" aria-label="Primer lesson steps">
-              {["Listen", "Build", "Spell", "Read", "Write", "Review"].map(
-                (label, i) => (
-                  <button
-                    key={label}
-                    aria-current={draft.step === i ? "step" : undefined}
-                    disabled={i > draft.step}
-                    onClick={() => move(i)}
-                  >
-                    <span>{i + 1}</span>
-                    {label}
-                  </button>
-                ),
-              )}
-            </nav>
-          </details>
-          <section
-            className="lesson-sheet"
-            aria-label="Current lesson activity"
-          >
-            {draft.step === 0 && (
-              <>
-                <p className="eyebrow">Listen and say</p>
-                <h2>Start with the sounds</h2>
-                <AudioButton
-                  {...audio}
-                  text={teachingSteps[teachingIndex]}
-                  label="Hear the instruction"
-                />
-                <p className="lesson-direction">
-                  {teachingSteps[teachingIndex]}
-                </p>
-                <div className="sound-print" aria-label="New patterns">
-                  {lesson.newLetters.map((l) => (
-                    <span key={l}>{l.replace("_", " · ")}</span>
-                  ))}
-                </div>
-                {!lastTeaching && (
-                  <Button
-                    onClick={() => {
-                      window.speechSynthesis?.cancel();
-                      change({ teachIndex: teachingIndex + 1 });
-                    }}
-                  >
-                    Next sound
-                    <Arrow />
-                  </Button>
-                )}
-                {lastTeaching && (
-                  <>
-                    <p>{lesson.oral}</p>
-                    <AudioButton
-                      {...audio}
-                      text={lesson.oral}
-                      label="Hear the sound task"
-                    />
-                    <div className="sound-counters">
-                      <Button
-                        secondary
-                        onClick={() => setCounters(Math.min(8, counters + 1))}
-                      >
-                        Tap a sound
-                      </Button>
-                      <span aria-live="polite">
-                        {counters} {counters === 1 ? "tap" : "taps"}
-                      </span>
-                      <button
-                        className="plain-link"
-                        onClick={() => setCounters(0)}
-                      >
-                        Clear taps
-                      </button>
-                    </div>
-                    <Button secondary onClick={() => setOralShown(true)}>
-                      Compare the sounds
-                    </Button>
-                    {oralShown && (
-                      <div className="comparison-note">
-                        <AudioButton
-                          {...audio}
-                          text={lesson.oralModel}
-                          label="Hear the sound explanation"
-                        />
-                        <p>{lesson.oralModel}</p>
-                      </div>
-                    )}
-                    <Button onClick={() => move(1)}>
-                      Build words
-                      <Arrow />
-                    </Button>
-                  </>
-                )}
-              </>
-            )}
-            {draft.step === 1 && (
-              <>
-                <p className="eyebrow">Blend and change</p>
-                <h2>Read each word</h2>
-                <AudioButton
-                  {...audio}
-                  text="Point to each letter or letter team. Make its sound, then slide the sounds together. Try reading each word before you hear it. In the second row, find what changes."
-                  label="Hear the instruction"
-                />
-                <div className="word-reading-list">
-                  {lesson.model.map((word) => (
-                    <div key={word}>
-                      <strong>{word}</strong>
-                      <AudioButton
-                        {...audio}
-                        text={word}
-                        label={`Hear ${word}`}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <h3>What changes?</h3>
-                <p className="word-chain">{lesson.chain.join(" → ")}</p>
-                <p>
-                  Say the change, then read the new word. A letter team can make
-                  one sound; a blend keeps its separate sounds.
-                </p>
-                <Button onClick={() => move(2)}>
-                  Listen and spell
-                  <Arrow />
-                </Button>
-              </>
-            )}
-            {draft.step === 2 && (
-              <>
-                <p className="eyebrow">
-                  Word {draft.item + 1} of {queue.length} ·{" "}
-                  {lesson.transfer.includes(target)
-                    ? "Apply the pattern"
-                    : "Spelling practice"}
-                </p>
-                <h2>Listen. Say it. Spell it.</h2>
-                <AudioButton
-                  {...audio}
-                  text="Listen to the word. Say it slowly. Tap a letter for each part, or type your spelling. The word stays hidden until you try. You can replay it."
-                  label="Hear the instruction"
-                />
-                <AudioButton
-                  {...audio}
-                  text={target}
-                  label="Hear the word"
-                  onListen={() =>
-                    change({
-                      heardItems: [
-                        ...new Set([...(draft.heardItems ?? []), draft.item]),
-                      ],
-                    })
-                  }
-                />
-                <label className="spelling-entry">
-                  Your spelling
-                  <input
-                    autoComplete="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    value={draft.spelling}
-                    onChange={(e) => change({ spelling: e.target.value })}
-                  />
-                </label>
-                <div
-                  className="spelling-tiles"
-                  aria-label="Letters to build your spelling"
-                >
-                  {letters.map((l) => (
-                    <button
-                      type="button"
-                      aria-label={`Add ${l}`}
-                      key={l}
-                      onClick={() => change({ spelling: draft.spelling + l })}
-                    >
-                      {l}
-                    </button>
-                  ))}
-                  <button
-                    onClick={() =>
-                      change({ spelling: draft.spelling.slice(0, -1) })
-                    }
-                  >
-                    Erase
-                  </button>
-                </div>
-                <div className="button-row">
-                  <Button
-                    disabled={!draft.spelling.trim() || (!heard && !helped)}
-                    onClick={() => {
-                      const a = checkSpelling(target, draft.spelling, helped);
-                      change({ attempts: [...draft.attempts, a] });
-                      setFeedback(spellingHint(target, draft.spelling));
-                    }}
-                  >
-                    Check my spelling
-                  </Button>
-                  <Button secondary onClick={reveal}>
-                    Show the word for practice
-                  </Button>
-                </div>
-                {showModel && (
-                  <div className="comparison-note">
-                    <strong className="spelling-model">{target}</strong>
-                    <p>
-                      Say the word, look at every letter, then hide it and try
-                      again. This attempt is saved as practice with a model.
-                    </p>
-                    <button
-                      className="plain-link"
-                      onClick={() => setShowModel(false)}
-                    >
-                      Hide the model
-                    </button>
-                  </div>
-                )}
-                {feedback && (
-                  <div className="spelling-feedback" role="status">
-                    <p>{feedback}</p>
-                    <AudioButton
-                      {...audio}
-                      text={feedback}
-                      label="Hear the feedback"
-                    />
-                  </div>
-                )}
-                {current.length > 0 && (
-                  <Button
-                    onClick={() => {
-                      setFeedback("");
-                      setShowModel(false);
-                      if (draft.item === queue.length - 1) move(3);
-                      else change({ item: draft.item + 1, spelling: "" });
-                    }}
-                  >
-                    {current.at(-1)?.correct
-                      ? "Continue"
-                      : "Save for review and continue"}
-                    <Arrow />
-                  </Button>
-                )}
-              </>
-            )}
-            {draft.step === 3 && (
-              <>
-                <p className="eyebrow">Connected reading</p>
-                <h2>Read a little at a time</h2>
-                <AudioButton
-                  {...audio}
-                  text="First, hear any words that need support. Then try the passage yourself. Work out the words and read it again smoothly. If you need to hear the passage, that is useful practice too."
-                  label="Hear the instruction"
-                />
-                {lesson.supportedWords.length > 0 && (
-                  <details className="support" open>
-                    <summary>Words to hear first</summary>
-                    <p>
-                      These words include patterns beyond this lesson. Listen,
-                      notice their spellings, and read them in the passage.
-                    </p>
-                    <div className="support-word-list">
-                      {lesson.supportedWords.map((w) => (
-                        <AudioButton {...audio} key={w} text={w} label={w} />
-                      ))}
-                    </div>
-                  </details>
-                )}
-                <blockquote className="primer-connected-text">
-                  {lesson.passage}
-                </blockquote>
-                <AudioButton
-                  {...audio}
-                  text={lesson.passage}
-                  label="Hear the passage"
-                  onListen={() =>
-                    change({ readingHelp: true, reading: "support" })
-                  }
-                />
-                <p className="lesson-question">{lesson.question}</p>
-                <AudioButton
-                  {...audio}
-                  text={lesson.question}
-                  label="Hear the question"
-                />
-                <p>Say your answer. Point to the part that helped you.</p>
-                <fieldset className="reading-review">
-                  <legend>How did the reading go?</legend>
-                  {(
-                    [
-                      ["independent", "I worked out the words myself"],
-                      ["support", "I used the spoken passage"],
-                      ["again", "I need another try"],
-                    ] as const
-                  ).map(([value, label]) => (
-                    <label key={value}>
-                      <input
-                        type="radio"
-                        name="reading-rating"
-                        value={value}
-                        checked={draft.reading === value}
-                        disabled={value === "independent" && draft.readingHelp}
-                        onChange={() => change({ reading: value })}
-                      />
-                      {label}
-                    </label>
-                  ))}
-                </fieldset>
-                <Button disabled={!draft.reading} onClick={() => move(4)}>
-                  Make your own sentence
-                  <Arrow />
-                </Button>
-              </>
-            )}
-            {draft.step === 4 && (
-              <>
-                <p className="eyebrow">Your own thought</p>
-                <h2>Say it, then write it</h2>
-                <AudioButton
-                  {...audio}
-                  text={lesson.compose}
-                  label="Hear the writing prompt"
-                />
-                <p className="lesson-direction">{lesson.compose}</p>
-                <label>
-                  Your sentence or story
-                  <textarea
-                    rows={5}
-                    value={draft.writing}
-                    onChange={(e) => change({ writing: e.target.value })}
-                  />
-                </label>
-                <AudioButton
-                  {...audio}
-                  text={
-                    draft.writing || "Write your idea first, then listen to it."
-                  }
-                  label="Hear my writing"
-                />
-                <details className="support">
-                  <summary>Words you can use</summary>
-                  <p>Tap to add a word, or type your own.</p>
-                  <div className="composition-words">
-                    {[...new Set(lesson.passage.match(/[A-Za-z]+/g))].map(
-                      (w) => (
-                        <button
-                          key={w}
-                          onClick={() =>
-                            change({
-                              writing:
-                                draft.writing +
-                                (draft.writing && !draft.writing.endsWith(" ")
-                                  ? " "
-                                  : "") +
-                                w,
-                            })
-                          }
-                        >
-                          {w}
-                        </button>
-                      ),
-                    )}
-                    <button
-                      onClick={() =>
-                        change({ writing: draft.writing.trimEnd() + ". " })
-                      }
-                    >
-                      .
-                    </button>
-                    <button
-                      onClick={() =>
-                        change({ writing: draft.writing.trimEnd() + "? " })
-                      }
-                    >
-                      ?
-                    </button>
-                  </div>
-                </details>
-                <Button
-                  disabled={!draft.writing.trim()}
-                  onClick={() => move(5)}
-                >
-                  Look back
-                  <Arrow />
-                </Button>
-              </>
-            )}
-            {draft.step === 5 && (
-              <>
-                <p className="eyebrow">Review</p>
-                <h2>Check your own work</h2>
-                <AudioButton
-                  {...audio}
-                  text="Read or listen to your sentence. Does it tell a whole idea? Check its beginning, spaces, and ending. You can go back to change it. Then save your lesson."
-                  label="Hear the review"
-                />
-                <blockquote>{draft.writing}</blockquote>
-                <div className="checklist">
-                  {[
-                    "My writing tells my own idea.",
-                    "I checked the sounds, spaces, and sentence ending.",
-                  ].map((c) => (
-                    <label key={c}>
-                      <input
-                        type="checkbox"
-                        checked={draft.checks.includes(c)}
-                        onChange={(e) =>
-                          change({
-                            checks: e.target.checked
-                              ? [...draft.checks, c]
-                              : draft.checks.filter((x) => x !== c),
-                          })
-                        }
-                      />
-                      {c}
-                    </label>
-                  ))}
-                </div>
-                <label>
-                  Something I noticed or changed (optional)
-                  <textarea
-                    rows={2}
-                    value={draft.reflection}
-                    onChange={(e) => change({ reflection: e.target.value })}
-                  />
-                </label>
-                <div className="button-row">
-                  <Button secondary onClick={() => move(4)}>
-                    Change my writing
-                  </Button>
-                  <Button
-                    disabled={
-                      draft.checks.length < 2 ||
-                      queue.some(
-                        (w) =>
-                          !draft.attempts
-                            .slice(draft.roundStart ?? 0)
-                            .some((a) => a.word === w),
-                      ) ||
-                      !draft.reading
-                    }
-                    onClick={complete}
-                  >
-                    Save this lesson
-                    <Arrow />
-                  </Button>
-                </div>
-              </>
-            )}
-          </section>
-          <details className="course-challenge">
-            <summary>Try a challenge</summary>
-            <p>{lesson.extension}</p>
-            <AudioButton
-              {...audio}
-              text={lesson.extension}
-              label="Hear the challenge"
-            />
-          </details>
+          <blockquote>{draft.writing}</blockquote>
         </>
       )}
-    </div>
+      {step === "challenge" && (
+        <>
+          <p>{lesson.extension}</p>
+          <AudioButton
+            {...audio}
+            text={lesson.extension}
+            label="Hear the challenge"
+          />
+        </>
+      )}
+    </LessonPlayer>
   );
 }
