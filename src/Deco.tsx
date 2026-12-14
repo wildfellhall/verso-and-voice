@@ -1,4 +1,22 @@
 /** Original geometric ornaments inspired by bookbinding, not reproduced artwork. */
+export function DecoTopBorder() {
+  return (
+    <div className="deco-top-border" aria-hidden="true">
+      <svg viewBox="0 0 96 24" focusable="false">
+        <path
+          className="deco-border-crown"
+          d="M0 14H24V10H34V6H42V2H54V6H62V10H72V14H96"
+          fill="none"
+        />
+        <path
+          className="deco-border-echo"
+          d="M28 21H38V17H44V13H52V17H58V21H68"
+          fill="none"
+        />
+      </svg>
+    </div>
+  );
+}
 export function BookplateMark() {
   return (
     <svg
@@ -49,10 +67,7 @@ export function DecoCover() {
         <path className="deco-fill-violet" d="M158 436H194V554H158Z" />
       </g>
       <g className="deco-fine-rules" fill="none">
-        <path
-          className="deco-rule-plum"
-          d="M758 42H1290V96H1440"
-        />
+        <path className="deco-rule-plum" d="M758 42H1290V96H1440" />
         <path className="deco-rule-violet" d="M1100 78H1248V136H1420V506" />
         <path className="deco-rule-cobalt" d="M1120 98H1228V156H1400V486" />
         <path className="deco-rule-paper" d="M958 182V316H1440" />

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useId, useRef, type ReactNode } from "react";
 import { Arrow } from "./art";
 import { Button } from "./ui";
+import { DecoTopBorder } from "./Deco";
 
 export default function LessonPlayer({
   context,
@@ -53,6 +54,7 @@ export default function LessonPlayer({
         )}
       </div>
       <section className="lesson-slide" aria-labelledby={headingId}>
+        <DecoTopBorder />
         <div className="slide-progress">
           <span>
             Step {position} of {total}

@@ -1,6 +1,6 @@
 /* A single changing page of work, with a consistent place to continue. */
 .focus-shell .main-content:has(.lesson-player) {
-  padding-top: 22px;
+  padding-top: 30px;
 }
 .lesson-player {
   width: 100%;
@@ -12,7 +12,7 @@
   align-items: start;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 16px;
+  margin-bottom: 28px;
 }
 .player-context > p {
   min-width: 0;
@@ -41,7 +41,9 @@
   flex-wrap: wrap;
 }
 .player-tools > div {
-  padding: 20px 24px;
+  display: grid;
+  gap: 24px;
+  padding: 28px;
   background: var(--color-periwinkle-light);
   line-height: 1.6;
 }
@@ -60,15 +62,48 @@
   text-align: left;
 }
 .lesson-slide {
+  --slide-gutter: clamp(28px, 4vw, 48px);
+  --slide-gap: 24px;
+  position: relative;
   background: var(--color-white);
   border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-cobalt);
+  border-top-color: transparent;
+}
+.deco-top-border {
+  position: absolute;
+  inset-inline: -1px;
+  top: -13px;
+  height: 24px;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.deco-top-border::before,
+.deco-top-border::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-cobalt);
+  margin-bottom: 9.5px;
+}
+.deco-top-border svg {
+  display: block;
+  width: 96px;
+  height: 24px;
+  overflow: visible;
+}
+.deco-border-crown {
+  stroke: var(--color-cobalt);
+  stroke-width: 1;
+}
+.deco-border-echo {
+  stroke: var(--color-periwinkle);
+  stroke-width: 2;
 }
 .slide-progress {
   display: flex;
   gap: 20px;
   align-items: center;
-  padding: 22px 40px 0;
+  padding: 32px var(--slide-gutter) 0;
   color: var(--color-muted);
   font-size: 15px;
 }
@@ -83,12 +118,15 @@
   background: var(--color-violet);
 }
 .slide-content {
-  padding: 24px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--slide-gap);
+  padding: 30px var(--slide-gutter) 40px;
   min-height: 380px;
   animation: lesson-arrive 140ms ease-out;
 }
 .slide-content h1 {
-  margin: 0 0 28px;
+  margin: 0;
   font-size: clamp(34px, 3.5vw, 46px);
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -107,7 +145,7 @@
 .slide-content p {
   font-size: 20px;
   line-height: 1.7;
-  max-width: 70ch;
+  max-width: 64ch;
 }
 .slide-content .source-location,
 .slide-content .muted {
@@ -134,7 +172,7 @@
 .slide-content input:not([type="radio"]):not([type="checkbox"]),
 .slide-content select {
   width: 100%;
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: 20px;
   line-height: 1.65;
   background: var(--color-white);
@@ -164,13 +202,14 @@
 }
 .slide-content summary {
   min-height: 44px;
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--color-cobalt-dark);
   cursor: pointer;
 }
 .slide-content .slide-reference {
   border-top: 1px solid var(--color-line);
   margin-top: 24px;
+  padding-top: 8px;
 }
 .slide-content .slide-reference p,
 .slide-content .slide-reference blockquote {
@@ -217,7 +256,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
-  padding: 22px 40px;
+  padding: 24px var(--slide-gutter);
   border-top: 1px solid var(--color-line);
   background: var(--color-paper);
 }
@@ -261,6 +300,28 @@
 .slide-content .spelling-feedback {
   padding: 14px 0;
 }
+/* Direct children share one rhythm; nested examples retain their own grouping. */
+.lesson-slide .slide-content > *,
+.player-tools > div > * {
+  margin-block: 0;
+}
+.lesson-slide .slide-content > h1 {
+  margin-bottom: 8px;
+}
+.slide-content > .audio-control,
+.slide-content > .plain-link {
+  align-self: flex-start;
+}
+.slide-content details[open] > :not(summary),
+.slide-content .spelling-feedback > * + * {
+  margin-top: 16px;
+}
+.slide-content .review-options legend {
+  margin-bottom: 16px;
+}
+.slide-content .review-options label {
+  margin-block: 12px;
+}
 @keyframes lesson-arrive {
   from {
     transform: translateY(4px);
@@ -276,12 +337,12 @@
 }
 @media (max-width: 600px) {
   .focus-shell .main-content:has(.lesson-player) {
-    padding: 16px 14px 30px;
+    padding: 20px 14px 36px;
   }
   .player-context {
     flex-wrap: wrap;
-    gap: 0 12px;
-    margin-bottom: 10px;
+    gap: 4px 16px;
+    margin-bottom: 24px;
   }
   .player-context > p,
   .player-tools > summary {
@@ -292,22 +353,28 @@
     line-height: 1.5;
   }
   .player-tools > div {
-    padding: 16px;
+    gap: 20px;
+    padding: 20px;
   }
   .player-tools nav.unit-sidebar {
     grid-template-columns: 1fr;
   }
+  .lesson-slide {
+    --slide-gutter: 20px;
+    --slide-gap: 20px;
+  }
   .slide-progress {
-    padding: 18px 20px 0;
+    padding-top: 26px;
     gap: 14px;
   }
   .slide-content {
-    padding: 20px 20px 26px;
+    padding-top: 26px;
+    padding-bottom: 32px;
     min-height: 310px;
   }
   .slide-content h1 {
     font-size: 34px;
-    margin-bottom: 22px;
+    line-height: 1.16;
   }
   .slide-content p,
   .slide-content label,
@@ -322,7 +389,7 @@
     line-height: 1.75;
   }
   .slide-controls {
-    padding: 16px 20px;
+    padding-block: 18px;
     gap: 12px;
     grid-template-columns: auto 1fr;
   }
