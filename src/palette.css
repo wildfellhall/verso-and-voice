@@ -1,0 +1,19 @@
+/* Shared print inks and paper stocks. All screens use this palette. */
+:root {
+  --color-paper: #fdfdff;
+  --color-white: #ffffff;
+  --color-ink: #1c2036;
+  --color-muted: #484d65;
+  --color-line: #bfc7db;
+  --color-outline: #757f9c;
+  --color-cobalt: #2d42c6;
+  --color-cobalt-dark: #2033a4;
+  --color-lilac: #d6c5ff;
+  --color-lilac-light: #eee7fa;
+  --color-ice: #dceef7;
+  --color-ice-light: #eef7fb;
+  --color-periwinkle: #bec9f3;
+  --color-periwinkle-light: #edf0ff;
+  --color-plum: #482c55;
+  --color-violet: #7450bd;
+}

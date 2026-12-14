@@ -1,0 +1,114 @@
+[
+  {
+    "id": "aesop",
+    "gutenbergId": "19994",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/19994"
+  },
+  {
+    "id": "verses",
+    "gutenbergId": "136",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/136"
+  },
+  {
+    "id": "velveteen",
+    "gutenbergId": "11757",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/11757"
+  },
+  {
+    "id": "oz",
+    "gutenbergId": "55",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/55"
+  },
+  {
+    "id": "happy-prince",
+    "gutenbergId": "902",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/902"
+  },
+  {
+    "id": "wonder-book",
+    "gutenbergId": "32242",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/32242"
+  },
+  {
+    "id": "black-beauty",
+    "gutenbergId": "271",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/271"
+  },
+  {
+    "id": "anne",
+    "gutenbergId": "45",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/45"
+  },
+  {
+    "id": "treasure",
+    "gutenbergId": "120",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/120"
+  },
+  {
+    "id": "dickinson",
+    "gutenbergId": "2678",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/2678"
+  },
+  {
+    "id": "holmes",
+    "gutenbergId": "1661",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/1661"
+  },
+  {
+    "id": "time-machine",
+    "gutenbergId": "35",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/35"
+  },
+  {
+    "id": "midsummer",
+    "gutenbergId": "1514",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/1514"
+  },
+  {
+    "id": "pride",
+    "gutenbergId": "1342",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "id": "earnest",
+    "gutenbergId": "844",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/844"
+  },
+  {
+    "id": "douglass",
+    "gutenbergId": "23",
+    "publicDomainUSA": true,
+    "readingUrlStatus": "200",
+    "catalogUrl": "https://www.gutenberg.org/ebooks/23"
+  }
+]

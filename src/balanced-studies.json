@@ -1,0 +1,1624 @@
+{
+  "little-red-hen": {
+    "title": "Who helps with the bread?",
+    "scope": "Whole story, in two readings",
+    "passageCreate": "Make two speech bubbles: what the hen thinks before her inquiries and what she learns afterward.",
+    "passageCompare": "Compare guessing from the seed’s shape with finding out what it is. Which gives the hen a better plan?",
+    "create": "Create a three-panel version in which a neighbor helps at one stage. Explain how that change should affect the ending.",
+    "revise": "Check that your ending follows the helping or refusing you showed earlier. Add one reason in your own words.",
+    "stages": [
+      {
+        "title": "A seed and a question",
+        "reading": "Opening through planting the wheat",
+        "prompt": "How does the hen find out what the seed can become?",
+        "creative": "Draw the seed at two moments and tell what the hen learns.",
+        "day": 0
+      },
+      {
+        "title": "Work and sharing",
+        "reading": "Finish the story",
+        "prompt": "Is the hen’s choice about the bread fair? Give a reason from the story.",
+        "creative": "Draw a different ending in which one neighbor changes an earlier choice.",
+        "day": 1
+      }
+    ],
+    "createDay": 3,
+    "reviseDay": 4,
+    "finalActivities": [
+      {
+        "title": "Explain a choice",
+        "prompt": "Tell or write whether the hen should share her bread. Use two moments in the story; an adult may record your own words."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a three-panel version in which a neighbor helps at one stage. Explain how that change should affect the ending."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare what the Pig, Cat, and Rat say when work is offered with what they want at the end. Explain one change and one thing that stays the same."
+      }
+    ]
+  },
+  "mother-goose": {
+    "title": "What a rhyme leaves unsaid",
+    "scope": "The opening stanza of “Little Bo-Peep” and the complete “Humpty Dumpty”",
+    "passageCreate": "Add two original lines after the opening. Tell which words rhyme and how your lines change the event.",
+    "passageCompare": "Compare your picture with a partner’s. Which differences can the words allow?",
+    "create": "Make a small book with one new verse for each rhyme. Keep a repeated sound or rhythm, and explain one original choice.",
+    "revise": "Read your new lines aloud. Revise a confusing line, then explain which part came from the rhyme and which you invented.",
+    "stages": [
+      {
+        "title": "Lost and found",
+        "reading": "“Little Bo-Peep,” opening four lines only",
+        "prompt": "What does the rhyme say Bo-Peep should do? Is that the only plan you can imagine?",
+        "creative": "Draw a plan for finding the sheep and explain how it differs from the rhyme.",
+        "day": 0
+      },
+      {
+        "title": "A surprising fall",
+        "reading": "“Humpty Dumpty”",
+        "prompt": "Which details are stated, and which details do pictures or familiar retellings add?",
+        "creative": "Draw two different Humpty Dumptys that both fit the printed words.",
+        "day": 1
+      }
+    ],
+    "createDay": 3,
+    "reviseDay": 4,
+    "finalActivities": [
+      {
+        "title": "Explain a choice",
+        "prompt": "Tell or write why one detail in your picture fits the rhyme even though the rhyme does not say it directly."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Make a small book with one new verse for each rhyme. Keep a repeated sound or rhythm, and explain one original choice."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the problem in “Little Bo-Peep” with the problem in “Humpty Dumpty.” Which seems easier to change, and what words support your view?"
+      }
+    ]
+  },
+  "three-pigs": {
+    "title": "Strong walls and quick thinking",
+    "scope": "Whole story, in two readings",
+    "passageCreate": "Write or dictate a message from the pig explaining why he left at five rather than six.",
+    "passageCompare": "Compare what the wolf expects at six with what has actually happened by then.",
+    "create": "Retell the butter-churn episode in three scenes, once showing what the pig knows and once what the wolf thinks.",
+    "revise": "Make sure each character acts only on information available at that moment. Explain one correction.",
+    "stages": [
+      {
+        "title": "Three houses",
+        "reading": "Opening through the wolf’s failure at the brick house",
+        "prompt": "What changes when the wolf reaches the third house?",
+        "creative": "Draw the houses and label one detail that affects what happens.",
+        "day": 0
+      },
+      {
+        "title": "Plans and surprises",
+        "reading": "Turnip-field invitation through the ending",
+        "prompt": "Does the last pig depend more on his house or his thinking?",
+        "creative": "Make a time strip showing the wolf’s plan and the pig’s earlier journey.",
+        "day": 2
+      }
+    ],
+    "createDay": 4,
+    "reviseDay": 5,
+    "finalActivities": [
+      {
+        "title": "Explain a choice",
+        "prompt": "Explain whether careful building alone saves the last pig. Include the brick house and one later trick."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Retell the butter-churn episode in three scenes, once showing what the pig knows and once what the wolf thinks."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the turnip and butter-churn episodes. How does the pig use timing in one and the wolf’s mistaken belief in the other?"
+      }
+    ]
+  },
+  "house-jack": {
+    "title": "One sentence, many connections",
+    "scope": "Whole cumulative rhyme",
+    "passageCreate": "Invent a new object in Jack’s house. Write a sentence explaining how it connects to something already there.",
+    "passageCompare": "Compare “the rat ate the malt” with “the malt ate the rat.” Explain how changing the order changes the meaning.",
+    "create": "Create a new four-link cumulative rhyme about an imagined room. Make every added action connect logically to the previous line.",
+    "revise": "Trace every link in your new rhyme. Repair a missing connection, then read it aloud to a partner.",
+    "stages": [
+      {
+        "title": "Adding a link",
+        "reading": "Opening through the dog stanza",
+        "prompt": "How does each new stanza keep the earlier story inside it?",
+        "creative": "Draw arrows connecting house, malt, rat, cat, and dog. Say what each arrow means.",
+        "day": 0
+      },
+      {
+        "title": "Following the chain",
+        "reading": "Finish the rhyme",
+        "prompt": "What would become unclear if one connecting action disappeared?",
+        "creative": "Choose three linked characters and make an original short sentence about each.",
+        "day": 1
+      }
+    ],
+    "createDay": 3,
+    "reviseDay": 4,
+    "finalActivities": [
+      {
+        "title": "Explain a choice",
+        "prompt": "Tell or write why the order of the links matters. Show a changed order that makes the meaning confusing."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a new four-link cumulative rhyme about an imagined room. Make every added action connect logically to the previous line."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare a short early stanza with the last stanza. What becomes harder to remember, and what helps the listener follow?"
+      }
+    ]
+  },
+  "johnny-town-mouse": {
+    "title": "A visitor’s idea of home",
+    "scope": "Whole story, in two visits",
+    "passageCreate": "Write a sentence about what each mouse might expect from a visit. Mark it as an inference, not a quotation.",
+    "passageCompare": "Compare the cupboard and garden as starting places. What do they suggest without proving?",
+    "create": "Create two invitations, one from each mouse. Include a real attraction and an honest warning drawn from the story.",
+    "revise": "Check that your descriptions explain each mouse’s point of view without assuming all mice would agree.",
+    "stages": [
+      {
+        "title": "Timmy visits town",
+        "reading": "Opening through Timmy Willie’s return home",
+        "prompt": "Which town comforts feel uncomfortable to Timmy?",
+        "creative": "Make a visitor’s note with one welcome detail and one worry.",
+        "day": 0
+      },
+      {
+        "title": "Johnny visits the country",
+        "reading": "Johnny’s visit through the ending",
+        "prompt": "Does the narrator give both places the same chance?",
+        "creative": "Write two captions for one country scene, one for each mouse.",
+        "day": 2
+      }
+    ],
+    "createDay": 4,
+    "reviseDay": 5,
+    "finalActivities": [
+      {
+        "title": "Explain a choice",
+        "prompt": "Explain whether one home is better for everyone or whether each mouse needs something different."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create two invitations, one from each mouse. Include a real attraction and an honest warning drawn from the story."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Timmy’s town visit with Johnny’s country visit. Choose a moment from each when the host and guest feel differently."
+      }
+    ]
+  },
+  "pooh": {
+    "title": "The evidence for a Woozle",
+    "scope": "Selected Chapters I, III, and VIII",
+    "passageCreate": "Write an opening that sounds very old and then suddenly very recent. Explain how you adapted Milne’s joke.",
+    "passageCompare": "Compare “a very long time ago” with “about last Friday.” What does their combination invite us to notice?",
+    "create": "Retell the Woozle hunt from Christopher Robin’s perspective, preserving the tracks and sequence while changing what the reader knows.",
+    "revise": "Keep the comedy, but show exactly how a clue supports or fails to support an inference. Do not present your invented dialogue as Milne’s.",
+    "stages": [
+      {
+        "title": "A story interrupts itself",
+        "reading": "Chapter I",
+        "prompt": "How do Christopher Robin’s interruptions change the telling of Pooh’s story?",
+        "creative": "Write a short exchange between storyteller and listener about the name above Pooh’s door.",
+        "day": 0
+      },
+      {
+        "title": "Following the tracks",
+        "reading": "Chapter III",
+        "prompt": "Why do more tracks seem to confirm Pooh and Piglet’s guess?",
+        "creative": "Draw the route and annotate where the mistaken explanation grows.",
+        "day": 3
+      },
+      {
+        "title": "Naming a discovery",
+        "reading": "Chapter VIII",
+        "prompt": "What makes the expedition’s discovery a “North Pole” to the characters?",
+        "creative": "Make a museum label for the discovered pole that distinguishes event from interpretation.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the selected chapters mainly celebrate imagination or expose careless reasoning. Address a passage that complicates your claim."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Retell the Woozle hunt from Christopher Robin’s perspective, preserving the tracks and sequence while changing what the reader knows."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the Woozle tracks with the discovered pole. How does naming something affect what the characters believe they have found?"
+      }
+    ]
+  },
+  "fathers-dragon": {
+    "title": "A rescue packed in a knapsack",
+    "scope": "Whole novel, Chapters One–Ten",
+    "passageCreate": "Write the cat’s account of meeting Elmer, preserving his invitation and distinguishing your invention from the source.",
+    "passageCompare": "Compare the cat’s discomfort with Elmer’s response. What does he notice before he knows about the dragon?",
+    "create": "Design an illustrated rescue manual based on three encounters. Explain how each ordinary object becomes useful, then invent one new obstacle that fits the story’s logic.",
+    "revise": "Check each proposed solution against the actual supplies and obstacles. Revise a step that depends on information Elmer could not yet have.",
+    "stages": [
+      {
+        "title": "Preparing to leave",
+        "reading": "Chapters One–Three",
+        "prompt": "Which supplies seem useful immediately, and which leave you wondering?",
+        "creative": "Make a supply list with predictions; keep predictions separate from confirmed uses.",
+        "day": 0
+      },
+      {
+        "title": "Problems on the riverbank",
+        "reading": "Chapters Four–Seven",
+        "prompt": "How does Elmer turn what animals want into ways past them?",
+        "creative": "Storyboard one encounter, showing the obstacle, object, and change.",
+        "day": 3
+      },
+      {
+        "title": "A bridge and a rescue",
+        "reading": "Chapters Eight–Ten",
+        "prompt": "How does the bridge connect Elmer’s preparation with his purpose?",
+        "creative": "Draw the bridge and explain why its design works within the story.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Is Elmer successful chiefly because he plans ahead, notices others’ wishes, or changes his plans? Use three encounters and consider an alternative."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Design an illustrated rescue manual based on three encounters. Explain how each ordinary object becomes useful, then invent one new obstacle that fits the story’s logic."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the tiger encounter with the crocodile bridge. How do the animals’ desires shape Elmer’s solutions?"
+      }
+    ]
+  },
+  "boxcar": {
+    "title": "Building a home, reconsidering a fear",
+    "scope": "Whole 1924 novel, from “The Flight” to “Safe”",
+    "passageCreate": "Write two brief notes: what the children believe and what a careful reader can yet establish.",
+    "passageCompare": "Compare a fear with a confirmed fact in the opening. What would make the difference clear?",
+    "create": "Create a small exhibition of three objects from the boxcar home. Write labels explaining how each represents cooperation or changing trust.",
+    "revise": "Distinguish the children’s assumptions from the narrator’s information. Revise a claim that treats fear alone as proof.",
+    "stages": [
+      {
+        "title": "Making shelter",
+        "reading": "“The Flight” through “Housekeeping”",
+        "prompt": "How do the children turn a hiding place into a home?",
+        "creative": "Make a labeled plan of the boxcar, explaining choices supported by the chapters.",
+        "day": 0
+      },
+      {
+        "title": "Working together",
+        "reading": "“Earning a Living” through “Ginseng”",
+        "prompt": "How are the children’s different contributions made visible?",
+        "creative": "Write a household record that gives credit for both paid and unpaid work.",
+        "day": 4
+      },
+      {
+        "title": "Trust and new evidence",
+        "reading": "“Trouble” through “Safe”",
+        "prompt": "What changes the children’s understanding of their grandfather?",
+        "creative": "Make a before-and-after evidence chart for their fear.",
+        "day": 8
+      }
+    ],
+    "createDay": 11,
+    "reviseDay": 13,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether independence or trustworthy help matters more to the ending. Use an early scene and a later correction of belief."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a small exhibition of three objects from the boxcar home. Write labels explaining how each represents cooperation or changing trust."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the boxcar home with the final home. What freedoms or forms of care are gained, and what might be lost?"
+      }
+    ]
+  },
+  "just-so": {
+    "title": "How an origin story persuades",
+    "scope": "“The Elephant’s Child” and “The Cat That Walked by Himself”",
+    "passageCreate": "Write an original origin-story opening that directly addresses a listener. Explain the effect of that choice.",
+    "passageCompare": "Compare a plain factual opening about elephants with the narrator’s intimate, distant-in-time opening.",
+    "create": "Create a new origin tale using patterned repetition and a curious animal. Add a commentary distinguishing your invented explanation from fact and identifying one assumption you changed.",
+    "revise": "Replace any copied stereotype with a deliberate characterization, and explain how your retelling changes the source’s assumptions.",
+    "stages": [
+      {
+        "title": "Questions and consequences",
+        "reading": "“The Elephant’s Child”",
+        "prompt": "How does the story treat curiosity—as a problem, a strength, or both?",
+        "creative": "Retell one encounter without the punishment, then explain how the change affects the story.",
+        "day": 0
+      },
+      {
+        "title": "Making an agreement",
+        "reading": "“The Cat That Walked by Himself”",
+        "prompt": "How does the Cat’s bargain preserve independence while gaining comfort?",
+        "creative": "Write a contract showing what each party thinks the agreement allows.",
+        "day": 4
+      }
+    ],
+    "createDay": 7,
+    "reviseDay": 9,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue how the selected stories value independence differently. Include curiosity in the Elephant’s Child and bargaining in the Cat."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a new origin tale using patterned repetition and a curious animal. Add a commentary distinguishing your invented explanation from fact and identifying one assumption you changed."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the Elephant’s questions with the Cat’s negotiations. Who controls the conversation, and when does that control shift?"
+      }
+    ]
+  },
+  "la-fontaine": {
+    "title": "When reasons meet power",
+    "scope": "Book I: “The Raven and the Fox,” “The Wolf and the Lamb,” and “The Oak and the Reed”",
+    "passageCreate": "Turn the opening claim into a four-line dialogue between Reason and Power. Explain what your version preserves.",
+    "passageCompare": "Compare being right with having power in the opening. Can the words support more than a simple lesson about obedience?",
+    "create": "Adapt one fable into a short scene set in an invented community. Preserve its central conflict, then explain what the new setting reveals.",
+    "revise": "Separate what a character says from what the outcome supports. Test your proposed moral against a detail that resists it.",
+    "stages": [
+      {
+        "title": "The price of praise",
+        "reading": "Book I, “The Raven and the Fox”",
+        "prompt": "How does praise become a tool for getting the cheese?",
+        "creative": "Write a warning note that identifies the fox’s tactic without retelling the entire fable.",
+        "day": 0
+      },
+      {
+        "title": "Reasons and force",
+        "reading": "Book I, “The Wolf and the Lamb”",
+        "prompt": "Does the lamb lose because its reasoning is weak?",
+        "creative": "Stage the exchange with annotations separating a reason from an excuse.",
+        "day": 3
+      },
+      {
+        "title": "Bending and breaking",
+        "reading": "Book I, “The Oak and the Reed”",
+        "prompt": "Which kind of strength does the ending test?",
+        "creative": "Draw the same landscape before and during the storm, explaining two changes.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether these fables teach the weak to adapt, expose the strong, or do both. Use two fables and a counterexample."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt one fable into a short scene set in an invented community. Preserve its central conflict, then explain what the new setting reveals."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the lamb’s reasoning with the reed’s flexibility. Why does one response survive while the other does not?"
+      }
+    ]
+  },
+  "book-dragons": {
+    "title": "Who knows what to do with a dragon?",
+    "scope": "Two selected stories: “The Book of Beasts” and “The Deliverers of Their Country”",
+    "passageCreate": "Write an exchange between Lionel and the Chancellor before the next page opens. Support each voice with the passage.",
+    "passageCompare": "Compare the Chancellor’s description of Lionel with Lionel’s actual attention to the book.",
+    "create": "Adapt a dragon crisis into a council scene. Give a child and an adult different proposals, then annotate which details from Nesbit justify their plans.",
+    "revise": "Check that the proposed solution responds to this story’s particular magic, rather than a generic dragon battle.",
+    "stages": [
+      {
+        "title": "Opening the forbidden book",
+        "reading": "“The Book of Beasts”",
+        "prompt": "How does Lionel’s responsibility change after he opens the book?",
+        "creative": "Design a notice for the book that explains both its appeal and its danger.",
+        "day": 0
+      },
+      {
+        "title": "A national problem",
+        "reading": "“The Deliverers of Their Country”",
+        "prompt": "How does a tiny creature in Effie’s eye become a problem for everyone?",
+        "creative": "Make a sequence of three reports showing the scale of the problem changing.",
+        "day": 4
+      }
+    ],
+    "createDay": 7,
+    "reviseDay": 9,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Nesbit gives children better judgment than adults or simply different opportunities to act. Use both stories."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt a dragon crisis into a council scene. Give a child and an adult different proposals, then annotate which details from Nesbit justify their plans."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Lionel’s responsibility for releasing creatures with Effie’s encounter with an unexpected invasion. How does responsibility affect the solution?"
+      }
+    ]
+  },
+  "golden-river": {
+    "title": "What turns water into wealth?",
+    "scope": "Whole tale, Chapters I–V",
+    "passageCreate": "Describe the valley through the eyes of someone who sees only money in it, then explain what your version leaves out.",
+    "passageCompare": "Compare fertility with wealth. Does the opening make them identical?",
+    "create": "Retell one mountain encounter from the thirsty figure’s perspective. Preserve Gluck’s action and explain how the change of viewpoint affects the moral.",
+    "revise": "Make the moral emerge from specific choices and consequences; revise any conclusion that merely labels a brother good or bad.",
+    "stages": [
+      {
+        "title": "Abundance and hospitality",
+        "reading": "Chapters I–II",
+        "prompt": "How do the brothers’ responses to a visitor reveal what they value?",
+        "creative": "Write two descriptions of the same valley: one centered on profit, one on care.",
+        "day": 0
+      },
+      {
+        "title": "Repeating the journey",
+        "reading": "Chapters III–IV",
+        "prompt": "How does the second brother respond to the first brother’s failure?",
+        "creative": "Map the repeated choices and show where a different choice was possible.",
+        "day": 3
+      },
+      {
+        "title": "Gluck’s water",
+        "reading": "Chapter V",
+        "prompt": "Why does giving away water matter more than possessing it?",
+        "creative": "Make an annotated sequence of Gluck’s encounters on the mountain.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the tale defines wealth as possession, generosity, or a restored relationship with the valley."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Retell one mountain encounter from the thirsty figure’s perspective. Preserve Gluck’s action and explain how the change of viewpoint affects the moral."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare one choice made by Hans or Schwartz with Gluck’s response to a similar need. Explain why the repeated journey matters."
+      }
+    ]
+  },
+  "children-odin": {
+    "title": "Bargains in Asgard",
+    "scope": "Part I: “The Building of the Wall” and “Iduna and Her Apples”",
+    "passageCreate": "Describe the garden from Iduna’s perspective. Use the nested tree-and-apples structure, but make her work visible.",
+    "passageCompare": "Compare possession of an apple with the continuing work needed to grow it. What might a reader overlook?",
+    "create": "Stage a hearing about one bargain. Give each participant an account supported by the episode and append a note about what your dialogue invents.",
+    "revise": "Distinguish an agreed term from a convenient later interpretation. Revise a judgment that excuses a favored character without evidence.",
+    "stages": [
+      {
+        "title": "An unexpected builder",
+        "reading": "“The Building of the Wall”",
+        "prompt": "How do the gods’ assumptions about the builder and his horse affect the bargain?",
+        "creative": "Write the bargain as a document, marking its terms and the assumptions no one states.",
+        "day": 0
+      },
+      {
+        "title": "The keeper of the apples",
+        "reading": "“Iduna and Her Apples: How Loki Put the Gods in Danger”",
+        "prompt": "How does Loki’s attempt to escape danger create danger for others?",
+        "creative": "Map who depends on Iduna and distinguish her work from the apples’ magical power.",
+        "day": 4
+      }
+    ],
+    "createDay": 7,
+    "reviseDay": 9,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the gods’ insecurity comes more from outsiders or their own bargains. Consider both episodes."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Stage a hearing about one bargain. Give each participant an account supported by the episode and append a note about what your dialogue invents."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the builder’s labor with Iduna’s care. How do the gods recognize—or fail to recognize—the work on which their safety depends?"
+      }
+    ]
+  },
+  "golden-fleece": {
+    "title": "Who makes a hero’s success possible?",
+    "scope": "Selected quest chapters: Part I, I–V and XI; Part II, I–III",
+    "passageCreate": "Write Jason’s recognition scene from Æson’s perspective, then explain how you preserve the importance of the voice.",
+    "passageCompare": "Compare recognizing a person by appearance with recognizing a familiar voice. Which does this scene make decisive?",
+    "create": "Create two accounts of winning the fleece: a public celebration and Medea’s private account. Annotate where credit shifts.",
+    "revise": "Name the exact limits of your selected-chapter claim; do not describe the quest as a complete triumph without acknowledging what your reading leaves open.",
+    "stages": [
+      {
+        "title": "A quest and a crew",
+        "reading": "Part I, Chapters I–V",
+        "prompt": "How do Jason’s origins and the assembling of the Argo make this a shared undertaking?",
+        "creative": "Create a crew charter that identifies what Jason owes his companions.",
+        "day": 0
+      },
+      {
+        "title": "The dangerous passage",
+        "reading": "Part I, Chapter XI, “The Passage of the Symplegades”",
+        "prompt": "How does Jason’s fear differ from concern only for himself?",
+        "creative": "Write a captain’s log separating observed danger, advice, and decisions.",
+        "day": 4
+      },
+      {
+        "title": "Winning the fleece",
+        "reading": "Part II, Chapters I–III",
+        "prompt": "What does Jason’s success owe to Medea rather than to his own strength?",
+        "creative": "Make a credit ledger for the victory, including actions that happen away from public view.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the selected chapters undermine or strengthen the idea of the individual hero. Account for both Jason’s choices and others’ help."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create two accounts of winning the fleece: a public celebration and Medea’s private account. Annotate where credit shifts."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the collective effort at the Symplegades with the help behind Jason’s tasks in Colchis. Does the narration distribute credit in the same way?"
+      }
+    ]
+  },
+  "snark": {
+    "title": "A map with nothing on it",
+    "scope": "Whole poem, Fits I–VIII",
+    "passageCreate": "Write a brief expedition announcement that sounds certain while supplying little evidence. Annotate the rhetorical choices.",
+    "passageCompare": "Compare the Bellman’s assertion with a statement that supplies a reason. What changes in authority?",
+    "create": "Make an expedition archive of map, field note, and final report. Preserve the poem’s unresolved elements and explain why you have not filled every gap.",
+    "revise": "Remove any invented explanation presented as the poem’s definitive meaning. Strengthen your interpretation with a competing reading.",
+    "stages": [
+      {
+        "title": "The Bellman’s certainty",
+        "reading": "Fits I–III",
+        "prompt": "How do repetition and the blank map make certainty look persuasive?",
+        "creative": "Design an annotated map that distinguishes information from reassurance.",
+        "day": 0
+      },
+      {
+        "title": "Rules for the hunt",
+        "reading": "Fits IV–VI",
+        "prompt": "What happens when the crew applies ordinary procedures to an uncertain object?",
+        "creative": "Write a field guide with separate columns for observed evidence and asserted rules.",
+        "day": 3
+      },
+      {
+        "title": "The final identification",
+        "reading": "Fits VII–VIII",
+        "prompt": "Does the ending resolve uncertainty or deepen it?",
+        "creative": "Stage the final announcement with two different performances and explain their effects.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue how the poem distinguishes repeated assertion from knowledge. Test your claim against the ending."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Make an expedition archive of map, field note, and final report. Preserve the poem’s unresolved elements and explain why you have not filled every gap."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the blank map in Fit II with the final naming in Fit VIII. What kinds of certainty do the crew and reader receive?"
+      }
+    ]
+  },
+  "blue-bird": {
+    "title": "Staging the search for happiness",
+    "scope": "Selected Acts I, II, and VI, with the omitted journey explicitly acknowledged",
+    "passageCreate": "Design the opening room using three objects from the stage directions. Explain how the room can be modest without becoming miserable.",
+    "passageCompare": "Compare a bare stage with a carefully furnished modest room. What different expectations would they create?",
+    "create": "Create a director’s notebook for the return to the cottage. Pair three staging choices with details from Acts I and VI.",
+    "revise": "Keep claims within the selected acts. Label staging inventions and explain how they support, rather than replace, the dialogue.",
+    "stages": [
+      {
+        "title": "An ordinary room transformed",
+        "reading": "Act I",
+        "prompt": "Which objects become newly visible when the children’s way of seeing changes?",
+        "creative": "Sketch the cottage twice, using the same objects but different theatrical emphasis.",
+        "day": 0
+      },
+      {
+        "title": "Remembering on stage",
+        "reading": "Act II, including “The Land of Memory”",
+        "prompt": "How does the play make memory into action rather than explanation?",
+        "creative": "Write stage directions for one entrance or awakening and justify them from the scene.",
+        "day": 4
+      },
+      {
+        "title": "Returning to the cottage",
+        "reading": "Act VI",
+        "prompt": "How does returning home change the meaning of the search?",
+        "creative": "Create two designs for the final bird’s departure: one emphasizing loss, one possibility.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the ending locates happiness in familiar things or leaves the search unfinished. Address the escaping bird."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a director’s notebook for the return to the cottage. Pair three staging choices with details from Acts I and VI."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the cottage before the journey with the cottage afterward. Which changes are physical, and which belong to perception?"
+      }
+    ]
+  },
+  "story-my-life": {
+    "title": "Memory, language, and an independent voice",
+    "scope": "Part I only: selected Chapters I–IV, XIV, and XX–XXI",
+    "passageCreate": "Write a short fictional memory scene with a later narrator who admits uncertainty. Explain your use of the veil image as a model, not a quotation.",
+    "passageCompare": "Compare a confident factual opening with Keller’s hesitant one. Which kinds of trust can each create?",
+    "create": "Create an annotated memoir page that places an early experience beside a later interpretation. Use a fictional event if preferred, and explain the craft connection to Keller.",
+    "revise": "Attribute each voice correctly and avoid turning Keller’s account into a general claim about all disabled learners.",
+    "stages": [
+      {
+        "title": "Remembering and naming",
+        "reading": "Part I, Chapters I–IV",
+        "prompt": "How does Keller distinguish remembered experience from later understanding?",
+        "creative": "Annotate a scene in two layers: experience then, interpretation while writing.",
+        "day": 0
+      },
+      {
+        "title": "A disputed story",
+        "reading": "Part I, Chapter XIV",
+        "prompt": "How does the “Frost King” episode complicate the boundary between memory and authorship?",
+        "creative": "Make a source-and-memory diagram showing what Keller says she knew at different times.",
+        "day": 4
+      },
+      {
+        "title": "Learning on her own terms",
+        "reading": "Part I, Chapters XX–XXI",
+        "prompt": "Where does Keller distinguish education from merely completing assigned work?",
+        "creative": "Write a reading journal in dialogue with one of her claims, using evidence rather than assumptions about disability.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue how Keller establishes authority while acknowledging uncertainty and influence. Use the opening and the “Frost King” chapter."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create an annotated memoir page that places an early experience beside a later interpretation. Use a fictional event if preferred, and explain the craft connection to Keller."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the learning of words in Chapter IV with the authorship crisis in Chapter XIV. How does language enable expression while complicating ownership?"
+      }
+    ]
+  },
+  "wild-animals": {
+    "title": "Observation and the animal storyteller",
+    "scope": "“Silverspot” and “Raggylug”",
+    "passageCreate": "Turn the narrator’s question into a field notebook’s opening note. Specify what evidence would count as knowing an individual animal.",
+    "passageCompare": "Compare encountering an animal once with recognizing it over time. What different claims can each support?",
+    "create": "Present one scene in two forms: a restrained observation record and a literary animal narrative. Annotate every inference added in the second.",
+    "revise": "Label inference honestly. Do not turn a vivid imagined motive into a scientific fact.",
+    "stages": [
+      {
+        "title": "Recognizing one crow",
+        "reading": "“Silverspot, The Story of a Crow”",
+        "prompt": "Which details identify an individual rather than a generic crow?",
+        "creative": "Create a field-note page separating visible behavior from inferred motives.",
+        "day": 0
+      },
+      {
+        "title": "A rabbit’s history",
+        "reading": "“Raggylug, The Story of a Cottontail Rabbit”",
+        "prompt": "How does the narrator turn scattered evidence into a continuous life story?",
+        "creative": "Rewrite one paragraph as an observational record, then list what the narrative version adds.",
+        "day": 4
+      }
+    ],
+    "createDay": 7,
+    "reviseDay": 9,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Seton’s imagined access to animal experience strengthens or weakens the selected stories’ authority."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Present one scene in two forms: a restrained observation record and a literary animal narrative. Annotate every inference added in the second."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the narrator’s evidence for Silverspot’s individuality with the evidence used to reconstruct Raggylug’s early life."
+      }
+    ]
+  },
+  "three-men-boat": {
+    "title": "An expert at everything",
+    "scope": "Selected Chapters I, IV, and VI",
+    "passageCreate": "Write a self-important introduction to an ordinary task. Add a commentary identifying the gap between claim and likely performance.",
+    "passageCompare": "Compare “I’d pack” with the expanding claims that follow. Why does the amount of self-praise matter?",
+    "create": "Adapt the packing scene into a short script. Use stage action to contradict a confident voice-over, and explain your evidence for each contradiction.",
+    "revise": "Preserve the timing of the joke. Replace a general claim that someone is foolish with a precise mismatch between speech and action.",
+    "stages": [
+      {
+        "title": "Diagnosing a holiday",
+        "reading": "Chapter I",
+        "prompt": "How does the narrator turn reading about symptoms into apparent expertise?",
+        "creative": "Write a footnoted account separating what he reads from what he actually knows.",
+        "day": 0
+      },
+      {
+        "title": "The packing expert",
+        "reading": "Chapter IV",
+        "prompt": "Where does the account undermine the narrator’s claim to skill?",
+        "creative": "Make a comic instruction sheet whose annotations reveal the real sequence of mistakes.",
+        "day": 3
+      },
+      {
+        "title": "A guide in the maze",
+        "reading": "Chapter VI",
+        "prompt": "How does Harris’s authority compare with the narrator’s packing authority?",
+        "creative": "Draw a deliberately uncertain route map and explain the effect of each confident label.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the narrator invites us to laugh at his companions, himself, or the desire to sound competent."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt the packing scene into a short script. Use stage action to contradict a confident voice-over, and explain your evidence for each contradiction."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the packing in Chapter IV with Harris’s maze guidance in Chapter VI. How does each episode build and puncture authority?"
+      }
+    ]
+  },
+  "diary-nobody": {
+    "title": "The dignity of being a nobody",
+    "scope": "“Introduction by Mr. Pooter” and Chapters I–III, VI–VII",
+    "passageCreate": "Write an opening defense of a fictional ordinary person’s diary. Explain one similarity and one difference from Pooter’s appeal.",
+    "passageCompare": "Compare “Nobody” with “Somebody” as judgments of whose experience matters.",
+    "create": "Retell the red-enamel episode as paired diary entries by Pooter and Carrie. Add notes identifying shared facts and contrasting judgments.",
+    "revise": "Make the alternative voice plausible without claiming access to feelings the original never establishes.",
+    "stages": [
+      {
+        "title": "Who deserves a diary?",
+        "reading": "Introduction and Chapters I–II",
+        "prompt": "Where does Pooter’s wish for respect make him sympathetic as well as comic?",
+        "creative": "Annotate a diary entry with what Pooter notices and what another observer might notice.",
+        "day": 0
+      },
+      {
+        "title": "The red paint",
+        "reading": "Chapter III",
+        "prompt": "Why does a decorating improvement become a social and domestic embarrassment?",
+        "creative": "Write a short reply from Carrie that preserves the event but changes its emphasis.",
+        "day": 3
+      },
+      {
+        "title": "Lupin comes home",
+        "reading": "Chapters VI–VII",
+        "prompt": "How does Lupin’s return unsettle Pooter’s account of a respectable household?",
+        "creative": "Create two introductions to the same guest: Pooter’s and Lupin’s.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the satire diminishes Pooter or protects a measure of his dignity. Include a scene that challenges your answer."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Retell the red-enamel episode as paired diary entries by Pooter and Carrie. Add notes identifying shared facts and contrasting judgments."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Pooter’s hopes for domestic order with Lupin’s expectations in Chapters VI–VII. How does the diary form limit what we can know?"
+      }
+    ]
+  },
+  "invisible-man": {
+    "title": "Power without a visible face",
+    "scope": "Whole novel, Chapters I–XXVIII and the Epilogue",
+    "passageCreate": "Rewrite the arrival as a brief witness statement. Explain what is lost when atmosphere becomes evidence.",
+    "passageCompare": "Compare the stranger’s visible clothing with the hidden body. How does the sentence make concealment tangible?",
+    "create": "Adapt the first encounter between Griffin and Kemp into a scene with competing annotations: Griffin’s self-justification and Kemp’s concerns.",
+    "revise": "Distinguish the novel’s scientific fantasy from a real scientific claim, and distinguish Griffin’s explanation from the narrator’s endorsement.",
+    "stages": [
+      {
+        "title": "Iping’s explanations",
+        "reading": "Chapters I–VIII",
+        "prompt": "Which explanations for the stranger are reasonable with the information the villagers possess?",
+        "creative": "Make a rumor ledger distinguishing observation, report, and speculation.",
+        "day": 0
+      },
+      {
+        "title": "A story told to Kemp",
+        "reading": "Chapters IX–XXIII",
+        "prompt": "How does Griffin’s account ask Kemp to interpret his actions?",
+        "creative": "Annotate a passage of Griffin’s explanation with questions Kemp could ask.",
+        "day": 6
+      },
+      {
+        "title": "Invisibility and responsibility",
+        "reading": "Chapters XXIV–XXVIII and Epilogue",
+        "prompt": "Does being unseen remove limits or create new dependencies?",
+        "creative": "Create a final case file with conflicting accounts and an unresolved question.",
+        "day": 12
+      }
+    ],
+    "createDay": 15,
+    "reviseDay": 18,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Griffin’s isolation is caused chiefly by invisibility or by his treatment of others. Address evidence against your claim."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt the first encounter between Griffin and Kemp into a scene with competing annotations: Griffin’s self-justification and Kemp’s concerns."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the villagers’ early guesses with Kemp’s later knowledge. Does more information necessarily make a safer response possible?"
+      }
+    ]
+  },
+  "selborne": {
+    "title": "A naturalist’s degrees of certainty",
+    "scope": "Selected letters: Pennant I and X; Barrington XIII (April 12, 1772)",
+    "passageCreate": "Write a similarly precise description of an invented place, then add what a map alone would miss.",
+    "passageCompare": "Compare the opening’s measured location with its promise of natural history. What remains to be observed?",
+    "create": "Write a natural-history letter about a safely observed plant or animal, or use the supplied tortoise episode. Separate observations, reports, and questions; explain your debt to White’s method.",
+    "revise": "Remove unsupported explanations. Clearly label White’s historical theories and your own untested inferences.",
+    "stages": [
+      {
+        "title": "Locating a place",
+        "reading": "Letter I to Thomas Pennant",
+        "prompt": "How does White move from a mapped place to a lived landscape?",
+        "creative": "Make an annotated map separating measured location from descriptive impressions.",
+        "day": 0
+      },
+      {
+        "title": "A reported swallow",
+        "reading": "Letter X to Thomas Pennant, including the discussion beginning “As to swallows”",
+        "prompt": "How does White handle a report he cannot directly verify?",
+        "creative": "Create a three-column record: observed, reported, and still uncertain.",
+        "day": 3
+      },
+      {
+        "title": "Watching a tortoise",
+        "reading": "Letter XIII to Daines Barrington, April 12, 1772",
+        "prompt": "How do repeated observations complicate an apparently simple seasonal rule?",
+        "creative": "Turn the dated observations into a timeline and mark the exceptions.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether White’s willingness to retain uncertainty strengthens his authority. Use the swallow and tortoise discussions."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Write a natural-history letter about a safely observed plant or animal, or use the supplied tortoise episode. Separate observations, reports, and questions; explain your debt to White’s method."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the swallow report with White’s tortoise observations. Which claims rest on direct evidence, and how does the wording signal that difference?"
+      }
+    ]
+  },
+  "book-tea": {
+    "title": "The argument inside an everyday object",
+    "scope": "Selected Chapters I, IV, and V",
+    "passageCreate": "Write an opening that traces an ordinary object from practical use to aesthetic meaning.",
+    "passageCompare": "Compare the practical and poetic uses of tea. Does one replace the other?",
+    "create": "Create a small exhibition around one ordinary object. Pair a design with a commentary explaining how selection, empty space, and interpretation draw on Okakura.",
+    "revise": "Replace sweeping cultural claims in your own commentary with precise claims about Okakura’s language and examples.",
+    "stages": [
+      {
+        "title": "The cup as an argument",
+        "reading": "Chapter I, “The Cup of Humanity”",
+        "prompt": "How does Okakura challenge the cultural judgments he attributes to Western observers?",
+        "creative": "Annotate one reversal of a familiar judgment, naming its audience and limits.",
+        "day": 0
+      },
+      {
+        "title": "Designing attention",
+        "reading": "Chapter IV, “The Tea-Room”",
+        "prompt": "How can omission or simplicity direct a visitor’s attention?",
+        "creative": "Sketch a room with annotations connecting three decisions to the chapter.",
+        "day": 4
+      },
+      {
+        "title": "The spectator’s part",
+        "reading": "Chapter V, “Art Appreciation”",
+        "prompt": "What does the harp story suggest about the relation between artwork and interpreter?",
+        "creative": "Write two contrasting labels for an imagined artwork, then explain their assumptions.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the book uses aesthetic attention to challenge cultural hierarchy successfully. Consider a generalization that complicates the argument."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a small exhibition around one ordinary object. Pair a design with a commentary explaining how selection, empty space, and interpretation draw on Okakura."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the role of the room in Chapter IV with the role of the viewer in Chapter V. Where does artistic meaning reside?"
+      }
+    ]
+  },
+  "pygmalion": {
+    "title": "Who owns Eliza’s transformation?",
+    "scope": "Whole play, Acts I–V, followed by Shaw’s prose sequel",
+    "passageCreate": "Write Eliza’s reply to the boast as an original monologue. Explain what you infer and what the passage actually establishes.",
+    "passageCompare": "Compare the goal of passing as a duchess with the goal of earning an independent living.",
+    "create": "Stage the aftermath of the experiment from Eliza’s point of view. Annotate three choices in blocking or emphasis that make independence visible.",
+    "revise": "Do not reproduce an accent as a joke about intelligence. Ground judgments of power and respect in specific exchanges.",
+    "stages": [
+      {
+        "title": "A voice judged in public",
+        "reading": "Acts I–II",
+        "prompt": "How do speech and manners influence who is treated as credible?",
+        "creative": "Annotate the first encounter from Eliza’s viewpoint, distinguishing ambition from consent.",
+        "day": 0
+      },
+      {
+        "title": "Performing a new identity",
+        "reading": "Acts III–IV",
+        "prompt": "What does the apparent success of the experiment fail to resolve?",
+        "creative": "Write stage directions that reveal the difference between public performance and private reaction.",
+        "day": 4
+      },
+      {
+        "title": "Choosing an ending",
+        "reading": "Act V and the prose sequel",
+        "prompt": "How does Shaw’s sequel guide or resist the ending an audience might expect?",
+        "creative": "Draft a director’s note about the final exchange, citing both dialogue and sequel.",
+        "day": 8
+      }
+    ],
+    "createDay": 11,
+    "reviseDay": 14,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Eliza’s transformation depends more on speech training or on how others treat her. Address her own account in Act V."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Stage the aftermath of the experiment from Eliza’s point of view. Annotate three choices in blocking or emphasis that make independence visible."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Higgins’s and Pickering’s treatment of Eliza, using her assessment in Act V as evidence rather than assuming the men’s intentions settle the matter."
+      }
+    ]
+  },
+  "dracula": {
+    "title": "Assembling the Dracula archive",
+    "scope": "Whole novel, Chapters I–XXVII; allow extra reading days",
+    "passageCreate": "Turn the timetable entry into an atmospheric paragraph, then explain what evidentiary authority your version loses or gains.",
+    "passageCompare": "Compare a precise time with a reliable interpretation. Does one guarantee the other?",
+    "create": "Adapt one event into three document forms—a diary, a report, and a transcript. Preserve shared facts while explaining how each form permits or conceals information.",
+    "revise": "Audit every date and attribution. Distinguish the novel’s prejudiced assumptions from your own analysis, and retain contradictions rather than smoothing them away.",
+    "stages": [
+      {
+        "title": "A traveler’s record",
+        "reading": "Chapters I–IV",
+        "prompt": "When does Harker’s precise journal stop being able to explain what it records?",
+        "creative": "Create an evidence log marking observation, local report, and inference.",
+        "day": 0
+      },
+      {
+        "title": "Many records, uneven knowledge",
+        "reading": "Chapters V–XIII",
+        "prompt": "What can a reader connect that individual characters cannot yet know?",
+        "creative": "Arrange three dated records into a timeline and mark the gaps.",
+        "day": 8
+      },
+      {
+        "title": "Making a common account",
+        "reading": "Chapters XIV–XXI",
+        "prompt": "How does collecting and transcribing records redistribute authority?",
+        "creative": "Design an archive index that credits the person who makes each record usable.",
+        "day": 16
+      },
+      {
+        "title": "Acting on the archive",
+        "reading": "Chapters XXII–XXVII",
+        "prompt": "Which uncertainties remain even when the group acts together?",
+        "creative": "Write an editorial note explaining the strengths and limits of the final assembled account.",
+        "day": 24
+      }
+    ],
+    "createDay": 28,
+    "reviseDay": 31,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the novel locates authority in individual expertise or collective record-making. Address a moment when information is withheld."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt one event into three document forms—a diary, a report, and a transcript. Preserve shared facts while explaining how each form permits or conceals information."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Harker’s early journal with Mina’s later compilation. How does editing change the usefulness and authority of a record?"
+      }
+    ]
+  },
+  "otranto": {
+    "title": "A castle’s claim to power",
+    "scope": "Whole novel, Chapters I–V, plus the first-edition preface",
+    "passageCreate": "Write an alternative opening centered on Matilda rather than Manfred. Explain which hierarchy your wording changes.",
+    "passageCompare": "Compare introducing a character by family position with introducing her by action. What expectations change?",
+    "create": "Adapt an encounter involving Isabella into a scene whose space makes coercion visible. Justify the doors, distance, and interruptions from the text.",
+    "revise": "Avoid treating a shocking event as self-explanatory. Explain who interprets the sign and who benefits from that interpretation.",
+    "stages": [
+      {
+        "title": "A sign in the courtyard",
+        "reading": "First-edition preface and Chapter I",
+        "prompt": "How does the gigantic helmet disrupt Manfred’s plans and the preface’s claim to authority?",
+        "creative": "Create two notices about the helmet, one preserving uncertainty and one serving Manfred’s interests.",
+        "day": 0
+      },
+      {
+        "title": "Pursuit and testimony",
+        "reading": "Chapters II–III",
+        "prompt": "Who can speak credibly inside the castle, and who is prevented from doing so?",
+        "creative": "Stage a testimony scene, annotating the risks each speaker faces.",
+        "day": 5
+      },
+      {
+        "title": "Revelation and succession",
+        "reading": "Chapters IV–V",
+        "prompt": "Does the resolution repair the harm caused by the struggle for inheritance?",
+        "creative": "Design a final castle exhibition with one official label and one dissenting label.",
+        "day": 10
+      }
+    ],
+    "createDay": 13,
+    "reviseDay": 16,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether supernatural signs challenge unjust power or merely replace one claim to inherited authority with another."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt an encounter involving Isabella into a scene whose space makes coercion visible. Justify the doors, distance, and interruptions from the text."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the preface’s account of textual authority with Manfred’s claims to political authority. How does each ask a reader or listener to believe?"
+      }
+    ]
+  },
+  "doll-house": {
+    "title": "The roles inside a comfortable room",
+    "scope": "Whole play, Acts I–III",
+    "passageCreate": "Design the room in two ways using the same stated furnishings. Explain how arrangement can alter the audience’s first impression.",
+    "passageCompare": "Compare comfort with freedom. Does the stage direction establish both?",
+    "create": "Create a director’s notebook tracing one prop or doorway through all three acts. Explain how its meaning changes with Nora’s knowledge and choices.",
+    "revise": "Support the interpretation of a gesture or silence with surrounding dialogue. Preserve complexity instead of reducing the ending to a verdict on Nora.",
+    "stages": [
+      {
+        "title": "An arrangement of roles",
+        "reading": "Act I",
+        "prompt": "How do small exchanges about money and macaroons establish power?",
+        "creative": "Annotate the room’s entrances and objects with the choices they enable or restrict.",
+        "day": 0
+      },
+      {
+        "title": "Performance under pressure",
+        "reading": "Act II",
+        "prompt": "How does the tarantella make concealed pressure visible?",
+        "creative": "Write a director’s note for the dance that distinguishes Nora’s purpose from others’ interpretations.",
+        "day": 4
+      },
+      {
+        "title": "The conversation changes",
+        "reading": "Act III",
+        "prompt": "Which terms of the relationship become impossible to leave unspoken?",
+        "creative": "Stage the final conversation twice with different pauses, supporting each reading.",
+        "day": 8
+      }
+    ],
+    "createDay": 11,
+    "reviseDay": 14,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the ending represents a refusal of obligation or a redefinition of it. Address a serious objection using the final dialogue."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a director’s notebook tracing one prop or doorway through all three acts. Explain how its meaning changes with Nora’s knowledge and choices."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Nora and Mrs. Linde as interpreters of work, dependence, and partnership. Use their conversations rather than treating either as the author’s direct spokesperson."
+      }
+    ]
+  },
+  "up-from-slavery": {
+    "title": "Education as a life story and public argument",
+    "scope": "Selected Chapters I–III and XIV",
+    "passageCreate": "Write an introductory museum label that preserves the opening’s historical specificity without presenting the entire life as inevitable progress.",
+    "passageCompare": "Compare a statement of legal status with a statement of personal identity. What work does this opening do?",
+    "create": "Create an annotated audio-script of a short section of the Atlanta address. Explain how pauses and emphasis make its audience shifts audible.",
+    "revise": "Separate explanation of Washington’s strategy from endorsement. Keep structural constraints visible alongside individual effort.",
+    "stages": [
+      {
+        "title": "The desire to learn",
+        "reading": "Chapters I–II",
+        "prompt": "How does Washington connect work, exclusion, and access to education?",
+        "creative": "Build a sequence of obstacles and responses, retaining the institutional barriers.",
+        "day": 0
+      },
+      {
+        "title": "An entrance examination",
+        "reading": "Chapter III, “The Struggle for an Education”",
+        "prompt": "What does the room-cleaning episode ask readers to value as evidence of readiness?",
+        "creative": "Write two admissions notes, one from the applicant’s perspective and one from a reader questioning the criterion.",
+        "day": 4
+      },
+      {
+        "title": "Addressing different audiences",
+        "reading": "Chapter XIV, “The Atlanta Exposition Address”",
+        "prompt": "How does the bucket anecdote address different audiences with related but unequal appeals?",
+        "creative": "Annotate the speech’s audience shifts and identify what each audience is asked to do.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue how Washington’s autobiographical examples prepare readers for his public strategy. Examine a tension between the life story and the address."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create an annotated audio-script of a short section of the Atlanta address. Explain how pauses and emphasis make its audience shifts audible."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the room-cleaning examination in Chapter III with the speech’s account of useful labor in Chapter XIV. What assumptions connect them, and what might a critic dispute?"
+      }
+    ]
+  },
+  "hard-times": {
+    "title": "What a fact leaves out",
+    "scope": "Whole novel: Books the First, Second, and Third; excludes “Reprinted Pieces”",
+    "passageCreate": "Rewrite the opening as a classroom invitation rather than a command. Explain how the syntax changes the relation between teacher and learner.",
+    "passageCompare": "Compare wanting facts with wanting nothing but facts. What difference does the limiting phrase make?",
+    "create": "Adapt the horse-definition scene into a staged exchange with annotated pauses and reactions. Explain how your version exposes the difference between classification and understanding.",
+    "revise": "Avoid a simple facts-versus-feelings opposition. Include a passage where the distinction becomes less comfortable.",
+    "stages": [
+      {
+        "title": "Sowing a method",
+        "reading": "Book the First, “Sowing”",
+        "prompt": "How do the classroom and Coketown turn people into categories?",
+        "creative": "Create a double portrait of one character: a factual inventory and details the inventory misses.",
+        "day": 0
+      },
+      {
+        "title": "Reaping consequences",
+        "reading": "Book the Second, “Reaping”",
+        "prompt": "Where do practical calculations fail to account for human obligations?",
+        "creative": "Build a case file about one decision, showing both the calculation and its excluded costs.",
+        "day": 8
+      },
+      {
+        "title": "What can change?",
+        "reading": "Book the Third, “Garnering”",
+        "prompt": "Which assumptions are revised, and which consequences cannot be undone?",
+        "creative": "Design an alternative schoolroom lesson justified by the novel’s specific criticism.",
+        "day": 16
+      }
+    ],
+    "createDay": 20,
+    "reviseDay": 23,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Dickens criticizes facts themselves or a way of using them. Address the novel’s own reliance on concrete detail."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Adapt the horse-definition scene into a staged exchange with annotated pauses and reactions. Explain how your version exposes the difference between classification and understanding."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Sissy and Bitzer as learners and later actors. How does the novel test the education each appears to have received?"
+      }
+    ]
+  },
+  "raven-poems": {
+    "title": "One answer, changing questions",
+    "scope": "Whole poem, in three groups of stanzas; excludes editorial commentary",
+    "passageCreate": "Write two lines in which repeated sounds establish a tired or uneasy speaker. Annotate sound choices without copying Poe’s phrases.",
+    "passageCompare": "Compare the speaker’s study of old books with his interpretation of an unexplained sound. What habits of reading connect them?",
+    "create": "Create an annotated sound performance of three stanzas. Explain how rhythm, pause, and emphasis support one interpretation while acknowledging another.",
+    "revise": "Distinguish a claim about the poem’s speaker from a claim about Poe’s biography. Use precise stanza evidence and retain a plausible alternative.",
+    "stages": [
+      {
+        "title": "Listening in the chamber",
+        "reading": "Stanzas 1–6, from the opening through the return to the chamber",
+        "prompt": "How does the speaker explain the sounds before the bird arrives?",
+        "creative": "Create a sound score annotated with the speaker’s changing explanations.",
+        "day": 0
+      },
+      {
+        "title": "Naming the visitor",
+        "reading": "Stanzas 7–12, from the shutters opening through the chair before the bird",
+        "prompt": "How does “Nevermore” shift from a curious utterance into something apparently meaningful?",
+        "creative": "Make a question-and-answer chart that separates the bird’s words from the speaker’s interpretation.",
+        "day": 2
+      },
+      {
+        "title": "Interrogating the answer",
+        "reading": "Stanzas 13–18, through the ending",
+        "prompt": "To what extent does the speaker shape his own distress through the questions he chooses?",
+        "creative": "Perform the last exchange in two ways, one emphasizing external menace and one self-directed questioning.",
+        "day": 4
+      }
+    ],
+    "createDay": 6,
+    "reviseDay": 8,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the raven’s apparent authority comes from the bird, the speaker, or their interaction. Use the changing questions as evidence."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create an annotated sound performance of three stanzas. Explain how rhythm, pause, and emphasis support one interpretation while acknowledging another."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the first “Nevermore” with its final uses. How can unchanged language acquire a changed meaning?"
+      }
+    ]
+  },
+  "emerson-essays": {
+    "title": "Self-trust and its expanding limits",
+    "scope": "Three selected essays: “Self-Reliance,” “Friendship,” and “Circles”",
+    "passageCreate": "Build an original visual metaphor for a limit of understanding. Explain how it differs from Emerson’s circles.",
+    "passageCompare": "Compare an eye’s viewpoint with a horizon. How do the images join individual perception to an apparent boundary?",
+    "create": "Write a three-part essay that revisits one claim after friendship and new evidence challenge it. Include a commentary connecting each turn to a specific Emerson passage.",
+    "revise": "Test each broad statement against a concrete objection. Keep Emerson’s argument, an editor’s note, and your response clearly attributed.",
+    "stages": [
+      {
+        "title": "An independent judgment",
+        "reading": "“Self-Reliance”",
+        "prompt": "When does self-trust become resistance to conformity, and when might it become resistance to correction?",
+        "creative": "Create a dialogue between an advocate and a critic of one specific paragraph.",
+        "day": 0
+      },
+      {
+        "title": "Another person’s claim",
+        "reading": "“Friendship”",
+        "prompt": "How does the ideal of friendship complicate complete self-sufficiency?",
+        "creative": "Annotate a letter between imagined friends with the essay’s demands for sincerity.",
+        "day": 5
+      },
+      {
+        "title": "Beyond the current circle",
+        "reading": "“Circles”",
+        "prompt": "How does the image of an expanding circle make certainty provisional?",
+        "creative": "Draw an argument map whose outer ring contains an objection to the inner ring.",
+        "day": 10
+      }
+    ],
+    "createDay": 13,
+    "reviseDay": 16,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the three essays produce a consistent account of independence or a productive tension. Do not resolve the tension by omitting an inconvenient passage."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Write a three-part essay that revisits one claim after friendship and new evidence challenge it. Include a commentary connecting each turn to a specific Emerson passage."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the confident imperatives of “Self-Reliance” with the continual revision implied by “Circles.” Can both guide the same thinker?"
+      }
+    ]
+  },
+  "apology": {
+    "title": "A defense of questioning",
+    "scope": "Whole “Apology” dialogue; excludes Jowett’s introduction",
+    "passageCreate": "Write two openings to an imagined defense: one claiming plain speech, one openly using ornament. Explain why both can still persuade.",
+    "passageCompare": "Compare the claim to truth with the claim to avoid rhetoric. Are they equivalent?",
+    "create": "Stage a short exchange from the examination of Meletus. Add pauses and annotations that make one disputed inference visible without changing the quoted claims.",
+    "revise": "Separate an effective question from a conclusive proof. Identify a premise a reasonable opponent might reject.",
+    "stages": [
+      {
+        "title": "Old and new accusations",
+        "reading": "Opening through Socrates’ account of questioning reputed experts",
+        "prompt": "How does Socrates use an account of ignorance to establish intellectual authority?",
+        "creative": "Map accusation, response, and evidence without deciding the case in advance.",
+        "day": 0
+      },
+      {
+        "title": "Questioning the accuser",
+        "reading": "The examination of Meletus through the discussion of public duty",
+        "prompt": "What does cross-questioning expose, and what does it leave unproved?",
+        "creative": "Write a margin commentary identifying a premise each participant needs.",
+        "day": 4
+      },
+      {
+        "title": "After the verdict",
+        "reading": "From the guilty verdict through the final address",
+        "prompt": "How does Socrates change his audience and purpose after conviction?",
+        "creative": "Create two closing statements for different groups of jurors, labeling your adaptations.",
+        "day": 7
+      }
+    ],
+    "createDay": 10,
+    "reviseDay": 12,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Socrates’ refusal to seek acquittal at any price strengthens or compromises his defense of public inquiry."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Stage a short exchange from the examination of Meletus. Add pauses and annotations that make one disputed inference visible without changing the quoted claims."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare Socrates’ account of his questioning before the verdict with his account of its value afterward. What remains constant as the stakes change?"
+      }
+    ]
+  },
+  "meditations": {
+    "title": "A philosopher writing to himself",
+    "scope": "Selected First and Second Books in Casaubon’s translation",
+    "passageCreate": "Write an acknowledgment for a fictional learner, connecting a quality to a specific example rather than merely praising a person.",
+    "passageCompare": "Compare an inherited position with a learned disposition. Which does the opening emphasize?",
+    "create": "Compose a set of reminders for a fictional character facing a public responsibility. Pair each with a Marcus Aurelius passage and a note about where the analogy fails.",
+    "revise": "Avoid universal advice detached from the source’s situation. Include a limitation or counterexample to one reminder.",
+    "stages": [
+      {
+        "title": "An inventory of influences",
+        "reading": "The First Book",
+        "prompt": "How does listing teachers and relatives shape the author’s account of character?",
+        "creative": "Create an influence map based only on named examples; note qualities that recur.",
+        "day": 0
+      },
+      {
+        "title": "Reminders and resistance",
+        "reading": "The Second Book",
+        "prompt": "What kinds of difficulty does repeated self-instruction imply?",
+        "creative": "Annotate three reminders with the problem each seems designed to answer.",
+        "day": 5
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the selected books present self-command as independence from others or responsibility within a shared world."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Compose a set of reminders for a fictional character facing a public responsibility. Pair each with a Marcus Aurelius passage and a note about where the analogy fails."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the gratitude of the First Book with the imperatives of the Second. How does the change in form alter the philosophical work being done?"
+      }
+    ]
+  },
+  "second-treatise": {
+    "title": "The conditions of legitimate authority",
+    "scope": "Selected Chapters II, V, VIII, and XIX",
+    "passageCreate": "Translate the opening claim into a plain-language diagram. Preserve both the freedom and its stated limits.",
+    "passageCompare": "Compare freedom from another person’s permission with freedom from every rule. Which does Locke claim?",
+    "create": "Create a constitutional debate for an invented society. Annotate which clauses draw from Locke and which deliberately challenge him.",
+    "revise": "Label hypothetical examples and distinguish textual interpretation from contemporary legal claims. Examine who is included in the argument’s universal language.",
+    "stages": [
+      {
+        "title": "Freedom and its limits",
+        "reading": "Chapter II, “Of the State of Nature”",
+        "prompt": "What distinguishes liberty from an absence of all obligations in Locke’s account?",
+        "creative": "Diagram the argument with its premises visible, including ones a critic may dispute.",
+        "day": 0
+      },
+      {
+        "title": "Labor and possession",
+        "reading": "Chapter V, “Of Property”",
+        "prompt": "How does labor justify a claim, and what limits does Locke initially attach to it?",
+        "creative": "Construct a hypothetical case that tests one stated limit without pretending it is current law.",
+        "day": 5
+      },
+      {
+        "title": "Consent and dissolution",
+        "reading": "Chapters VIII and XIX",
+        "prompt": "What connects entry into political society with the conditions for resisting a government?",
+        "creative": "Write a dialogue between two readers who disagree about tacit consent, citing the same passages.",
+        "day": 10
+      }
+    ],
+    "createDay": 14,
+    "reviseDay": 17,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Locke’s account of consent adequately protects the freedom asserted in Chapter II. Address a serious objection."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a constitutional debate for an invented society. Annotate which clauses draw from Locke and which deliberately challenge him."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the limits on property in Chapter V with the limits on government in Chapter XIX. Are the protections grounded in the same assumptions?"
+      }
+    ]
+  },
+  "federalist": {
+    "title": "Designing for disagreement",
+    "scope": "Two selected essays: Federalist Nos. 10 and 51",
+    "passageCreate": "Rewrite the angels counterfactual for an invented institution, then explain where the analogy with government stops.",
+    "passageCompare": "Compare controlling citizens with controlling governors. Why does the passage require both?",
+    "create": "Create a ratification-debate pamphlet that presents one Federalist claim and a serious objection. Attribute the original argument and label your invented response.",
+    "revise": "Do not equate disagreement with harmful faction without examining Madison’s definition. Keep your evaluation independent of any required political position.",
+    "stages": [
+      {
+        "title": "Naming the problem",
+        "reading": "Federalist No. 10",
+        "prompt": "How does Madison distinguish removing the causes of faction from controlling its effects?",
+        "creative": "Make an argument diagram that includes the costs of each proposed remedy.",
+        "day": 0
+      },
+      {
+        "title": "Checking the governors",
+        "reading": "Federalist No. 51",
+        "prompt": "How is ambition made part of the remedy rather than simply a vice to eliminate?",
+        "creative": "Design a diagram of the proposed checks and mark where the essay still relies on public judgment.",
+        "day": 5
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 11,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether the selected essays are more optimistic about institutions or pessimistic about human motives. Account for both kinds of claim."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a ratification-debate pamphlet that presents one Federalist claim and a serious objection. Attribute the original argument and label your invented response."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the management of faction in No. 10 with the use of rival interests in No. 51. What does each assume about the possibility of agreement?"
+      }
+    ]
+  },
+  "frivolous-fables": {
+    "title": "When a fable mocks its own moral",
+    "scope": "“The Ambitious Fox and the Unapproachable Grapes,” “The Persevering Tortoise and the Pretentious Hare,” and “The Sycophantic Fox and the Gullible Raven”",
+    "passageCreate": "Write a deliberately over-precise description of a simple fable object. Explain how the extra detail changes the tone.",
+    "passageCompare": "Compare naming ordinary cheese with naming Brie or Roquefort. What kind of narrator emerges?",
+    "create": "Create a verse adaptation of one familiar fable that questions its conventional moral. Add a commentary distinguishing your satire from Carryl’s.",
+    "revise": "Make the target of the joke identifiable through evidence. Avoid treating elaborate vocabulary alone as a successful parody.",
+    "stages": [
+      {
+        "title": "An embellished failure",
+        "reading": "“The Ambitious Fox and the Unapproachable Grapes”",
+        "prompt": "How do the added obstacles and narrative asides redirect attention from the familiar moral?",
+        "creative": "Make an annotated storyboard separating essential action from comic elaboration.",
+        "day": 0
+      },
+      {
+        "title": "A race retold",
+        "reading": "“The Persevering Tortoise and the Pretentious Hare”",
+        "prompt": "How does the narrator’s language complicate the praise or blame attached to the racers?",
+        "creative": "Write two reviews of the race, each exposing a different assumption.",
+        "day": 3
+      },
+      {
+        "title": "Flattery and cheese",
+        "reading": "“The Sycophantic Fox and the Gullible Raven”",
+        "prompt": "Who becomes ridiculous besides the gullible bird?",
+        "creative": "Perform the opening with two voices for the narrator and explain how the target of the joke changes.",
+        "day": 6
+      }
+    ],
+    "createDay": 8,
+    "reviseDay": 10,
+    "finalActivities": [
+      {
+        "title": "Literary argument",
+        "prompt": "Argue whether Carryl mocks foolish animals, moralizing storytellers, or readers who expect an easy lesson. Use two fables."
+      },
+      {
+        "title": "Creative adaptation",
+        "prompt": "Create a verse adaptation of one familiar fable that questions its conventional moral. Add a commentary distinguishing your satire from Carryl’s."
+      },
+      {
+        "title": "Comparison",
+        "prompt": "Compare the narrator’s elaboration of the grapes with his elaboration of the cheese. How do unnecessary details become part of the satire?"
+      }
+    ]
+  }
+}

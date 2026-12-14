@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-13",
+  "direction": "Current interface: cool paper white, lavender, sage, and charcoal; serif typography throughout. Generated illustrations below are archived design history.",
+  "mode": "Built-in image_gen tool; original raster illustrations, transparent backgrounds.",
+  "assets": [
+    {
+      "file": "../../artifacts/exploration/rejected-storybook-reader.png",
+      "purpose": "Landing-page hero illustration",
+      "prompt": "Use case: illustration-story. Asset type: original hero illustration for a thoughtful K–12 reading and creative-writing website. A beautifully art-directed modern storybook illustration: a young reader with short dark hair, wearing a soft moss-green sweater and muted terracotta trousers, sits comfortably on the broad curved pages of an enormous open lavender-covered book, engrossed in a small butter-yellow book in their hands. The enormous book's layered cream pages sweep outward in an expressive but simple shape, making the book feel like a small imaginative world. One very simple winding path is suggested across the page, no scenery clutter. Full body and entire enormous book visible, generous empty margins, strong balanced silhouette. Flat editorial gouache / cut-paper illustration, confident organic contours, restrained grain inside shapes, beautiful deliberate proportions and convincing hands, warm and intelligent rather than babyish or corporate. Rich muted plum outlines used selectively, cream paper, lavender, dusty coral, moss green, butter yellow. No gradients, no 3D lighting, no cast shadows, no botanical decorations, no leaves or flowers, no sparkles, no floating symbols, no lettering, no logos. Isolated artwork on a genuinely transparent background. Landscape 4:3 composition, suitable for the right half of a spacious website hero.",
+      "status": "Removed from the landing page at user request; archived in artifacts/exploration/rejected-storybook-reader.png"
+    },
+    {
+      "file": "../../artifacts/exploration/storybook-books.png",
+      "purpose": "Supporting illustration for the learning approach and student dashboard",
+      "style_reference": "Archived storybook-reader.png",
+      "prompt": "Use case: illustration-story. Asset type: small supporting illustration for the same modern-storybook literacy website as the style reference. The reference is for palette, gouache texture and confident flat contour style only; create a new still life, do not edit or reproduce its reader. A thoughtful composition of three substantial storybooks stacked at slightly different angles: one moss green, one lavender, one muted terracotta, with a cream notebook open on top and a butter-yellow pencil resting diagonally across its blank pages. Bold, warm, flat editorial cut-paper / gouache illustration. Carefully drawn coherent geometry, simple organic edges, restrained grain within colored shapes, muted plum accents. Entire composition visible, generous negative margins. Compact square composition on a genuinely transparent background. No people, plants, flowers, stars, sparkles, extra stationery, words, letters, text, gradients, 3D rendering, cast shadows, or background panel.",
+      "status": "Retired during the cool-palette and simplified-layout revision; no longer used in the interface."
+    }
+  ],
+  "typography": {
+    "display": "Cormorant Garamond",
+    "body": "Source Serif 4",
+    "reading": "Source Serif 4",
+    "licenses": "../fonts/"
+  }
+}

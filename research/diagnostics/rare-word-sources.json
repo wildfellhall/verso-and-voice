@@ -1,0 +1,434 @@
+[
+  {
+    "word": "ineffable",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/ineffable",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Beyond what words can adequately express.",
+    "usageNotes": "Latin in- means not; effabilis concerns what can be spoken. Ineffability names the quality.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "inexorable",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/inexorable",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Impossible to stop or persuade to change.",
+    "usageNotes": "In- negates Latin exorabilis, meaning open to persuasion. Relentless is a useful comparison.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "pellucid",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/pellucid",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Clear and easy to understand.",
+    "usageNotes": "Latin per, through, and lucidus, clear, connect pellucid with lucid and elucidate.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "perfunctory",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/perfunctory",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Done as a routine with little attention or interest.",
+    "usageNotes": "Latin per, through, and fungi, perform, suggest getting through a task. Perfunctorily is the adverb.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "fastidious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/fastidious",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Extremely careful and particular about details.",
+    "usageNotes": "Fastidiousness names this exacting quality. Meticulous overlaps; fastidious can also suggest being hard to please.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "meretricious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/meretricious",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Showily attractive but lacking real worth.",
+    "usageNotes": "Do not confuse meretricious with meritorious, meaning deserving praise. Here the word criticizes surface appeal.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "mendacious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/mendacious",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Dishonest or misleading.",
+    "usageNotes": "Mendacity is the related noun. Compare a deliberate falsehood with an honest mistake.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "vicissitude",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/vicissitude",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A change of fortune or circumstance.",
+    "usageNotes": "Latin vicis concerns change or alternation. The plural vicissitudes often describes life's changing fortunes.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "synecdoche",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/synecdoche",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Using a part to name a whole, or a whole to name a part.",
+    "usageNotes": "Part and whole are the key association. Compare metonymy, which can use other kinds of association.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "metonymy",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/metonymy",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Naming something through a closely associated thing.",
+    "usageNotes": "Association supplies the substitution. Unlike a metaphor, the link need not be resemblance.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "chiasmus",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/chiasmus",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Reversing the order of corresponding elements in parallel phrases.",
+    "usageNotes": "The Greek source concerns marking with chi, the X-shaped letter. Think of the crossed pattern A–B / B–A.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "zeugma",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/zeugma",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Making one word govern others in different senses.",
+    "usageNotes": "The Greek source means joining. Notice the single governing word and the different meanings it carries.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "litotes",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/litotes",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Understatement that affirms something by denying its opposite.",
+    "usageNotes": "The Greek source relates to simplicity. Litotes is a particular form of understatement, not every mild description.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "anaphora",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/anaphora",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Repeating an expression at the beginnings of successive units.",
+    "usageNotes": "In rhetoric, compare anaphora at beginnings with epistrophe at endings. The word also has a separate grammatical use.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "epistrophe",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/epistrophe",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Repeating an expression at the ends of successive units.",
+    "usageNotes": "Greek epistrophe concerns turning about. Compare the placement of repeated words with anaphora.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "asyndeton",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/asyndeton",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Leaving out conjunctions that would ordinarily join items or clauses.",
+    "usageNotes": "Greek a- negates syndetos, connected. Compare polysyndeton, which multiplies conjunctions.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "polysyndeton",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/polysyndeton",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Repeating conjunctions in close succession.",
+    "usageNotes": "Poly- means many; the remaining element concerns connection. Compare asyndeton.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "aposiopesis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/aposiopesis",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Breaking off a thought before it is completed.",
+    "usageNotes": "The Greek source concerns falling silent. An interruption can leave anger, fear, or hesitation for the reader to infer.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "ekphrasis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/ekphrasis",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Literary description of or commentary on visual art.",
+    "usageNotes": "Greek ex, out, and phrazein, explain or point out, underlie the term. The artwork and the verbal response are distinct.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "prosopopoeia",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/prosopopoeia",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Giving speech or action to an imagined or absent speaker.",
+    "usageNotes": "Greek prosopon concerns a face, role, or person; the second element concerns making. Personification is a related use.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "circumlocution",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/circumlocution",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A roundabout, unnecessarily wordy way of expressing something.",
+    "usageNotes": "Latin circum, around, and locutio, speech, suggest talking around a point.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "persiflage",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/persiflage",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Light, playful banter.",
+    "usageNotes": "French persifler means to banter; its history connects with siffler, to whistle or hiss.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "encomium",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/encomium",
+    "checked": "2026-12-13",
+    "meaningReviewed": "An expression of warm, enthusiastic praise.",
+    "usageNotes": "The Greek source concerns celebration. Compare praise with flattery: an encomium need not be insincere.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "jeremiad",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/jeremiad",
+    "checked": "2026-12-13",
+    "meaningReviewed": "An extended lament or complaint.",
+    "usageNotes": "The name comes through French from Jeremiah. This is literary history; the word now describes secular complaints too.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "absquatulate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/absquatulate",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Leave abruptly or run away.",
+    "usageNotes": "A playful slang formation combining ab-, squat, and -ulate; it is not an inherited classical Latin verb.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "lucubration",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/lucubration",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Intensive, laborious study.",
+    "usageNotes": "Latin lucubrare means to work by lamplight, related to lux, light. The word can also name the resulting writing.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "rodomontade",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/rodomontade",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Boastful, blustering talk.",
+    "usageNotes": "The word comes through French from Rodomonte, a boastful character in Italian romance.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "supererogatory",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/supererogatory",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Beyond what duty or a requirement demands.",
+    "usageNotes": "Compare required work with additional work. Supererogation is the related noun; extra effort is not automatically better.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "obnubilate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/obnubilate",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Cloud or obscure understanding.",
+    "usageNotes": "Latin nubes means cloud; ob- contributes the sense of being in the way. Compare obscure and obfuscate.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "concinnity",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/concinnity",
+    "checked": "2026-12-13",
+    "meaningReviewed": "An elegant harmony among the parts of a whole.",
+    "usageNotes": "Latin concinnitas concerns skillful arrangement. In writing, test how a sentence fits the whole, not just how it sounds alone.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "farrago",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/farrago",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A confused mixture of different things.",
+    "usageNotes": "Latin farrago meant mixed fodder and then a mixture. It shares a historical grain root with farina.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "peregrination",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/peregrination",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A journey or period of traveling.",
+    "usageNotes": "Peregrinate is the related verb. Use journey when it is clearer; the longer word can lend a deliberately formal tone.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "lachrymose",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/lachrymose",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Tearful or tending to provoke tears.",
+    "usageNotes": "Latin lacrima means tear. Lachrymal and lacrimal are related forms used for tears and tear-producing structures.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "brummagem",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/brummagem",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Shoddy, showy, or falsely presented as genuine.",
+    "usageNotes": "The word developed from an older form of Birmingham's name and historical associations with imitation goods.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "execrable",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/execrable",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Extremely bad or deserving strong condemnation.",
+    "usageNotes": "Latin exsecrari concerns cursing. Execrable is a forceful judgment, not a neutral synonym for imperfect.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "coruscate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/coruscate",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Sparkle or flash with bright light.",
+    "usageNotes": "Latin coruscare means to flash. The verb can also describe brilliant wit or style.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "tenebrous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/tenebrous",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Dark, shadowy, or murky.",
+    "usageNotes": "Latin tenebrae means darkness. The adjective can also describe something obscure in meaning.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "numinous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/numinous",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Suggesting mysterious spiritual or sacred significance.",
+    "usageNotes": "Latin numen can mean divine will or presence. Here the term describes the text's atmosphere, not a claim about belief.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "sibilant",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/sibilant",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Containing a hissing sound like s or sh.",
+    "usageNotes": "Sibilance names the sound quality. Related Latin sibilare concerns whistling or hissing.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "sybaritic",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/sybaritic",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Devoted to luxury and pleasurable ease.",
+    "usageNotes": "The word refers historically to Sybaris, an ancient city associated with luxurious living. Sybarite names a person.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "anodyne",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/anodyne",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Unlikely to offend or provoke disagreement.",
+    "usageNotes": "Greek an- negates odyne, pain. The figurative use here concerns a soothing or bland statement, not medicine.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "antediluvian",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/antediluvian",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Extremely old-fashioned or outmoded.",
+    "usageNotes": "Latin ante means before; diluvium means flood. The original biblical reference developed a figurative sense of great age.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "hebetude",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/hebetude",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Mental sluggishness or dullness.",
+    "usageNotes": "Latin hebetudo concerns dullness. Use the word for a state described in context, not as a label for someone's ability.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "quidnunc",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/quidnunc",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Someone persistently curious about news and gossip.",
+    "usageNotes": "Latin quid nunc means what now? The questioning phrase helps explain the word's gossip-seeking sense.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "logomachy",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/logomachy",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A dispute chiefly over words or terminology.",
+    "usageNotes": "Greek logos concerns word or speech; machesthai means to fight. Ask whether the dispute changes the underlying idea.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "bathos",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/bathos",
+    "checked": "2026-12-13",
+    "meaningReviewed": "A descent from elevated language or subject matter to the commonplace.",
+    "usageNotes": "Compare pathos, which concerns an appeal to feeling. Bathos can be deliberate comedy or an unintended collapse of tone.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "epigone",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/epigone",
+    "checked": "2026-12-13",
+    "meaningReviewed": "An imitator or follower, especially an inferior one.",
+    "usageNotes": "Through German and Latin, the word traces to Greek for someone born after. Its critical use often implies unoriginal imitation.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  },
+  {
+    "word": "floccinaucinihilipilification",
+    "band": 6,
+    "source": "https://dictionary.cambridge.org/dictionary/english/floccinaucinihilipilification?topic=terminology-and-vocabulary",
+    "checked": "2026-12-13",
+    "meaningReviewed": "Treating or judging something as wholly worthless.",
+    "usageNotes": "A famously long, uncommon word, often used playfully. Compare it with the clearer phrase dismissing something as worthless.",
+    "method": "Primary dictionary entry inspected with web research. Teaching contexts, paraphrases, and distractors are original; challenge bands are editorial, not calibrated."
+  }
+]

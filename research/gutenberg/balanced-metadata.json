@@ -1,0 +1,881 @@
+[
+  {
+    "key": "little-red-hen",
+    "id": 18735,
+    "wanted": "The Little Red Hen",
+    "grade": 1,
+    "genre": "Stories",
+    "metadata": {
+      "id": 18735,
+      "title": "The Little Red Hen\nAn Old English Folk Tale",
+      "author": "Author not listed",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Animals -- Juvenile fiction",
+        "Chickens -- Juvenile fiction",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/18735"
+    }
+  },
+  {
+    "key": "mother-goose",
+    "id": 10607,
+    "wanted": "The Real Mother Goose",
+    "grade": 1,
+    "genre": "Poetry",
+    "metadata": {
+      "id": 10607,
+      "title": "The Real Mother Goose",
+      "author": "Author not listed",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Children's poetry",
+        "Nursery rhymes",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/10607"
+    }
+  },
+  {
+    "key": "three-pigs",
+    "id": 18155,
+    "wanted": "The Story of the Three Little Pigs",
+    "grade": 2,
+    "genre": "Stories",
+    "metadata": {
+      "id": 18155,
+      "title": "The Story of the Three Little Pigs",
+      "author": "Brooke, L. Leslie (Leonard Leslie)",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Fairy tales",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/18155"
+    }
+  },
+  {
+    "key": "house-jack",
+    "id": 12109,
+    "wanted": "The House That Jack Built",
+    "grade": 1,
+    "genre": "Poetry",
+    "metadata": {
+      "id": 12109,
+      "title": "The House That Jack Built\nOne of R. Caldecott's Picture Books",
+      "author": "Caldecott, Randolph",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Children's poetry, English",
+        "Nursery rhymes",
+        "Picture books for children",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/12109"
+    }
+  },
+  {
+    "key": "johnny-town-mouse",
+    "id": 15284,
+    "wanted": "The Tale of Johnny Town-Mouse",
+    "grade": 2,
+    "genre": "Stories",
+    "metadata": {
+      "id": 15284,
+      "title": "The Tale of Johnny Town-Mouse",
+      "author": "Potter, Beatrix",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Folklore",
+        "Mice -- Fiction",
+        "Fables",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/15284"
+    }
+  },
+  {
+    "key": "pooh",
+    "id": 67098,
+    "wanted": "Winnie-the-Pooh",
+    "grade": 3,
+    "genre": "Stories",
+    "metadata": {
+      "id": 67098,
+      "title": "Winnie-the-Pooh",
+      "author": "Milne, A. A. (Alan Alexander)",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Animals -- Juvenile fiction",
+        "Toys -- Juvenile fiction",
+        "Teddy bears -- Juvenile fiction",
+        "Winnie-the-Pooh (Fictitious character) -- Juvenile fiction",
+        "Piglet (Fictitious character) -- Juvenile fiction",
+        "Eeyore (Fictitious character) -- Juvenile fiction",
+        "Christopher Robin (Fictitious character) -- Juvenile fiction",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/67098"
+    }
+  },
+  {
+    "key": "fathers-dragon",
+    "id": 30017,
+    "wanted": "My Father's Dragon",
+    "grade": 3,
+    "genre": "Novels",
+    "metadata": {
+      "id": 30017,
+      "title": "My Father's Dragon",
+      "author": "Gannett, Ruth Stiles",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Animals -- Fiction",
+        "Dragons -- Fiction",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/30017"
+    }
+  },
+  {
+    "key": "boxcar",
+    "id": 42796,
+    "wanted": "The Box-Car Children",
+    "grade": 3,
+    "genre": "Novels",
+    "metadata": {
+      "id": 42796,
+      "title": "The Box-Car Children",
+      "author": "Warner, Gertrude Chandler",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Orphans -- Juvenile fiction",
+        "Conduct of life -- Juvenile fiction",
+        "Children -- Conduct of life -- Juvenile fiction",
+        "Siblings -- Juvenile fiction",
+        "Adventure and adventurers -- Juvenile fiction",
+        "Families -- Juvenile fiction",
+        "Boxcar children (Fictitious characters) -- Juvenile fiction",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/42796"
+    }
+  },
+  {
+    "key": "just-so",
+    "id": 2781,
+    "wanted": "Just So Stories",
+    "grade": 4,
+    "genre": "Stories",
+    "metadata": {
+      "id": 2781,
+      "title": "Just so stories",
+      "author": "Kipling, Rudyard",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Short stories",
+        "Children's stories, English",
+        "Animals -- Fiction",
+        "PR",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/2781"
+    }
+  },
+  {
+    "key": "la-fontaine",
+    "id": 7241,
+    "wanted": "The Fables of La Fontaine",
+    "grade": 4,
+    "genre": "Fables",
+    "metadata": {
+      "id": 7241,
+      "title": "Fables of La Fontaine — a New Edition, with Notes",
+      "author": "La Fontaine, Jean de",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Fables, French -- Translations into English",
+        "PQ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/7241"
+    }
+  },
+  {
+    "key": "book-dragons",
+    "id": 23661,
+    "wanted": "The Book of Dragons",
+    "grade": 4,
+    "genre": "Stories",
+    "metadata": {
+      "id": 23661,
+      "title": "The Book of Dragons",
+      "author": "Nesbit, E. (Edith)",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Short stories",
+        "Children's stories, English",
+        "Dragons -- Fiction",
+        "Dragons -- Juvenile fiction",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/23661"
+    }
+  },
+  {
+    "key": "golden-river",
+    "id": 701,
+    "wanted": "The King of the Golden River",
+    "grade": 4,
+    "genre": "Stories",
+    "metadata": {
+      "id": 701,
+      "title": "The King of the Golden River",
+      "author": "Ruskin, John",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Short stories",
+        "Fairy tales",
+        "Didactic fiction",
+        "Conduct of life -- Juvenile fiction",
+        "PR",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/701"
+    }
+  },
+  {
+    "key": "children-odin",
+    "id": 24737,
+    "wanted": "The Children of Odin",
+    "grade": 5,
+    "genre": "Myths",
+    "metadata": {
+      "id": 24737,
+      "title": "The Children of Odin: The Book of Northern Myths",
+      "author": "Colum, Padraic",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Mythology, Norse -- Juvenile literature",
+        "BL",
+        "PZ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/24737"
+    }
+  },
+  {
+    "key": "golden-fleece",
+    "id": 37881,
+    "wanted": "The Golden Fleece and the Heroes Who Lived Before Achilles",
+    "grade": 5,
+    "genre": "Myths",
+    "metadata": {
+      "id": 37881,
+      "title": "The Golden Fleece and The Heroes Who Lived Before Achilles",
+      "author": "Colum, Padraic",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Mythology, Greek -- Juvenile literature",
+        "Argonauts (Greek mythology) -- Juvenile literature",
+        "BL"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/37881"
+    }
+  },
+  {
+    "key": "snark",
+    "id": 13,
+    "wanted": "The Hunting of the Snark",
+    "grade": 5,
+    "genre": "Poetry",
+    "metadata": {
+      "id": 13,
+      "title": "The Hunting of the Snark: An Agony in Eight Fits",
+      "author": "Carroll, Lewis",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Nonsense verses, English",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/13"
+    }
+  },
+  {
+    "key": "blue-bird",
+    "id": 8606,
+    "wanted": "The Blue Bird",
+    "grade": 6,
+    "genre": "Plays",
+    "metadata": {
+      "id": 8606,
+      "title": "The Blue Bird: A Fairy Play in Six Acts",
+      "author": "Maeterlinck, Maurice",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Fairy plays",
+        "French drama -- Translations into English",
+        "PQ"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/8606"
+    }
+  },
+  {
+    "key": "story-my-life",
+    "id": 2397,
+    "wanted": "The Story of My Life",
+    "grade": 6,
+    "genre": "Memoir",
+    "metadata": {
+      "id": 2397,
+      "title": "The Story of My Life&#13;\nWith her letters (1887-1901) and a supplementary account of her education, including passages from the reports and letters of her teacher, Anne Mansfield Sullivan, by John Albert Macy",
+      "author": "Keller, Helen",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Keller, Helen, 1880-1968",
+        "Deafblind women -- United States -- Biography",
+        "HV"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/2397"
+    }
+  },
+  {
+    "key": "wild-animals",
+    "id": 3031,
+    "wanted": "Wild Animals I Have Known",
+    "grade": 6,
+    "genre": "Nature writing",
+    "metadata": {
+      "id": 3031,
+      "title": "Wild Animals I Have Known",
+      "author": "Seton, Ernest Thompson",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Animals -- Biography",
+        "Animals -- Anecdotes",
+        "QL"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/3031"
+    }
+  },
+  {
+    "key": "three-men-boat",
+    "id": 308,
+    "wanted": "Three Men in a Boat",
+    "grade": 7,
+    "genre": "Satire",
+    "metadata": {
+      "id": 308,
+      "title": "Three men in a boat (to say nothing of the dog)",
+      "author": "Jerome, Jerome K. (Jerome Klapka)",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Young men -- Travel -- England -- Thames River -- Fiction",
+        "Boats and boating -- England -- Thames River -- Fiction",
+        "Dogs -- Fiction",
+        "Humorous stories, English",
+        "Thames River (England) -- Fiction",
+        "Male friendship -- Fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/308"
+    }
+  },
+  {
+    "key": "diary-nobody",
+    "id": 1026,
+    "wanted": "The Diary of a Nobody",
+    "grade": 7,
+    "genre": "Satire",
+    "metadata": {
+      "id": 1026,
+      "title": "The Diary of a Nobody",
+      "author": "Grossmith, George; Grossmith, Weedon",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Humorous stories",
+        "England -- Fiction",
+        "Men -- England -- Fiction",
+        "Diary fiction",
+        "Suburban life -- Fiction",
+        "Middle class -- Fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/1026"
+    }
+  },
+  {
+    "key": "invisible-man",
+    "id": 5230,
+    "wanted": "The Invisible Man",
+    "grade": 8,
+    "genre": "Novels",
+    "metadata": {
+      "id": 5230,
+      "title": "The Invisible Man: A Grotesque Romance",
+      "author": "Wells, H. G. (Herbert George)",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Science fiction",
+        "Psychological fiction",
+        "Scientists -- Fiction",
+        "Mentally ill -- Fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/5230"
+    }
+  },
+  {
+    "key": "selborne",
+    "id": 1408,
+    "wanted": "The Natural History of Selborne",
+    "grade": 8,
+    "genre": "Nature writing",
+    "metadata": {
+      "id": 1408,
+      "title": "The Natural History of Selborne",
+      "author": "White, Gilbert",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Natural history -- England -- Selborne -- Early works to 1800",
+        "Selborne (England) -- Description and travel -- Early works to 1800",
+        "Selborne (England) -- Antiquities -- Early works to 1800",
+        "DA",
+        "QH"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/1408"
+    }
+  },
+  {
+    "key": "book-tea",
+    "id": 769,
+    "wanted": "The Book of Tea",
+    "grade": 8,
+    "genre": "Essays",
+    "metadata": {
+      "id": 769,
+      "title": "The Book of Tea",
+      "author": "Okakura, Kakuzo",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Tea",
+        "Japan -- Social life and customs",
+        "Japanese tea ceremony",
+        "GT"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/769"
+    }
+  },
+  {
+    "key": "pygmalion",
+    "id": 3825,
+    "wanted": "Pygmalion",
+    "grade": 8,
+    "genre": "Plays",
+    "metadata": {
+      "id": 3825,
+      "title": "Pygmalion",
+      "author": "Shaw, Bernard",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Comedy plays",
+        "Speech and social status -- Drama",
+        "London (England) -- Drama",
+        "Linguistics teachers -- Drama",
+        "Social classes -- Drama",
+        "Flower vending -- Drama",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/3825"
+    }
+  },
+  {
+    "key": "dracula",
+    "id": 345,
+    "wanted": "Dracula",
+    "grade": 9,
+    "genre": "Gothic fiction",
+    "metadata": {
+      "id": 345,
+      "title": "Dracula",
+      "author": "Stoker, Bram",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Horror tales",
+        "Epistolary fiction",
+        "Gothic fiction",
+        "Vampires -- Fiction",
+        "Dracula, Count (Fictitious character) -- Fiction",
+        "Transylvania (Romania) -- Fiction",
+        "Whitby (England) -- Fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/345"
+    }
+  },
+  {
+    "key": "otranto",
+    "id": 696,
+    "wanted": "The Castle of Otranto",
+    "grade": 9,
+    "genre": "Gothic fiction",
+    "metadata": {
+      "id": 696,
+      "title": "The Castle of Otranto",
+      "author": "Walpole, Horace",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Horror tales",
+        "Inheritance and succession -- Fiction",
+        "Gothic fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/696"
+    }
+  },
+  {
+    "key": "doll-house",
+    "id": 2542,
+    "wanted": "A Doll's House",
+    "grade": 9,
+    "genre": "Plays",
+    "metadata": {
+      "id": 2542,
+      "title": "A Doll's House : a play",
+      "author": "Ibsen, Henrik",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Marriage -- Drama",
+        "Man-woman relationships -- Drama",
+        "Norwegian drama -- Translations into English",
+        "Wives -- Drama",
+        "PT"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/2542"
+    }
+  },
+  {
+    "key": "up-from-slavery",
+    "id": 2376,
+    "wanted": "Up from Slavery",
+    "grade": 9,
+    "genre": "Memoir",
+    "metadata": {
+      "id": 2376,
+      "title": "Up from Slavery: An Autobiography",
+      "author": "Washington, Booker T.",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Tuskegee Institute",
+        "Washington, Booker T., 1856-1915",
+        "African Americans -- Biography",
+        "Educators -- United States -- Biography",
+        "E151"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/2376"
+    }
+  },
+  {
+    "key": "hard-times",
+    "id": 786,
+    "wanted": "Hard Times",
+    "grade": 9,
+    "genre": "Novels",
+    "metadata": {
+      "id": 786,
+      "title": "Hard Times",
+      "author": "Dickens, Charles",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "England -- Fiction",
+        "Domestic fiction",
+        "Social problems -- Fiction",
+        "Utilitarianism -- Fiction",
+        "Education -- Fiction",
+        "Political fiction",
+        "PR"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/786"
+    }
+  },
+  {
+    "key": "raven-poems",
+    "id": 17192,
+    "wanted": "The Raven",
+    "grade": 9,
+    "genre": "Poetry",
+    "metadata": {
+      "id": 17192,
+      "title": "The Raven",
+      "author": "Poe, Edgar Allan",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Ravens -- Poetry",
+        "Fantasy poetry, American",
+        "PS"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/17192"
+    }
+  },
+  {
+    "key": "emerson-essays",
+    "id": 16643,
+    "wanted": "Essays",
+    "grade": 10,
+    "genre": "Essays",
+    "metadata": {
+      "id": 16643,
+      "title": "Essays by Ralph Waldo Emerson",
+      "author": "Emerson, Ralph Waldo",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Essays",
+        "PS"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/16643"
+    }
+  },
+  {
+    "key": "apology",
+    "id": 1656,
+    "wanted": "Apology",
+    "grade": 10,
+    "genre": "Philosophy",
+    "metadata": {
+      "id": 1656,
+      "title": "Apology",
+      "author": "Plato",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Classical literature",
+        "Socrates, 470 BC-399 BC",
+        "Philosophy, Ancient",
+        "B",
+        "PA"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/1656"
+    }
+  },
+  {
+    "key": "meditations",
+    "id": 2680,
+    "wanted": "Meditations",
+    "grade": 10,
+    "genre": "Philosophy",
+    "metadata": {
+      "id": 2680,
+      "title": "Meditations",
+      "author": "Marcus Aurelius, Emperor of Rome",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Stoics",
+        "Ethics",
+        "Life",
+        "B"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/2680"
+    }
+  },
+  {
+    "key": "second-treatise",
+    "id": 7370,
+    "wanted": "Second Treatise of Government",
+    "grade": 10,
+    "genre": "Political writing",
+    "metadata": {
+      "id": 7370,
+      "title": "Second Treatise of Government",
+      "author": "Locke, John",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Political science -- Early works to 1800",
+        "Toleration -- Early works to 1800",
+        "Liberty -- Early works to 1800",
+        "JC"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/7370"
+    }
+  },
+  {
+    "key": "federalist",
+    "id": 18,
+    "wanted": "The Federalist Papers",
+    "grade": 11,
+    "genre": "Political writing",
+    "metadata": {
+      "id": 18,
+      "title": "The Federalist Papers",
+      "author": "Hamilton, Alexander; Jay, John; Madison, James",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Constitutional history -- United States -- Sources",
+        "Constitutional law -- United States",
+        "JK",
+        "KF"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/18"
+    }
+  },
+  {
+    "key": "frivolous-fables",
+    "id": 6438,
+    "wanted": "Fables for the Frivolous",
+    "grade": 8,
+    "genre": "Fables",
+    "metadata": {
+      "id": 6438,
+      "title": "Fables for the Frivolous",
+      "author": "Carryl, Guy Wetmore",
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Fables",
+        "Humorous poetry",
+        "PS"
+      ],
+      "copyright": false,
+      "readable": true,
+      "source": "https://www.gutenberg.org/ebooks/6438"
+    }
+  }
+]

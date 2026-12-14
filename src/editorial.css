@@ -1,0 +1,421 @@
+/* Editorial composition: generous margins and an asymmetric reading spread. */
+.landing-shell .unified-header {
+  max-width: 1400px;
+  height: 98px;
+  padding-inline: 64px;
+}
+.landing-shell .primary-navigation {
+  gap: 13px;
+}
+.landing-shell .primary-navigation a {
+  border-radius: 0;
+}
+.brand-opening {
+  background: var(--paper);
+  overflow: clip;
+}
+.brand-sheet {
+  --outside-margin: max(0px, calc((100vw - 1400px) / 2));
+  position: relative;
+  isolation: isolate;
+  max-width: 1400px;
+  padding: 24px 64px 66px;
+}
+.opening-label {
+  margin: 0 0 34px auto;
+  width: max-content;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+  padding: 7px 14px;
+  background: var(--paper);
+  border: 1px solid var(--color-plum);
+}
+.brand-title {
+  font-size: clamp(125px, 18.3vw, 264px);
+  line-height: 0.79;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  margin: 0;
+  animation: none;
+}
+.brand-title > span {
+  display: block;
+  color: inherit;
+}
+.brand-title .brand-conjunction {
+  font-size: 0.57em;
+  letter-spacing: -0.09em;
+}
+.opening-bottom {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr) 245px;
+  align-items: start;
+  gap: 0 34px;
+  margin-top: 62px;
+}
+.opening-bottom > p {
+  grid-column: 2;
+  max-width: 385px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.opening-actions {
+  grid-column: 3;
+  margin-top: 4px;
+  max-width: 225px;
+}
+.opening-actions .button {
+  justify-content: space-between;
+  padding: 16px 20px;
+  outline: 1px solid var(--color-ice);
+  outline-offset: -6px;
+}
+.opening-actions .button:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 6px;
+}
+.opening-preview {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.close-reading {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  column-gap: 52px;
+  row-gap: 35px;
+  max-width: 1400px;
+  padding: 46px 64px 62px;
+}
+.study-heading {
+  grid-column: 2;
+  margin: 0;
+}
+.study-heading::before {
+  content: "";
+  width: 76px;
+  border-top: 3px solid var(--ink);
+  position: absolute;
+  left: 0;
+  top: 20px;
+}
+.close-reading {
+  position: relative;
+}
+.study-heading {
+  position: relative;
+  padding-top: 46px;
+}
+.study-label {
+  margin-bottom: 17px;
+  font-size: 13px;
+}
+.study-heading h2 {
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1;
+  max-width: 680px;
+  letter-spacing: -0.04em;
+}
+.study-steps {
+  grid-column: 1;
+  grid-row: 2;
+  flex-direction: column;
+  align-self: start;
+  position: sticky;
+  top: 35px;
+  gap: 16px;
+  border: 0;
+  background: transparent;
+}
+.study-steps button {
+  flex: none;
+  justify-content: start;
+  gap: 15px;
+  min-height: 86px;
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  background: transparent;
+  transform: translateX(0);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+.study-steps button > span {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 400;
+}
+.study-steps button[aria-current="step"] {
+  transform: translateX(-16px);
+  padding-left: 16px;
+}
+.study-workspace {
+  grid-column: 2;
+  grid-row: 2;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: start;
+  gap: 40px;
+  border: 0;
+}
+.study-passage {
+  padding: 30px 28px;
+  background: var(--color-lilac-light);
+  border: 1px solid var(--color-plum);
+  outline: 1px solid var(--color-outline);
+  outline-offset: -8px;
+}
+.passage-title {
+  font-size: 34px;
+}
+.study-passage blockquote {
+  font-size: 18px;
+  line-height: 1.85;
+}
+.study-response {
+  padding: 0;
+  margin-top: 62px;
+  background: transparent;
+}
+.study-response h3,
+.study-response .study-question {
+  font-size: 32px;
+  line-height: 1.12;
+}
+.study-response .study-feedback {
+  min-height: 0;
+}
+.reading-comparisons {
+  gap: 22px;
+}
+.reading-comparisons article {
+  border: 0;
+  padding: 22px;
+}
+.reading-comparisons article:nth-child(2) {
+  margin-left: 24px;
+  background: var(--color-periwinkle-light);
+}
+.landing-shell .footer {
+  max-width: 1272px;
+  margin-top: 5px;
+  padding-block: 26px;
+}
+@media (max-width: 1100px) {
+  .landing-shell .unified-header {
+    padding-inline: 36px;
+    height: 88px;
+  }
+  .brand-sheet {
+    padding: 24px 36px 60px;
+  }
+  .brand-title {
+    font-size: 18vw;
+  }
+  .opening-bottom {
+    grid-template-columns: 21% minmax(0, 1fr) 210px;
+    margin-top: 80px;
+    gap: 0 25px;
+  }
+  .opening-bottom > p {
+    font-size: 16px;
+  }
+  .opening-actions .button {
+    font-size: 14px;
+  }
+  .close-reading {
+    display: block;
+    padding: 25px 36px 50px;
+  }
+  .study-heading {
+    margin: 0 0 30px;
+    padding-left: 9%;
+  }
+  .study-heading h2 {
+    max-width: 600px;
+    font-size: 52px;
+  }
+  .study-steps {
+    position: static;
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .study-steps button {
+    flex: 1;
+    min-height: 66px;
+    justify-content: center;
+    font-size: 14px;
+    padding: 12px;
+  }
+  .study-steps button > span {
+    font-size: 34px;
+  }
+  .study-steps button[aria-current="step"] {
+    transform: none;
+    padding-left: 12px;
+  }
+  .study-workspace {
+    gap: 32px;
+  }
+  .study-response {
+    margin-top: 45px;
+  }
+  .study-passage {
+    padding: 26px;
+  }
+}
+@media (max-width: 900px) {
+  .study-workspace {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .study-response {
+    margin: 0;
+    padding: 0 28px 20px;
+  }
+  .study-passage {
+    padding: 28px;
+  }
+  .study-passage blockquote {
+    font-size: 19px;
+  }
+  .reading-comparisons {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .reading-comparisons article:nth-child(2) {
+    margin: 30px 0 0;
+  }
+}
+@media (max-width: 700px) {
+  .landing-shell .unified-header {
+    padding-inline: 22px;
+    height: 78px;
+  }
+  .landing-shell .primary-navigation {
+    gap: 5px;
+  }
+  .brand-sheet {
+    padding: 20px 22px 45px;
+  }
+  .opening-label {
+    font-size: 12px;
+    letter-spacing: 0;
+    margin-bottom: 32px;
+    padding: 6px 10px;
+  }
+  .brand-title {
+    font-size: clamp(68px, 22.5vw, 148px);
+    line-height: 0.83;
+  }
+  .opening-bottom {
+    display: block;
+    margin-top: 50px;
+  }
+  .opening-bottom > p {
+    margin-left: 21%;
+    max-width: 350px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .opening-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: none;
+    gap: 12px 18px;
+    margin-top: 30px;
+  }
+  .opening-actions .button {
+    padding: 14px 17px;
+    gap: 20px;
+  }
+  .opening-preview {
+    font-size: 13px;
+    gap: 10px;
+    margin: 0;
+  }
+  .close-reading {
+    padding: 20px 22px 40px;
+  }
+  .study-heading {
+    padding-left: 14%;
+    padding-top: 42px;
+    margin-bottom: 30px;
+  }
+  .study-heading::before {
+    left: 14%;
+    top: 14px;
+    width: 54px;
+  }
+  .study-label {
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 185px;
+    margin-bottom: 15px;
+  }
+  .study-heading h2 {
+    font-size: clamp(36px, 8.8vw, 52px);
+    line-height: 1.04;
+  }
+  .study-steps {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .study-steps button {
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 4px;
+    min-height: 80px;
+    font-size: 12px;
+  }
+  .study-steps button[aria-current="step"] {
+    padding-left: 4px;
+  }
+  .study-steps button > span {
+    font-size: 32px;
+  }
+  .study-workspace {
+    gap: 27px;
+  }
+  .study-passage {
+    margin-right: -22px;
+    padding: 25px 22px;
+  }
+  .passage-title {
+    font-size: 30px;
+  }
+  .study-passage blockquote {
+    font-size: 17px;
+    line-height: 1.85;
+  }
+  .study-response {
+    padding: 0;
+  }
+  .study-response h3,
+  .study-response .study-question {
+    font-size: 31px;
+  }
+  .reading-comparisons {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .reading-comparisons article {
+    padding: 21px;
+  }
+  .reading-comparisons article:nth-child(2) {
+    margin: 0 0 0 20px;
+  }
+  .landing-shell .footer {
+    margin-inline: 22px;
+    padding-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-steps button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "little-red-hen",
+    "title": "The Little Red Hen",
+    "author": "Traditional · retold by Florence White Williams",
+    "year": "Public-domain edition",
+    "minGrade": 1,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Animals & nature",
+      "Imaginary worlds",
+      "People & history"
+    ],
+    "topics": [
+      "Talking animals",
+      "Fairness & freedom",
+      "Gardens & plants"
+    ],
+    "description": "A busy hen turns a seed into bread while her neighbors decline to help.",
+    "note": "A read-aloud or supported Reader selection, not a controlled phonics text. Discuss work and fairness without treating one moral as the only possible answer.",
+    "excerpt": "One day the Little Red Hen found a Seed. It was a Wheat Seed, but the Little Red Hen was so accustomed to bugs and worms that she supposed this to be some new and perhaps very delicious kind of meat.",
+    "source": "https://www.gutenberg.org/ebooks/18735",
+    "location": "The discovery of the wheat seed",
+    "question": "What does the hen first think the seed is? What helps her change her idea?"
+  },
+  {
+    "id": "mother-goose",
+    "title": "The Real Mother Goose",
+    "author": "Traditional · illustrated by Blanche Fisher Wright",
+    "year": "Public-domain edition",
+    "minGrade": 1,
+    "course": "Reader",
+    "genre": "Poetry",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Art & making",
+      "Mysteries"
+    ],
+    "topics": [
+      "Poetry & wordplay",
+      "Music",
+      "Clues & puzzles"
+    ],
+    "description": "Short rhymes invite children to hear patterns, notice missing information, and invent their own lines.",
+    "note": "The plan selects the opening stanza of “Little Bo-Peep” and “Humpty Dumpty.” The complete historical collection includes frightening events and dated language; use the assigned selections with a reading partner. Rhymes are not decodable phonics practice.",
+    "excerpt": "Humpty Dumpty sat on a wall, Humpty Dumpty had a great fall;",
+    "source": "https://www.gutenberg.org/ebooks/10607",
+    "location": "“Humpty Dumpty,” opening two lines; line breaks normalized",
+    "question": "What does this opening tell us about Humpty Dumpty, and what does it leave for us to imagine?"
+  },
+  {
+    "id": "three-pigs",
+    "title": "The Story of the Three Little Pigs",
+    "author": "Traditional · illustrated by L. Leslie Brooke",
+    "year": "Public-domain edition",
+    "minGrade": 2,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "Mysteries"
+    ],
+    "topics": [
+      "Fairy tales",
+      "Talking animals",
+      "Clues & puzzles"
+    ],
+    "description": "Three houses, repeated threats, and several tricks test what it takes to stay safe.",
+    "note": "This historical version includes the wolf eating two pigs and dying in a pot. Offer adult support or another title if this is unsuitable; do not substitute a softened ending without labeling it.",
+    "excerpt": "Well, the little Pig got up at five, and got the turnips and was home again before six.",
+    "source": "https://www.gutenberg.org/ebooks/18155",
+    "location": "The turnip-field episode",
+    "question": "How does getting up early change the wolf’s plan? Explain what each character expects."
+  },
+  {
+    "id": "house-jack",
+    "title": "The House That Jack Built",
+    "author": "Traditional · illustrated by Randolph Caldecott",
+    "year": "Public-domain edition",
+    "minGrade": 1,
+    "course": "Reader",
+    "genre": "Poetry",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Art & making"
+    ],
+    "topics": [
+      "Poetry & wordplay",
+      "Talking animals",
+      "Family & home"
+    ],
+    "description": "Each new character adds another link to a growing chain of sentences.",
+    "note": "A supported read-aloud for sentence-building, not controlled decoding. The rhyme includes a cat killing a rat and a priest performing a marriage; treat these as narrative details, not religious instruction.",
+    "excerpt": "This is the Rat, That ate the Malt, That lay in the House that Jack built.",
+    "source": "https://www.gutenberg.org/ebooks/12109",
+    "location": "The stanza introducing the rat; line breaks normalized",
+    "question": "What did the rat do, and where was the malt? How do the words connect those ideas?"
+  },
+  {
+    "id": "johnny-town-mouse",
+    "title": "The Tale of Johnny Town-Mouse",
+    "author": "Beatrix Potter",
+    "year": "Public-domain edition",
+    "minGrade": 2,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history"
+    ],
+    "topics": [
+      "Talking animals",
+      "Family & home",
+      "Friendship"
+    ],
+    "description": "Two mice visit each other and discover that the same place can feel very different to different visitors.",
+    "note": "Suitable for supported early reading. Includes a frightening cat, unfamiliar food, and a narrator who openly prefers the country.",
+    "excerpt": "Johnny Town-mouse was born in a cupboard. Timmy Willie was born in a garden. Timmy Willie was a little country mouse who went to town by mistake in a hamper.",
+    "source": "https://www.gutenberg.org/ebooks/15284",
+    "location": "Opening three sentences",
+    "question": "What might each mouse know well because of where he grew up? Which ideas are your guesses?"
+  },
+  {
+    "id": "pooh",
+    "title": "Winnie-the-Pooh",
+    "author": "A. A. Milne",
+    "year": "Public-domain edition",
+    "minGrade": 3,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Art & making",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Talking animals",
+      "Friendship",
+      "Humor",
+      "Knowledge & doubt"
+    ],
+    "description": "Pooh and his friends turn small misunderstandings into elaborate adventures.",
+    "note": "The 1926 book, not later adaptations. The unit selects Chapters I, III, and VIII; threats and mistakes are comic but may benefit from shared reading.",
+    "excerpt": "Once upon a time, a very long time ago now, about last Friday, Winnie-the-Pooh lived in a forest all by himself under the name of Sanders.",
+    "source": "https://www.gutenberg.org/ebooks/67098",
+    "location": "Chapter I, beginning of the narrated story",
+    "question": "How does “about last Friday” change the grand opening? What kind of storyteller does it suggest?"
+  },
+  {
+    "id": "fathers-dragon",
+    "title": "My Father's Dragon",
+    "author": "Ruth Stiles Gannett",
+    "year": "Public-domain edition",
+    "minGrade": 3,
+    "course": "Reader",
+    "genre": "Novels",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Science & discovery",
+      "Mysteries"
+    ],
+    "topics": [
+      "Journeys & survival",
+      "Talking animals",
+      "Clues & puzzles",
+      "Fairness & freedom"
+    ],
+    "description": "Elmer’s unlikely supplies become tools for a carefully improvised rescue.",
+    "note": "The 1948 original, available in Gutenberg’s US public-domain collection. Includes animals threatening a child and an enslaved dragon; the practical tricks are fantasy, not wildlife advice.",
+    "excerpt": "One cold rainy day when my father was a little boy, he met an old alley cat on his street.",
+    "source": "https://www.gutenberg.org/ebooks/30017",
+    "location": "Chapter One, opening sentence",
+    "question": "Why might beginning with kindness to a cat matter to an adventure about rescuing a dragon?"
+  },
+  {
+    "id": "boxcar",
+    "title": "The Box-Car Children",
+    "author": "Gertrude Chandler Warner",
+    "year": "Public-domain edition",
+    "minGrade": 3,
+    "course": "Reader",
+    "genre": "Novels",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Science & discovery",
+      "Mysteries"
+    ],
+    "topics": [
+      "Family & home",
+      "Journeys & survival",
+      "Difficult choices"
+    ],
+    "description": "Four siblings make a home in an abandoned railway car while questioning whom they can trust.",
+    "note": "The 1924 original, which differs from the revised 1942 text. Includes orphanhood, illness, fear of adults, and dated social descriptions; the unit does not ask children to disclose family circumstances.",
+    "excerpt": "Their one thought was to get away from their grandfather, if possible.",
+    "source": "https://www.gutenberg.org/ebooks/42796",
+    "location": "“The Flight,” the children’s goal",
+    "question": "Does this sentence establish that the grandfather is dangerous, or that the children believe he is? What evidence would distinguish those claims?"
+  },
+  {
+    "id": "just-so",
+    "title": "Just So Stories",
+    "author": "Rudyard Kipling",
+    "year": "Public-domain edition",
+    "minGrade": 4,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "Art & making",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Talking animals",
+      "Storytelling",
+      "Poetry & wordplay",
+      "Tradition & change"
+    ],
+    "description": "Playful origin stories make repetition, invented explanations, and a speaking storyteller part of the adventure.",
+    "note": "Selected stories only. The collection contains colonial stereotypes, dated racial language, gender assumptions, and repeated corporal punishment. Review with an adult; the invented explanations are not natural science.",
+    "excerpt": "IN the High and Far-Off Times the Elephant, O Best Beloved, had no trunk.",
+    "source": "https://www.gutenberg.org/ebooks/2781",
+    "location": "“The Elephant’s Child,” opening sentence",
+    "question": "What do the time phrase and “O Best Beloved” tell us about the storyteller’s relationship with the listener?"
+  },
+  {
+    "id": "la-fontaine",
+    "title": "The Fables of La Fontaine",
+    "author": "Jean de La Fontaine · translated by Elizur Wright",
+    "year": "Public-domain edition",
+    "minGrade": 4,
+    "course": "Reader",
+    "genre": "Fables",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "Art & making",
+      "Philosophy & ideas",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Talking animals",
+      "Poetry & wordplay",
+      "Justice & moral choices",
+      "Language & persuasion"
+    ],
+    "description": "Verse fables place flattery, power, and apparent weakness under scrutiny.",
+    "note": "Wright’s translation in an 1882 annotated edition. The plan selects three fables from Book I, not the editorial prefaces. Predation and death occur; labels and judgments belong to the speakers and narrator.",
+    "excerpt": "That innocence is not a shield, A story teaches, not the longest. The strongest reasons always yield To reasons of the strongest.",
+    "source": "https://www.gutenberg.org/ebooks/7241",
+    "location": "Book I, “The Wolf and the Lamb,” opening four lines",
+    "question": "How does exchanging “strongest reasons” and “reasons of the strongest” change the meaning?"
+  },
+  {
+    "id": "book-dragons",
+    "title": "The Book of Dragons",
+    "author": "E. Nesbit",
+    "year": "Public-domain edition",
+    "minGrade": 4,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Art & making"
+    ],
+    "topics": [
+      "Magic",
+      "Fairy tales",
+      "Leadership & ambition",
+      "Humor"
+    ],
+    "description": "Children confront magical creatures and adults whose authority does not always bring good judgment.",
+    "note": "The plan selects “The Book of Beasts” and “The Deliverers of Their Country.” The collection includes peril, creatures eating people, and dated national or social stereotypes.",
+    "excerpt": "The Chancellor said, \"Don't be a silly little King.\" But Lionel had got the gold clasps undone, and he opened the first page, and there was a beautiful Butterfly all red, and brown, and yellow, and blue, so beautifully painted that it looked as if it were alive.",
+    "source": "https://www.gutenberg.org/ebooks/23661",
+    "location": "“The Book of Beasts,” Lionel opens the book",
+    "question": "How does calling Lionel a “silly little King” complicate his authority? What changes when the image becomes real?"
+  },
+  {
+    "id": "golden-river",
+    "title": "The King of the Golden River",
+    "author": "John Ruskin",
+    "year": "Public-domain edition",
+    "minGrade": 4,
+    "course": "Reader",
+    "genre": "Stories",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Animals & nature",
+      "Imaginary worlds",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Fairy tales",
+      "Oceans & rivers",
+      "Justice & moral choices"
+    ],
+    "description": "Three brothers approach the same mountain river with sharply different motives.",
+    "note": "A five-chapter fairy tale with cruelty, peril, death, and holy water as a plot device. Treat its religious imagery as literary context within secular instruction.",
+    "excerpt": "In a secluded and mountainous part of Stiria there was in old time a valley of the most surprising and luxuriant fertility.",
+    "source": "https://www.gutenberg.org/ebooks/701",
+    "location": "Chapter I, opening sentence after the preface",
+    "question": "What expectations does this fertile valley create? How might its abundance affect the meaning of later selfishness?"
+  },
+  {
+    "id": "children-odin",
+    "title": "The Children of Odin",
+    "author": "Padraic Colum",
+    "year": "Public-domain edition",
+    "minGrade": 5,
+    "course": "Cultivator",
+    "genre": "Myths",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Mysteries"
+    ],
+    "topics": [
+      "Myths & legends",
+      "Difficult choices",
+      "Leadership & ambition"
+    ],
+    "description": "Promises, disguises, and dangerous bargains shape Colum’s retelling of Norse mythology.",
+    "note": "Myths are studied as literature, not doctrine. The selected Part I episodes include threats, deception, and violence; later parts contain more severe violence and catastrophe.",
+    "excerpt": "In Asgard there was a garden, and in that garden there grew a tree, and on that tree there grew shining apples.",
+    "source": "https://www.gutenberg.org/ebooks/24737",
+    "location": "Part I, “Iduna and Her Apples: How Loki Put the Gods in Danger,” opening",
+    "question": "What does the repeated structure make you notice about where the apples come from and who might control access to them?"
+  },
+  {
+    "id": "golden-fleece",
+    "title": "The Golden Fleece and the Heroes Who Lived Before Achilles",
+    "author": "Padraic Colum",
+    "year": "Public-domain edition",
+    "minGrade": 5,
+    "course": "Cultivator",
+    "genre": "Myths",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Science & discovery"
+    ],
+    "topics": [
+      "Myths & legends",
+      "Journeys & survival",
+      "Leadership & ambition"
+    ],
+    "description": "Jason’s quest depends on companions, counsel, and help that complicates the idea of a solitary hero.",
+    "note": "Selected quest chapters from Colum’s 1921 retelling. The complete work includes enslavement, betrayal, killing, and Medea’s revenge; the unit stops before “The Slaying of Apsyrtus.” Study myth as literature.",
+    "excerpt": "But when Æson spoke, Jason remembered the tone of his father’s voice and he clasped him to him.",
+    "source": "https://www.gutenberg.org/ebooks/37881",
+    "location": "Part I, Chapter III, “The Golden Fleece”",
+    "question": "Why does recognition come through a voice rather than appearance? What does that suggest about Jason’s return?"
+  },
+  {
+    "id": "snark",
+    "title": "The Hunting of the Snark",
+    "author": "Lewis Carroll",
+    "year": "Public-domain edition",
+    "minGrade": 5,
+    "course": "Cultivator",
+    "genre": "Poetry",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Science & discovery",
+      "Art & making",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Poetry & wordplay",
+      "Knowledge & doubt",
+      "Humor",
+      "Exploration & maps"
+    ],
+    "description": "A confident expedition pursues a creature whose identity keeps slipping out of reach.",
+    "note": "A nonsense poem in eight “Fits,” with peril, an unsettling disappearance, and deliberately unstable logic. Its ambiguity is part of the study, not a puzzle with one certified solution.",
+    "excerpt": "“Just the place for a Snark!” the Bellman cried, As he landed his crew with care;",
+    "source": "https://www.gutenberg.org/ebooks/13",
+    "location": "Fit the First, opening two lines; line breaks normalized",
+    "question": "What gives the Bellman authority here? Does confidence establish that he knows where a Snark lives?"
+  },
+  {
+    "id": "blue-bird",
+    "title": "The Blue Bird",
+    "author": "Maurice Maeterlinck · translated by Alexander Teixeira de Mattos",
+    "year": "Public-domain edition",
+    "minGrade": 6,
+    "course": "Cultivator",
+    "genre": "Plays",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "People & history",
+      "Art & making",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Theater & dialogue",
+      "Magic",
+      "Family & home",
+      "Philosophy & ethics"
+    ],
+    "description": "Two children search for happiness through a world where objects, memories, and feelings take the stage.",
+    "note": "This six-act English edition includes personified spiritual ideas, deceased relatives, and imagined unborn children. Approach these as theatrical inventions; the selected scenes do not require personal disclosure about loss.",
+    "excerpt": "The stage represents the interior of a wood-cutter's cottage, simple and rustic in appearance, but in no way poverty-stricken.",
+    "source": "https://www.gutenberg.org/ebooks/8606",
+    "location": "Act I, opening stage direction",
+    "question": "Why might the playwright specify both simplicity and the absence of extreme poverty? How could a stage designer make that distinction visible?"
+  },
+  {
+    "id": "story-my-life",
+    "title": "The Story of My Life",
+    "author": "Helen Keller",
+    "year": "Public-domain edition",
+    "minGrade": 6,
+    "course": "Cultivator",
+    "genre": "Memoir",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Philosophy & ideas",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Equality & education",
+      "Self & identity",
+      "Language & persuasion",
+      "School & growing up"
+    ],
+    "description": "Keller examines memory, language, learning, and the difficulty of claiming a voice of her own.",
+    "note": "Use Part I, Keller’s autobiography, for the assigned chapters. The edition also contains letters and accounts by other people. Historical disability terminology and educational attitudes require context; avoid treating one life as representative of everyone.",
+    "excerpt": "It is with a kind of fear that I begin to write the history of my life. I have, as it were, a superstitious hesitation in lifting the veil that clings about my childhood like a golden mist.",
+    "source": "https://www.gutenberg.org/ebooks/2397",
+    "location": "Part I, Chapter I, opening two sentences",
+    "question": "How does the image of a veil complicate the idea that autobiography gives direct access to the past?"
+  },
+  {
+    "id": "wild-animals",
+    "title": "Wild Animals I Have Known",
+    "author": "Ernest Thompson Seton",
+    "year": "Public-domain edition",
+    "minGrade": 6,
+    "course": "Cultivator",
+    "genre": "Nature writing",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Animals & nature",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Wildlife observation",
+      "Birds",
+      "Forest animals",
+      "Knowledge & doubt"
+    ],
+    "description": "Animal life stories blend observation with narrative reconstruction and emotionally charged interpretation.",
+    "note": "The selected stories include predation, trapping, and animal death. Seton’s narratives are historical nature writing, not current scientific evidence; distinguish reported observation from imagined animal thought.",
+    "excerpt": "HOW MANY of us have ever got to know a wild animal? I do not mean merely to meet with one once or twice, or to have one in a cage, but to really know it for a long time while it is wild, and to get an insight into its life and history.",
+    "source": "https://www.gutenberg.org/ebooks/3031",
+    "location": "“Silverspot, The Story of a Crow,” opening",
+    "question": "What standard for knowing an animal does the narrator set? How could a reader test whether the story meets it?"
+  },
+  {
+    "id": "three-men-boat",
+    "title": "Three Men in a Boat",
+    "author": "Jerome K. Jerome",
+    "year": "Public-domain edition",
+    "minGrade": 7,
+    "course": "Cultivator",
+    "genre": "Satire",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Animals & nature",
+      "Art & making",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Satire & irony",
+      "Unreliable narrators",
+      "Humor",
+      "Oceans & rivers"
+    ],
+    "description": "A Thames holiday becomes an experiment in overconfidence, digression, and comic self-portraiture.",
+    "note": "Selected Chapters I, IV, and VI. Includes smoking, drinking references, dated social assumptions, and comic medical anxiety; the narrator’s self-diagnosis is not health guidance.",
+    "excerpt": "I said I’d pack. I rather pride myself on my packing. Packing is one of those many things that I feel I know more about than any other person living.",
+    "source": "https://www.gutenberg.org/ebooks/308",
+    "location": "Chapter IV, the narrator volunteers to pack",
+    "question": "How does the narrator’s certainty prepare us to judge the packing that follows? Could his self-praise itself be part of the joke?"
+  },
+  {
+    "id": "diary-nobody",
+    "title": "The Diary of a Nobody",
+    "author": "George and Weedon Grossmith",
+    "year": "Public-domain edition",
+    "minGrade": 7,
+    "course": "Cultivator",
+    "genre": "Satire",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Satire & irony",
+      "Unreliable narrators",
+      "Social class",
+      "Family & home"
+    ],
+    "description": "Charles Pooter records a life whose small humiliations become a study of dignity, status, and unreliable narration.",
+    "note": "Selected opening chapters and Lupin’s return. Victorian class assumptions and period language are part of the satire, not standards students must adopt.",
+    "excerpt": "Why should I not publish my diary?",
+    "source": "https://www.gutenberg.org/ebooks/1026",
+    "location": "“Introduction by Mr. Pooter,” opening question; emphasis normalized",
+    "question": "What does Pooter’s opening question suggest he expects others to think about an ordinary person’s life?"
+  },
+  {
+    "id": "invisible-man",
+    "title": "The Invisible Man",
+    "author": "H. G. Wells",
+    "year": "Public-domain edition",
+    "minGrade": 8,
+    "course": "Cultivator",
+    "genre": "Novels",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Science & discovery",
+      "Mysteries",
+      "Philosophy & ideas",
+      "Politics & society"
+    ],
+    "topics": [
+      "Scientific questions",
+      "Technology & humanity",
+      "Power & authority",
+      "Secrets & identity"
+    ],
+    "description": "A secretive stranger’s scientific achievement turns into a crisis of trust, power, and accountability.",
+    "note": "H. G. Wells’s 1897 novel, not Ralph Ellison’s later work. Includes violence, threats, cruelty, and disturbing death. The unit reads the whole novel with flexible pacing.",
+    "excerpt": "The stranger came early in February, one wintry day, through a biting wind and a driving snow, the last snowfall of the year, over the down, walking from Bramblehurst railway station, and carrying a little black portmanteau in his thickly gloved hand.",
+    "source": "https://www.gutenberg.org/ebooks/5230",
+    "location": "Chapter I, opening sentence",
+    "question": "How does the arrival establish an ordinary physical world before the stranger’s identity becomes uncertain?"
+  },
+  {
+    "id": "selborne",
+    "title": "The Natural History of Selborne",
+    "author": "Gilbert White",
+    "year": "Public-domain edition",
+    "minGrade": 8,
+    "course": "Cultivator",
+    "genre": "Nature writing",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Animals & nature",
+      "Science & discovery",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Wildlife observation",
+      "Birds",
+      "Scientific questions",
+      "Knowledge & doubt"
+    ],
+    "description": "Letters about a particular landscape show natural knowledge forming through observation, reports, and doubt.",
+    "note": "Historical natural history, not a current science reference. Includes hunting, specimen collecting, and outdated theories. Letter numbers restart for each correspondent; follow the named addressee.",
+    "excerpt": "The parish of Selborne lies in the extreme eastern corner of the county of Hampshire, bordering on the county of Sussex, and not far from the county of Surrey; is about fifty miles south-west of London, in latitude 51, and near midway between the towns of Alton and Petersfield.",
+    "source": "https://www.gutenberg.org/ebooks/1408",
+    "location": "Letter I to Thomas Pennant, opening sentence",
+    "question": "What kinds of precision does the opening use? What can coordinates and boundaries tell us that they cannot tell us?"
+  },
+  {
+    "id": "book-tea",
+    "title": "The Book of Tea",
+    "author": "Kakuzo Okakura",
+    "year": "Public-domain edition",
+    "minGrade": 8,
+    "course": "Cultivator",
+    "genre": "Essays",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Art & making",
+      "Philosophy & ideas",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Art & drawing",
+      "Philosophy & ethics",
+      "Tradition & change",
+      "Empire & colonialism"
+    ],
+    "description": "An ordinary drink becomes a way to examine art, cultural judgment, and the value of small things.",
+    "note": "Selected chapters discuss Taoist and Buddhist ideas as aesthetic and historical context. Broad claims about “East” and “West” should be examined critically, not treated as descriptions of every person.",
+    "excerpt": "Tea began as a medicine and grew into a beverage. In China, in the eighth century, it entered the realm of poetry as one of the polite amusements.",
+    "source": "https://www.gutenberg.org/ebooks/769",
+    "location": "Chapter I, “The Cup of Humanity,” opening",
+    "question": "How does the movement from medicine to poetry prepare the reader to see tea as more than a drink?"
+  },
+  {
+    "id": "pygmalion",
+    "title": "Pygmalion",
+    "author": "George Bernard Shaw",
+    "year": "Public-domain edition",
+    "minGrade": 8,
+    "course": "Cultivator",
+    "genre": "Plays",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Art & making",
+      "Philosophy & ideas",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Theater & dialogue",
+      "Language & persuasion",
+      "Social class",
+      "Self & identity"
+    ],
+    "description": "A speech experiment exposes the difference between social performance, respectful treatment, and independence.",
+    "note": "Includes verbal abuse, class prejudice, sexist treatment, and period profanity. Distinguish Shaw’s play and prose sequel from later musical adaptations; accents are not measures of intelligence or worth.",
+    "excerpt": "Well, sir, in three months I could pass that girl off as a duchess at an ambassador’s garden party.",
+    "source": "https://www.gutenberg.org/ebooks/3825",
+    "location": "Act I, the note taker’s claim about the flower girl",
+    "question": "What does “pass that girl off” reveal about the speaker’s goal? How might the girl describe the same opportunity?"
+  },
+  {
+    "id": "dracula",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Gothic fiction",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Mysteries",
+      "Philosophy & ideas",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Gothic & suspense",
+      "Knowledge & doubt",
+      "Technology & humanity",
+      "Language & persuasion"
+    ],
+    "description": "Journals, letters, recordings, and newspaper reports become a collective attempt to understand a threat.",
+    "note": "For older learners: coercion, blood, sexualized threat, violent death, xenophobia, and period attitudes toward mental illness. Religious objects function within the fiction; the unit examines narrative evidence.",
+    "excerpt": "Left Munich at 8:35 P. M., on 1st May, arriving at Vienna early next morning; should have arrived at 6:46, but train was an hour late.",
+    "source": "https://www.gutenberg.org/ebooks/345",
+    "location": "Chapter I, Jonathan Harker’s journal, May 3",
+    "question": "Why begin a supernatural novel with transport times? What kind of trust does such precision invite?"
+  },
+  {
+    "id": "otranto",
+    "title": "The Castle of Otranto",
+    "author": "Horace Walpole",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Gothic fiction",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Mysteries",
+      "Philosophy & ideas",
+      "Politics & society"
+    ],
+    "topics": [
+      "Gothic & suspense",
+      "Power & authority",
+      "Family & home",
+      "Knowledge & doubt"
+    ],
+    "description": "A dynastic crisis turns a castle into a theater of impossible signs, threatened marriages, and contested legitimacy.",
+    "note": "Includes sudden death, coercive marriage, patriarchal violence, and religious institutions. The historical preface is a framing device, not independent proof that the events occurred.",
+    "excerpt": "Manfred, Prince of Otranto, had one son and one daughter: the latter, a most beautiful virgin, aged eighteen, was called Matilda.",
+    "source": "https://www.gutenberg.org/ebooks/696",
+    "location": "Chapter I, opening sentence",
+    "question": "How does the opening organize the family through titles, gender, and inheritance before the crisis begins?"
+  },
+  {
+    "id": "doll-house",
+    "title": "A Doll's House",
+    "author": "Henrik Ibsen",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Plays",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Art & making",
+      "Philosophy & ideas",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Theater & dialogue",
+      "Liberty & rights",
+      "Self & identity",
+      "Social class"
+    ],
+    "description": "A carefully managed household becomes the setting for a dispute over obligation, respect, and self-knowledge.",
+    "note": "Includes coercion, financial deception, illness, and references to suicide. Interpret the characters’ choices through the play; students may use invented situations and need not discuss their own families.",
+    "excerpt": "A room furnished comfortably and tastefully, but not extravagantly.",
+    "source": "https://www.gutenberg.org/ebooks/2542",
+    "location": "Act I, opening stage direction",
+    "question": "What social expectations are established before anyone speaks? How could a director make comfort feel secure—or restrictive?"
+  },
+  {
+    "id": "up-from-slavery",
+    "title": "Up from Slavery",
+    "author": "Booker T. Washington",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Memoir",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Equality & education",
+      "Liberty & rights",
+      "Language & persuasion",
+      "History & society"
+    ],
+    "description": "Washington connects his account of education with a public argument about labor, opportunity, and racial progress.",
+    "note": "For older learners: slavery, racism, deprivation, and historical racial terminology. Treat Washington’s political strategy as an argument open to criticism, not the only Black perspective of the period.",
+    "excerpt": "I was born a slave on a plantation in Franklin County, Virginia.",
+    "source": "https://www.gutenberg.org/ebooks/2376",
+    "location": "Chapter I, opening sentence of Washington’s narrative",
+    "question": "How does the direct opening establish the conditions from which the narrator’s later arguments develop?"
+  },
+  {
+    "id": "hard-times",
+    "title": "Hard Times",
+    "author": "Charles Dickens",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Novels",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Philosophy & ideas",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Equality & education",
+      "Social class",
+      "Technology & humanity",
+      "Satire & irony"
+    ],
+    "description": "A schoolroom creed of facts expands into a portrait of industrial society and the lives its abstractions overlook.",
+    "note": "The Gutenberg edition also contains “Reprinted Pieces”; this unit uses Hard Times only. Includes industrial hardship, emotional cruelty, marital coercion, and death.",
+    "excerpt": "NOW, what I want is, Facts. Teach these boys and girls nothing but Facts. Facts alone are wanted in life.",
+    "source": "https://www.gutenberg.org/ebooks/786",
+    "location": "Book the First, Chapter I, the opening speech; surrounding quotation marks omitted",
+    "question": "How does repetition turn a reasonable interest in facts into a restrictive demand? What has the speaker ruled out?"
+  },
+  {
+    "id": "raven-poems",
+    "title": "The Raven",
+    "author": "Edgar Allan Poe",
+    "year": "Public-domain edition",
+    "minGrade": 9,
+    "course": "Cultivator",
+    "genre": "Poetry",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Art & making",
+      "Mysteries",
+      "Philosophy & ideas",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Poetry & wordplay",
+      "Gothic & suspense",
+      "Knowledge & doubt",
+      "Unreliable narrators"
+    ],
+    "description": "A repeated answer becomes more powerful as a grieving speaker changes the questions he asks.",
+    "note": "This edition contains one poem with Gustave Doré’s illustrations and Edmund C. Stedman’s commentary. Read the poem itself, not the commentary as Poe’s voice. Includes grief, despair, and supernatural ambiguity.",
+    "excerpt": "Once upon a midnight dreary, while I pondered, weak and weary, Over many a quaint and curious volume of forgotten lore,",
+    "source": "https://www.gutenberg.org/ebooks/17192",
+    "location": "“The Raven,” opening two lines; line breaks normalized",
+    "question": "How do sound and the speaker’s condition prepare us to interpret what follows? Does the opening establish a reliable observer?"
+  },
+  {
+    "id": "emerson-essays",
+    "title": "Essays",
+    "author": "Ralph Waldo Emerson",
+    "year": "Public-domain edition",
+    "minGrade": 10,
+    "course": "Cultivator",
+    "genre": "Essays",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "People & history",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Philosophy & ethics",
+      "Self & identity",
+      "Knowledge & doubt",
+      "Friendship"
+    ],
+    "description": "Essays on self-trust, friendship, and expanding understanding invite readers to test powerful claims against one another.",
+    "note": "A 1907 school edition edited by Edna H. L. Turpin, with notes distinct from Emerson’s essays. Religious allusions and historical exclusions are examined as context, not doctrine.",
+    "excerpt": "The eye is the first circle; the horizon which it forms is the second; and throughout nature this primary picture is repeated without end.",
+    "source": "https://www.gutenberg.org/ebooks/16643",
+    "location": "“Circles,” opening sentence; footnote markers omitted",
+    "question": "What does moving from eye to horizon allow Emerson to suggest about the limits of a person’s understanding?"
+  },
+  {
+    "id": "apology",
+    "title": "Apology",
+    "author": "Plato · translated by Benjamin Jowett",
+    "year": "Public-domain edition",
+    "minGrade": 10,
+    "course": "Cultivator",
+    "genre": "Philosophy",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Philosophy & ideas",
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Philosophy & ethics",
+      "Law & citizenship",
+      "Knowledge & doubt",
+      "Language & persuasion"
+    ],
+    "description": "Socrates’ defense raises questions about persuasion, public judgment, intellectual honesty, and the obligations of inquiry.",
+    "note": "A literary-philosophical representation of a defense, not a verified courtroom transcript. Includes a death sentence and arguments about divine signs; instruction remains secular.",
+    "excerpt": "How you, O Athenians, have been affected by my accusers, I cannot tell; but I know that they almost made me forget who I was—so persuasively did they speak; and yet they have hardly uttered a word of truth.",
+    "source": "https://www.gutenberg.org/ebooks/1656",
+    "location": "Opening of “Apology,” after Jowett’s introduction",
+    "question": "How does Socrates distinguish persuasion from truth while making a persuasive opening himself?"
+  },
+  {
+    "id": "meditations",
+    "title": "Meditations",
+    "author": "Marcus Aurelius · translated by Meric Casaubon",
+    "year": "Public-domain edition",
+    "minGrade": 10,
+    "course": "Cultivator",
+    "genre": "Philosophy",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Mysteries",
+      "Philosophy & ideas"
+    ],
+    "topics": [
+      "Philosophy & ethics",
+      "Self & identity",
+      "Difficult choices",
+      "Knowledge & doubt"
+    ],
+    "description": "Private reminders about conduct, judgment, and life among others turn philosophy into repeated acts of self-address.",
+    "note": "Casaubon’s older English uses unfamiliar numbering and vocabulary. This is a historical Stoic text with religious and hierarchical assumptions; evaluate its arguments rather than treating them as personal or clinical advice.",
+    "excerpt": "Of my grandfather Verus I have learned to be gentle and meek, and to refrain from all anger and passion.",
+    "source": "https://www.gutenberg.org/ebooks/2680",
+    "location": "The First Book, section I",
+    "question": "Why begin self-examination by naming what was learned from another person? How does that affect the idea of self-sufficiency?"
+  },
+  {
+    "id": "second-treatise",
+    "title": "Second Treatise of Government",
+    "author": "John Locke",
+    "year": "Public-domain edition",
+    "minGrade": 10,
+    "course": "Cultivator",
+    "genre": "Political writing",
+    "color": "lilac",
+    "motif": "type",
+    "interests": [
+      "Philosophy & ideas",
+      "Politics & society"
+    ],
+    "topics": [
+      "Philosophy & ethics",
+      "Power & authority",
+      "Liberty & rights",
+      "Law & citizenship",
+      "Empire & colonialism"
+    ],
+    "description": "A theory of freedom, property, consent, and resistance asks what can make political authority legitimate.",
+    "note": "Historical political argument, not current law. Includes theological premises, exclusionary assumptions, and claims about property that need scrutiny in relation to colonialism. Agreement is never an assessment criterion.",
+    "excerpt": "TO understand political power right, and derive it from its original, we must consider, what state all men are naturally in, and that is, a state of perfect freedom to order their actions, and dispose of their possessions and persons, as they think fit, within the bounds of the law of nature, without asking leave, or depending upon the will of any other man.",
+    "source": "https://www.gutenberg.org/ebooks/7370",
+    "location": "Chapter II, section 4",
+    "question": "How does the phrase “within the bounds” qualify “perfect freedom”? What must Locke establish for the qualification to work?"
+  },
+  {
+    "id": "federalist",
+    "title": "The Federalist Papers",
+    "author": "Alexander Hamilton, James Madison, and John Jay",
+    "year": "Public-domain edition",
+    "minGrade": 11,
+    "course": "Cultivator",
+    "genre": "Political writing",
+    "color": "sage",
+    "motif": "type",
+    "interests": [
+      "Politics & society",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Power & authority",
+      "Law & citizenship",
+      "Public opinion",
+      "Liberty & rights",
+      "Language & persuasion"
+    ],
+    "description": "Essays advocating ratification debate how institutions might manage faction, ambition, and political disagreement.",
+    "note": "The unit selects Madison’s Essays 10 and 51. These are advocacy texts from the ratification debate, not neutral descriptions or current legal guidance. Consider historical exclusions from political participation.",
+    "excerpt": "If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary.",
+    "source": "https://www.gutenberg.org/ebooks/18",
+    "location": "Federalist No. 51, the argument for controls on government",
+    "question": "What view of human motivation does the counterfactual establish? What does it leave for institutional design to solve?"
+  },
+  {
+    "id": "frivolous-fables",
+    "title": "Fables for the Frivolous",
+    "author": "Guy Wetmore Carryl",
+    "year": "Public-domain edition",
+    "minGrade": 8,
+    "course": "Cultivator",
+    "genre": "Fables",
+    "color": "peach",
+    "motif": "type",
+    "interests": [
+      "Imaginary worlds",
+      "Art & making",
+      "Satire & criticism"
+    ],
+    "topics": [
+      "Satire & irony",
+      "Poetry & wordplay",
+      "Talking animals",
+      "Language & persuasion"
+    ],
+    "description": "Elaborate verse and cheeky morals turn familiar animal fables into literary satire.",
+    "note": "Selected fables use archaic vocabulary, class caricature, predation, and jokes about violence. The title’s “frivolous” tone is part of the interpretation, not a guarantee of young-child suitability.",
+    "excerpt": "A raven sat upon a tree, And not a word he spoke, for His beak contained a piece of Brie, Or, maybe, it was Roquefort:",
+    "source": "https://www.gutenberg.org/ebooks/6438",
+    "location": "“The Sycophantic Fox and the Gullible Raven,” opening four lines",
+    "question": "How does the narrator’s fuss over the kind of cheese alter a familiar fable’s tone?"
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "heidi",
+    "pg": 1448,
+    "requestedTitle": "Heidi",
+    "sourceTitle": "Heidi",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1448/pg1448-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "railway",
+    "pg": 1874,
+    "requestedTitle": "The Railway Children",
+    "sourceTitle": "The Railway Children",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1874/pg1874-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jungle",
+    "pg": 236,
+    "requestedTitle": "The Jungle Book",
+    "sourceTitle": "The Jungle Book",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/236/pg236-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "blue-fairy",
+    "pg": 503,
+    "requestedTitle": "The Blue Fairy Book",
+    "sourceTitle": "The Blue Fairy Book",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/503/pg503-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "five-children",
+    "pg": 778,
+    "requestedTitle": "Five Children and It",
+    "sourceTitle": "Five Children and It",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/778/pg778-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "princess-goblin",
+    "pg": 708,
+    "requestedTitle": "The Princess and the Goblin",
+    "sourceTitle": "The Princess and the Goblin",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/708/pg708-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "peter-pan",
+    "pg": 16,
+    "requestedTitle": "Peter Pan",
+    "sourceTitle": "Peter Pan",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/16/pg16-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "looking-glass",
+    "pg": 12,
+    "requestedTitle": "Through the Looking-Glass",
+    "sourceTitle": "Through the Looking-Glass",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/12/pg12-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "pinocchio",
+    "pg": 500,
+    "requestedTitle": "The Adventures of Pinocchio",
+    "sourceTitle": "The Adventures of Pinocchio",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/500/pg500-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "pollyanna",
+    "pg": 1450,
+    "requestedTitle": "Pollyanna",
+    "sourceTitle": "Pollyanna",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1450/pg1450-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "rebecca",
+    "pg": 498,
+    "requestedTitle": "Rebecca of Sunnybrook Farm",
+    "sourceTitle": "Rebecca of Sunnybrook Farm",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/498/pg498-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "daddy-long-legs",
+    "pg": 157,
+    "requestedTitle": "Daddy-Long-Legs",
+    "sourceTitle": "Daddy-Long-Legs",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/157/pg157-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "little-princess",
+    "pg": 146,
+    "requestedTitle": "A Little Princess",
+    "sourceTitle": "A Little Princess",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/146/pg146-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "tom-sawyer",
+    "pg": 74,
+    "requestedTitle": "The Adventures of Tom Sawyer",
+    "sourceTitle": "The Adventures of Tom Sawyer, Complete",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/74/pg74-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "huck-finn",
+    "pg": 76,
+    "requestedTitle": "Adventures of Huckleberry Finn",
+    "sourceTitle": "Adventures of Huckleberry Finn",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/76/pg76-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "prince-pauper",
+    "pg": 1837,
+    "requestedTitle": "The Prince and the Pauper",
+    "sourceTitle": "The Prince and the Pauper",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1837/pg1837-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "around-world",
+    "pg": 103,
+    "requestedTitle": "Around the World in Eighty Days",
+    "sourceTitle": "Around the World in Eighty Days",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/103/pg103-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "journey-earth",
+    "pg": 3748,
+    "requestedTitle": "A Journey into the Interior of the Earth",
+    "sourceTitle": "A Journey into the Interior of the Earth",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/3748/pg3748-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "war-worlds",
+    "pg": 36,
+    "requestedTitle": "The War of the Worlds",
+    "sourceTitle": "The war of the worlds",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/36/pg36-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "lost-world",
+    "pg": 139,
+    "requestedTitle": "The Lost World",
+    "sourceTitle": "The Lost World",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/139/pg139-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jekyll",
+    "pg": 43,
+    "requestedTitle": "Dr. Jekyll and Mr. Hyde",
+    "sourceTitle": "The strange case of Dr. Jekyll and Mr. Hyde",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/43/pg43-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "christmas-carol",
+    "pg": 46,
+    "requestedTitle": "A Christmas Carol",
+    "sourceTitle": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/46/pg46-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "great-expectations",
+    "pg": 1400,
+    "requestedTitle": "Great Expectations",
+    "sourceTitle": "Great Expectations",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1400/pg1400-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jane-eyre",
+    "pg": 1260,
+    "requestedTitle": "Jane Eyre",
+    "sourceTitle": "Jane Eyre: An Autobiography",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1260/pg1260-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "sense",
+    "pg": 161,
+    "requestedTitle": "Sense and Sensibility",
+    "sourceTitle": "Sense and Sensibility",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/161/pg161-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "emma",
+    "pg": 158,
+    "requestedTitle": "Emma",
+    "sourceTitle": "Emma",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/158/pg158-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "persuasion",
+    "pg": 105,
+    "requestedTitle": "Persuasion",
+    "sourceTitle": "Persuasion",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/105/pg105-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dorian",
+    "pg": 174,
+    "requestedTitle": "The Picture of Dorian Gray",
+    "sourceTitle": "The Picture of Dorian Gray",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/174/pg174-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "moby-dick",
+    "pg": 2701,
+    "requestedTitle": "Moby Dick",
+    "sourceTitle": "Moby Dick; Or, The Whale",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/2701/pg2701-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "hamlet",
+    "pg": 1524,
+    "requestedTitle": "Hamlet",
+    "sourceTitle": "Hamlet",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1524/pg1524-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "macbeth",
+    "pg": 1533,
+    "requestedTitle": "Macbeth",
+    "sourceTitle": "Macbeth",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1533/pg1533-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "tempest",
+    "pg": 23042,
+    "requestedTitle": "The Tempest",
+    "sourceTitle": "The Tempest",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/23042/pg23042-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "odyssey",
+    "pg": 1727,
+    "requestedTitle": "The Odyssey",
+    "sourceTitle": "The Odyssey",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1727/pg1727-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "iliad",
+    "pg": 6130,
+    "requestedTitle": "The Iliad",
+    "sourceTitle": "The Iliad",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/6130/pg6130-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "andersen",
+    "pg": 1597,
+    "requestedTitle": "Andersen’s Fairy Tales",
+    "sourceTitle": "Andersen's Fairy Tales",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1597/pg1597-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "nonsense",
+    "pg": 13646,
+    "requestedTitle": "A Book of Nonsense",
+    "sourceTitle": "A Book of Nonsense",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/13646/pg13646-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "songs-innocence",
+    "pg": 1934,
+    "requestedTitle": "Songs of Innocence and of Experience",
+    "sourceTitle": "Songs of Innocence and of Experience",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/1934/pg1934-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "north-boston",
+    "pg": 3026,
+    "requestedTitle": "North of Boston",
+    "sourceTitle": "North of Boston",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/3026/pg3026-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "benjamin",
+    "pg": 14407,
+    "requestedTitle": "The Tale of Benjamin Bunny",
+    "sourceTitle": "The Tale of Benjamin Bunny",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "nutkin",
+    "pg": 14872,
+    "requestedTitle": "The Tale of Squirrel Nutkin",
+    "sourceTitle": "The Tale of Squirrel Nutkin",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "tom-kitten",
+    "pg": 14837,
+    "requestedTitle": "The Tale of Tom Kitten",
+    "sourceTitle": "The Tale of Tom Kitten",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jemima",
+    "pg": 14814,
+    "requestedTitle": "The Tale of Jemima Puddle-Duck",
+    "sourceTitle": "The Tale of Jemima Puddle-Duck",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/14814/pg14814-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "peter",
+    "pg": 14838,
+    "requestedTitle": "peter",
+    "sourceTitle": "The Tale of Peter Rabbit",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/14838/pg14838-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "alice",
+    "pg": 11,
+    "requestedTitle": "alice",
+    "sourceTitle": "Alice's Adventures in Wonderland",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/11/pg11-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "willows",
+    "pg": 289,
+    "requestedTitle": "willows",
+    "sourceTitle": "The Wind in the Willows",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/289/pg289-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "garden",
+    "pg": 113,
+    "requestedTitle": "garden",
+    "sourceTitle": "The Secret Garden",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/113/pg113-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "women",
+    "pg": 514,
+    "requestedTitle": "women",
+    "sourceTitle": "Little Women",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/514/pg514-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "frankenstein",
+    "pg": 84,
+    "requestedTitle": "frankenstein",
+    "sourceTitle": "Frankenstein; or, The modern Prometheus",
+    "publicDomainUSA": true,
+    "readingUrl": "https://www.gutenberg.org/cache/epub/84/pg84-images.html",
+    "httpStatus": "200",
+    "checkedOn": "2026-12-13"
+  }
+]

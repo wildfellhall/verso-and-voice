@@ -1,0 +1,800 @@
+[
+  {
+    "id": "peter",
+    "edition": "14838",
+    "source": "https://www.gutenberg.org/cache/epub/14838/pg14838-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14838/section"
+  },
+  {
+    "id": "aesop",
+    "edition": "19994",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/19994/section"
+  },
+  {
+    "id": "verses",
+    "edition": "136",
+    "source": "https://www.gutenberg.org/cache/epub/136/pg136-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/136/section"
+  },
+  {
+    "id": "benjamin",
+    "edition": "14407",
+    "source": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14407/section"
+  },
+  {
+    "id": "tom-kitten",
+    "edition": "14837",
+    "source": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14837/section"
+  },
+  {
+    "id": "tiggy",
+    "edition": "12103",
+    "source": "https://www.gutenberg.org/cache/epub/12103/pg12103-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/12103/section"
+  },
+  {
+    "id": "moppet",
+    "edition": "14848",
+    "source": "https://www.gutenberg.org/cache/epub/14848/pg14848-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14848/section"
+  },
+  {
+    "id": "velveteen",
+    "edition": "11757",
+    "source": "https://www.gutenberg.org/cache/epub/11757/pg11757-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/11757/section"
+  },
+  {
+    "id": "nonsense",
+    "edition": "13646",
+    "source": "https://www.gutenberg.org/cache/epub/13646/pg13646-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/13646/section"
+  },
+  {
+    "id": "nutkin",
+    "edition": "14872",
+    "source": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14872/section"
+  },
+  {
+    "id": "jemima",
+    "edition": "14814",
+    "source": "https://www.gutenberg.org/cache/epub/14814/pg14814-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14814/section"
+  },
+  {
+    "id": "tailor",
+    "edition": "14868",
+    "source": "https://www.gutenberg.org/cache/epub/14868/pg14868-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14868/section"
+  },
+  {
+    "id": "jeremy",
+    "edition": "15077",
+    "source": "https://www.gutenberg.org/cache/epub/15077/pg15077-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/15077/section"
+  },
+  {
+    "id": "timmy",
+    "edition": "14797",
+    "source": "https://www.gutenberg.org/cache/epub/14797/pg14797-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/14797/section"
+  },
+  {
+    "id": "alice",
+    "edition": "11",
+    "source": "https://www.gutenberg.org/cache/epub/11/pg11-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/11/section"
+  },
+  {
+    "id": "willows",
+    "edition": "289",
+    "source": "https://www.gutenberg.org/cache/epub/289/pg289-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/289/section"
+  },
+  {
+    "id": "oz",
+    "edition": "55",
+    "source": "https://www.gutenberg.org/cache/epub/55/pg55-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/55/section"
+  },
+  {
+    "id": "heidi",
+    "edition": "1448",
+    "source": "https://www.gutenberg.org/cache/epub/1448/pg1448-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1448/section"
+  },
+  {
+    "id": "betsy",
+    "edition": "5347",
+    "source": "https://www.gutenberg.org/cache/epub/5347/pg5347-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/5347/section"
+  },
+  {
+    "id": "burgess-birds",
+    "edition": "3074",
+    "source": "https://www.gutenberg.org/cache/epub/3074/pg3074-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3074/section"
+  },
+  {
+    "id": "burgess-animals",
+    "edition": "2441",
+    "source": "https://www.gutenberg.org/cache/epub/2441/pg2441-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/2441/section"
+  },
+  {
+    "id": "happy-prince",
+    "edition": "902",
+    "source": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/902/section"
+  },
+  {
+    "id": "wonder-book",
+    "edition": "32242",
+    "source": "https://www.gutenberg.org/cache/epub/32242/pg32242-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/32242/section"
+  },
+  {
+    "id": "black-beauty",
+    "edition": "271",
+    "source": "https://www.gutenberg.org/cache/epub/271/pg271-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/271/section"
+  },
+  {
+    "id": "railway",
+    "edition": "1874",
+    "source": "https://www.gutenberg.org/cache/epub/1874/pg1874-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1874/section"
+  },
+  {
+    "id": "blue-fairy",
+    "edition": "503",
+    "source": "https://www.gutenberg.org/cache/epub/503/pg503-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/503/section"
+  },
+  {
+    "id": "five-children",
+    "edition": "778",
+    "source": "https://www.gutenberg.org/cache/epub/778/pg778-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/778/section"
+  },
+  {
+    "id": "princess-goblin",
+    "edition": "708",
+    "source": "https://www.gutenberg.org/cache/epub/708/pg708-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/708/section"
+  },
+  {
+    "id": "looking-glass",
+    "edition": "12",
+    "source": "https://www.gutenberg.org/cache/epub/12/pg12-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/12/section"
+  },
+  {
+    "id": "pinocchio",
+    "edition": "500",
+    "source": "https://www.gutenberg.org/cache/epub/500/pg500-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/500/section"
+  },
+  {
+    "id": "pollyanna",
+    "edition": "1450",
+    "source": "https://www.gutenberg.org/cache/epub/1450/pg1450-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1450/section"
+  },
+  {
+    "id": "little-princess",
+    "edition": "146",
+    "source": "https://www.gutenberg.org/cache/epub/146/pg146-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/146/section"
+  },
+  {
+    "id": "andersen",
+    "edition": "1597",
+    "source": "https://www.gutenberg.org/cache/epub/1597/pg1597-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1597/section"
+  },
+  {
+    "id": "little-men",
+    "edition": "2788",
+    "source": "https://www.gutenberg.org/cache/epub/2788/pg2788-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/2788/section"
+  },
+  {
+    "id": "phoenix",
+    "edition": "836",
+    "source": "https://www.gutenberg.org/cache/epub/836/pg836-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/836/section"
+  },
+  {
+    "id": "treasure-seekers",
+    "edition": "770",
+    "source": "https://www.gutenberg.org/cache/epub/770/pg770-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/770/section"
+  },
+  {
+    "id": "enchanted-castle",
+    "edition": "3536",
+    "source": "https://www.gutenberg.org/cache/epub/3536/pg3536-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3536/section"
+  },
+  {
+    "id": "light-princess",
+    "edition": "697",
+    "source": "https://www.gutenberg.org/cache/epub/697/pg697-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/697/section"
+  },
+  {
+    "id": "garden",
+    "edition": "113",
+    "source": "https://www.gutenberg.org/cache/epub/113/pg113-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/113/section"
+  },
+  {
+    "id": "anne",
+    "edition": "45",
+    "source": "https://www.gutenberg.org/cache/epub/45/pg45-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/45/section"
+  },
+  {
+    "id": "treasure",
+    "edition": "120",
+    "source": "https://www.gutenberg.org/cache/epub/120/pg120-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/120/section"
+  },
+  {
+    "id": "jungle",
+    "edition": "236",
+    "source": "https://www.gutenberg.org/cache/epub/236/pg236-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/236/section"
+  },
+  {
+    "id": "peter-pan",
+    "edition": "16",
+    "source": "https://www.gutenberg.org/cache/epub/16/pg16-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/16/section"
+  },
+  {
+    "id": "rebecca",
+    "edition": "498",
+    "source": "https://www.gutenberg.org/cache/epub/498/pg498-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/498/section"
+  },
+  {
+    "id": "eight-cousins",
+    "edition": "38567",
+    "source": "https://www.gutenberg.org/cache/epub/38567/pg38567-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/38567/section"
+  },
+  {
+    "id": "amulet",
+    "edition": "837",
+    "source": "https://www.gutenberg.org/cache/epub/837/pg837-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/837/section"
+  },
+  {
+    "id": "north-wind",
+    "edition": "225",
+    "source": "https://www.gutenberg.org/cache/epub/225/pg225-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/225/section"
+  },
+  {
+    "id": "women",
+    "edition": "514",
+    "source": "https://www.gutenberg.org/cache/epub/514/pg514-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/514/section"
+  },
+  {
+    "id": "dickinson",
+    "edition": "2678",
+    "source": "https://www.gutenberg.org/cache/epub/2678/pg2678-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/2678/section"
+  },
+  {
+    "id": "prince-pauper",
+    "edition": "1837",
+    "source": "https://www.gutenberg.org/cache/epub/1837/pg1837-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1837/section"
+  },
+  {
+    "id": "around-world",
+    "edition": "103",
+    "source": "https://www.gutenberg.org/cache/epub/103/pg103-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/103/section"
+  },
+  {
+    "id": "journey-earth",
+    "edition": "3748",
+    "source": "https://www.gutenberg.org/cache/epub/3748/pg3748-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3748/section"
+  },
+  {
+    "id": "christmas-carol",
+    "edition": "46",
+    "source": "https://www.gutenberg.org/cache/epub/46/pg46-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/46/section"
+  },
+  {
+    "id": "kidnapped",
+    "edition": "421",
+    "source": "https://www.gutenberg.org/cache/epub/421/pg421-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/421/section"
+  },
+  {
+    "id": "holmes",
+    "edition": "1661",
+    "source": "https://www.gutenberg.org/cache/epub/1661/pg1661-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1661/section"
+  },
+  {
+    "id": "time-machine",
+    "edition": "35",
+    "source": "https://www.gutenberg.org/cache/epub/35/pg35-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/35/section"
+  },
+  {
+    "id": "daddy-long-legs",
+    "edition": "157",
+    "source": "https://www.gutenberg.org/cache/epub/157/pg157-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/157/section"
+  },
+  {
+    "id": "tom-sawyer",
+    "edition": "74",
+    "source": "https://www.gutenberg.org/cache/epub/74/pg74-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/74/section"
+  },
+  {
+    "id": "crusoe",
+    "edition": "521",
+    "source": "https://www.gutenberg.org/cache/epub/521/pg521-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/521/section"
+  },
+  {
+    "id": "call-wild",
+    "edition": "215",
+    "source": "https://www.gutenberg.org/cache/epub/215/pg215-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/215/section"
+  },
+  {
+    "id": "white-fang",
+    "edition": "910",
+    "source": "https://www.gutenberg.org/cache/epub/910/pg910-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/910/section"
+  },
+  {
+    "id": "midsummer",
+    "edition": "1514",
+    "source": "https://www.gutenberg.org/cache/epub/1514/pg1514-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1514/section"
+  },
+  {
+    "id": "pride",
+    "edition": "1342",
+    "source": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1342/section"
+  },
+  {
+    "id": "war-worlds",
+    "edition": "36",
+    "source": "https://www.gutenberg.org/cache/epub/36/pg36-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/36/section"
+  },
+  {
+    "id": "lost-world",
+    "edition": "139",
+    "source": "https://www.gutenberg.org/cache/epub/139/pg139-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/139/section"
+  },
+  {
+    "id": "tempest",
+    "edition": "23042",
+    "source": "https://www.gutenberg.org/cache/epub/23042/pg23042-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/23042/section"
+  },
+  {
+    "id": "odyssey",
+    "edition": "1727",
+    "source": "https://www.gutenberg.org/cache/epub/1727/pg1727-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1727/section"
+  },
+  {
+    "id": "songs-innocence",
+    "edition": "1934",
+    "source": "https://www.gutenberg.org/cache/epub/1934/pg1934-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1934/section"
+  },
+  {
+    "id": "north-boston",
+    "edition": "3026",
+    "source": "https://www.gutenberg.org/cache/epub/3026/pg3026-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3026/section"
+  },
+  {
+    "id": "gulliver",
+    "edition": "829",
+    "source": "https://www.gutenberg.org/cache/epub/829/pg829-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/829/section"
+  },
+  {
+    "id": "oliver",
+    "edition": "730",
+    "source": "https://www.gutenberg.org/cache/epub/730/pg730-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/730/section"
+  },
+  {
+    "id": "northanger",
+    "edition": "121",
+    "source": "https://www.gutenberg.org/cache/epub/121/pg121-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/121/section"
+  },
+  {
+    "id": "silas",
+    "edition": "550",
+    "source": "https://www.gutenberg.org/cache/epub/550/pg550-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/550/section"
+  },
+  {
+    "id": "much-ado",
+    "edition": "1519",
+    "source": "https://www.gutenberg.org/cache/epub/1519/pg1519-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1519/section"
+  },
+  {
+    "id": "twelfth",
+    "edition": "1526",
+    "source": "https://www.gutenberg.org/cache/epub/1526/pg1526-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1526/section"
+  },
+  {
+    "id": "julius",
+    "edition": "1522",
+    "source": "https://www.gutenberg.org/cache/epub/1522/pg1522-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1522/section"
+  },
+  {
+    "id": "flatland",
+    "edition": "201",
+    "source": "https://www.gutenberg.org/cache/epub/201/pg201-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/201/section"
+  },
+  {
+    "id": "frankenstein",
+    "edition": "84",
+    "source": "https://www.gutenberg.org/cache/epub/84/pg84-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/84/section"
+  },
+  {
+    "id": "earnest",
+    "edition": "844",
+    "source": "https://www.gutenberg.org/cache/epub/844/pg844-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/844/section"
+  },
+  {
+    "id": "douglass",
+    "edition": "23",
+    "source": "https://www.gutenberg.org/cache/epub/23/pg23-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/23/section"
+  },
+  {
+    "id": "huck-finn",
+    "edition": "76",
+    "source": "https://www.gutenberg.org/cache/epub/76/pg76-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/76/section"
+  },
+  {
+    "id": "jekyll",
+    "edition": "43",
+    "source": "https://www.gutenberg.org/cache/epub/43/pg43-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/43/section"
+  },
+  {
+    "id": "great-expectations",
+    "edition": "1400",
+    "source": "https://www.gutenberg.org/cache/epub/1400/pg1400-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1400/section"
+  },
+  {
+    "id": "jane-eyre",
+    "edition": "1260",
+    "source": "https://www.gutenberg.org/cache/epub/1260/pg1260-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1260/section"
+  },
+  {
+    "id": "sense",
+    "edition": "161",
+    "source": "https://www.gutenberg.org/cache/epub/161/pg161-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/161/section"
+  },
+  {
+    "id": "emma",
+    "edition": "158",
+    "source": "https://www.gutenberg.org/cache/epub/158/pg158-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/158/section"
+  },
+  {
+    "id": "persuasion",
+    "edition": "105",
+    "source": "https://www.gutenberg.org/cache/epub/105/pg105-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/105/section"
+  },
+  {
+    "id": "macbeth",
+    "edition": "1533",
+    "source": "https://www.gutenberg.org/cache/epub/1533/pg1533-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1533/section"
+  },
+  {
+    "id": "iliad",
+    "edition": "6130",
+    "source": "https://www.gutenberg.org/cache/epub/6130/pg6130-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/6130/section"
+  },
+  {
+    "id": "two-cities",
+    "edition": "98",
+    "source": "https://www.gutenberg.org/cache/epub/98/pg98-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/98/section"
+  },
+  {
+    "id": "copperfield",
+    "edition": "766",
+    "source": "https://www.gutenberg.org/cache/epub/766/pg766-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/766/section"
+  },
+  {
+    "id": "sonnets",
+    "edition": "1041",
+    "source": "https://www.gutenberg.org/cache/epub/1041/pg1041-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1041/section"
+  },
+  {
+    "id": "walden",
+    "edition": "205",
+    "source": "https://www.gutenberg.org/cache/epub/205/pg205-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/205/section"
+  },
+  {
+    "id": "udolpho",
+    "edition": "3268",
+    "source": "https://www.gutenberg.org/cache/epub/3268/pg3268-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3268/section"
+  },
+  {
+    "id": "connecticut-yankee",
+    "edition": "86",
+    "source": "https://www.gutenberg.org/cache/epub/86/pg86-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/86/section"
+  },
+  {
+    "id": "common-sense",
+    "edition": "147",
+    "source": "https://www.gutenberg.org/cache/epub/147/pg147-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/147/section"
+  },
+  {
+    "id": "dorian",
+    "edition": "174",
+    "source": "https://www.gutenberg.org/cache/epub/174/pg174-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/174/section"
+  },
+  {
+    "id": "moby-dick",
+    "edition": "2701",
+    "source": "https://www.gutenberg.org/cache/epub/2701/pg2701-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/2701/section"
+  },
+  {
+    "id": "hamlet",
+    "edition": "1524",
+    "source": "https://www.gutenberg.org/cache/epub/1524/pg1524-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1524/section"
+  },
+  {
+    "id": "scarlet",
+    "edition": "33",
+    "source": "https://www.gutenberg.org/cache/epub/33/pg33-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/33/section"
+  },
+  {
+    "id": "wuthering",
+    "edition": "768",
+    "source": "https://www.gutenberg.org/cache/epub/768/pg768-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/768/section"
+  },
+  {
+    "id": "innocence",
+    "edition": "541",
+    "source": "https://www.gutenberg.org/cache/epub/541/pg541-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/541/section"
+  },
+  {
+    "id": "shropshire",
+    "edition": "5720",
+    "source": "https://www.gutenberg.org/cache/epub/5720/pg5720-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/5720/section"
+  },
+  {
+    "id": "civil-disobedience",
+    "edition": "71",
+    "source": "https://www.gutenberg.org/cache/epub/71/pg71-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/71/section"
+  },
+  {
+    "id": "erewhon",
+    "edition": "1906",
+    "source": "https://www.gutenberg.org/cache/epub/1906/pg1906-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1906/section"
+  },
+  {
+    "id": "the-prince",
+    "edition": "1232",
+    "source": "https://www.gutenberg.org/cache/epub/1232/pg1232-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1232/section"
+  },
+  {
+    "id": "on-liberty",
+    "edition": "34901",
+    "source": "https://www.gutenberg.org/cache/epub/34901/pg34901-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/34901/section"
+  },
+  {
+    "id": "vindication",
+    "edition": "3420",
+    "source": "https://www.gutenberg.org/cache/epub/3420/pg3420-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3420/section"
+  },
+  {
+    "id": "souls-black-folk",
+    "edition": "408",
+    "source": "https://www.gutenberg.org/cache/epub/408/pg408-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/408/section"
+  },
+  {
+    "id": "candide",
+    "edition": "19942",
+    "source": "https://www.gutenberg.org/cache/epub/19942/pg19942-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/19942/section"
+  },
+  {
+    "id": "modest-proposal",
+    "edition": "1080",
+    "source": "https://www.gutenberg.org/cache/epub/1080/pg1080-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1080/section"
+  },
+  {
+    "id": "republic",
+    "edition": "1497",
+    "source": "https://www.gutenberg.org/cache/epub/1497/pg1497-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/1497/section"
+  },
+  {
+    "id": "social-contract",
+    "edition": "46333",
+    "source": "https://www.gutenberg.org/cache/epub/46333/pg46333-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/46333/section"
+  },
+  {
+    "id": "leviathan",
+    "edition": "3207",
+    "source": "https://www.gutenberg.org/cache/epub/3207/pg3207-images.html",
+    "delivery": "on-demand, memory only",
+    "api": "/api/gutenberg/books/3207/section"
+  }
+]

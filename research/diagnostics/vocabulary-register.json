@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "sprout",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/sprout",
+    "definition": "To begin growing and put out a new shoot.",
+    "wordStudy": "Sprout is a base word. Sprouts, sprouted, and sprouting belong to its word family.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "shelter",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/shelter",
+    "definition": "A place or protection that keeps someone safe from weather or danger.",
+    "wordStudy": "Shelter is a base word here. It can also be a verb: the bushes shelter the rabbits.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "observe",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/observe",
+    "definition": "To notice or watch carefully.",
+    "wordStudy": "Observe, observer, observant, and observation form a related word family. Compare how their jobs in a sentence differ.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "predict",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/predict",
+    "definition": "To say what you think will happen before it happens.",
+    "wordStudy": "Historically, pre- means before and dict comes from a Latin word for saying: saying beforehand.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "transform",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/transform",
+    "definition": "To change the form, appearance, or character of something substantially.",
+    "wordStudy": "Trans- can suggest across or change; form concerns shape. The present meaning is broader than a literal change of shape.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "perspective",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/perspective",
+    "definition": "A way of seeing or considering something, shaped by a position or experience.",
+    "wordStudy": "Its Latin history involves looking through or seeing clearly; spect is associated with looking. Inspect and spectator are related.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "benevolent",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/benevolent",
+    "definition": "Disposed to goodwill or kindness toward others.",
+    "wordStudy": "From Latin elements associated with wishing well: bene, well, and a form of velle, to wish.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "synthesis",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/synthesis",
+    "definition": "The bringing together of parts or ideas into a connected whole.",
+    "wordStudy": "Greek elements associated with together and putting: a putting together. Synthesize is the related verb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "gather",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/gather",
+    "definition": "Bring things together.",
+    "wordStudy": "Gather, gathered, and gathering share the base gather.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "wander",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/wander",
+    "definition": "Move about without a fixed route.",
+    "wordStudy": "Wanderer names someone who wanders; do not confuse wander with wonder.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "sturdy",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/sturdy",
+    "definition": "Strongly built and unlikely to give way.",
+    "wordStudy": "Sturdier compares two things; sturdiness names the quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "gentle",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/gentle",
+    "definition": "Soft and careful, without roughness.",
+    "wordStudy": "Gently tells how an action happens; gentleness names a quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "patient",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/patient",
+    "definition": "Able to wait calmly.",
+    "wordStudy": "Patient describes a person; patience names the quality. Patient can also name someone receiving care.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "curious",
+    "band": 0,
+    "source": "https://www.merriam-webster.com/dictionary/curious",
+    "definition": "Eager to find out about something.",
+    "wordStudy": "Curiosity names the desire to learn. Curious can also mean strange in another context.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "fragile",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/fragile",
+    "definition": "Easy to damage or break.",
+    "wordStudy": "Fragility names the quality; compare a fragile object and a fragile agreement.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "reluctant",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/reluctant",
+    "definition": "Hesitant or unwilling.",
+    "wordStudy": "Reluctance is the noun; reluctantly describes an action done with hesitation.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "generous",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/generous",
+    "definition": "Willing to give freely.",
+    "wordStudy": "Generosity names the quality; generously describes how someone gives.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "contrast",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/contrast",
+    "definition": "Compare them with attention to differences.",
+    "wordStudy": "Contrast can be a noun or verb; contrasting describes things that differ noticeably.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "consequence",
+    "band": 1,
+    "source": "https://www.merriam-webster.com/dictionary/consequence",
+    "definition": "A result of something that happened.",
+    "wordStudy": "Consequences is the plural. In another sense, a matter of consequence is important.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "infer",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/infer",
+    "definition": "Draw a conclusion from evidence.",
+    "wordStudy": "Inference is the related noun. A reader infers; a text may imply.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "imply",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/imply",
+    "definition": "Suggest something without stating it directly.",
+    "wordStudy": "Implication is a related noun. Distinguish what a speaker implies from what a listener infers.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "ambiguous",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/ambiguous",
+    "definition": "Open to more than one interpretation.",
+    "wordStudy": "Ambiguity names the condition; ambiguously describes how something is expressed.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "credible",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/credible",
+    "definition": "Giving reasonable grounds for belief.",
+    "wordStudy": "Credibility is the noun. Credulous instead describes someone too ready to believe.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "qualify",
+    "band": 2,
+    "source": "https://www.merriam-webster.com/dictionary/qualify",
+    "definition": "Add limits or conditions to a claim.",
+    "wordStudy": "Qualification can name a limiting condition or an achievement; context determines the sense.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "laconic",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/laconic",
+    "definition": "Using very few words.",
+    "wordStudy": "Laconically is the adverb; laconic describes brevity rather than silence.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "equivocal",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/equivocal",
+    "definition": "Leaving its position uncertain or open to different readings.",
+    "wordStudy": "Equivocally is the adverb. Compare equivocal with unequivocal, which removes the uncertainty.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "trenchant",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/trenchant",
+    "definition": "Sharply perceptive and forcefully expressed.",
+    "wordStudy": "Trenchantly describes the manner; trenchancy names the quality of incisive expression.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "obfuscate",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/obfuscate",
+    "definition": "Make something harder to understand.",
+    "wordStudy": "Obfuscation is the noun; obfuscating is a verb form.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "prevaricate",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/prevaricate",
+    "definition": "Avoid the truth through evasive speech.",
+    "wordStudy": "Prevarication names the evasive behavior; prevaricator names someone who does it.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "recalcitrant",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/recalcitrant",
+    "definition": "Stubbornly unwilling to cooperate.",
+    "wordStudy": "Recalcitrance names the quality; recalcitrant can also describe something difficult to manage.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "assiduous",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/assiduous",
+    "definition": "Marked by sustained care and effort.",
+    "wordStudy": "Assiduously is the adverb; assiduousness names the quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "punctilious",
+    "band": 3,
+    "source": "https://www.merriam-webster.com/dictionary/punctilious",
+    "definition": "Exacting about the details of convention or conduct.",
+    "wordStudy": "Punctiliously is the adverb. Punctilious is not merely a longer word for punctual.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "recondite",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/recondite",
+    "definition": "Obscure and difficult to understand without specialized knowledge.",
+    "wordStudy": "Reconditely is the adverb; the word concerns obscurity, not a second attempt at something.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "obdurate",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/obdurate",
+    "definition": "Resistant to persuasion or appeals to feeling.",
+    "wordStudy": "Obdurately is the adverb; obduracy names the quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "inchoate",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/inchoate",
+    "definition": "Only beginning to take shape.",
+    "wordStudy": "Inchoately is the adverb. Treat the whole word as a unit rather than reading in- as a simple negative.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "perspicacious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/perspicacious",
+    "definition": "Quick to discern what is not immediately obvious.",
+    "wordStudy": "Perspicacity names keen discernment; perspicaciously is the adverb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "perfidious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/perfidious",
+    "definition": "Treacherously betraying trust.",
+    "wordStudy": "Perfidy names betrayal of trust; perfidiously is the adverb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "enervate",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/enervate",
+    "definition": "Drain strength or vigor.",
+    "wordStudy": "Enervation is the noun. The resemblance to energy is misleading: enervate means weaken.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "magnanimous",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/magnanimous",
+    "definition": "Generous and free from petty resentment.",
+    "wordStudy": "Magnanimity is the noun; magnanimously is the adverb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "sesquipedalian",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/sesquipedalian",
+    "definition": "Characterized by conspicuously long words.",
+    "wordStudy": "Sesquipedalian can describe long words themselves or a style that uses them.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "contumacious",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/contumacious",
+    "definition": "Stubbornly defiant of authority.",
+    "wordStudy": "Contumacy is the related noun; contumacious often appears in legal contexts.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "ineluctable",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/ineluctable",
+    "definition": "Impossible to escape or avoid.",
+    "wordStudy": "Ineluctably is the adverb. Its history includes a negative prefix and the idea of struggling free.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "palimpsest",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/palimpsest",
+    "definition": "A writing surface reused after earlier writing was erased.",
+    "wordStudy": "Its Greek history involves scraping again. The word also describes visible layers of earlier experience.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "aporia",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/aporia",
+    "definition": "A state of doubt or a logical impasse.",
+    "wordStudy": "Aporias is a plural form. The Greek history combines lack with a way or passage.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "susurrus",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/susurrus",
+    "definition": "A low whispering or rustling sound.",
+    "wordStudy": "Susurrus is a noun; compare murmur as a near-synonym rather than a shared root.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "prolepsis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/prolepsis",
+    "definition": "Anticipation of a future event as though already present or accomplished.",
+    "wordStudy": "Proleptic is the adjective; this entry uses the narrative sense rather than other specialized senses.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "liminal",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/liminal",
+    "definition": "Occupying a threshold or transitional state.",
+    "wordStudy": "Liminality names the condition; liminal often concerns an in-between state.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "apophasis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/apophasis",
+    "definition": "Introducing a topic while claiming to leave it unmentioned.",
+    "wordStudy": "Apophatic is a related adjective. This entry selects the rhetorical sense, not its theological use.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "anfractuous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/anfractuous",
+    "definition": "Full of winding and intricate turns.",
+    "wordStudy": "Its Latin history concerns a winding course; the related form anfractuosity names that quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "fuliginous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/fuliginous",
+    "definition": "Sooty or dark and murky.",
+    "wordStudy": "Fuliginously is the adverb; fuliginous can describe literal soot or figurative obscurity.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "tergiversation",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/tergiversation",
+    "definition": "Evasion of a clear answer or position.",
+    "wordStudy": "Tergiversate is the verb. Another sense concerns abandoning a cause; this context selects evasion.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "apotropaic",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/apotropaic",
+    "definition": "Intended to ward off evil or harm.",
+    "wordStudy": "Apotropaically is the adverb. The word describes an intended protective function, not proof that it works.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "catachresis",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/catachresis",
+    "definition": "A forced or paradoxical use of figurative language.",
+    "wordStudy": "Catachreses is the plural. The word can also name a mistaken word choice; this entry uses the figurative sense.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "anacoluthon",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/anacoluthon",
+    "definition": "A break from one unfinished grammatical construction into another.",
+    "wordStudy": "Anacolutha and anacoluthons are plural forms; anacoluthic is the adjective.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "quiddity",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/quiddity",
+    "definition": "The essential nature that makes something what it is.",
+    "wordStudy": "Quiddities is the plural. The word can also mean a quibble; this context selects essence.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "rebarbative",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/rebarbative",
+    "definition": "Repellent or irritating in manner.",
+    "wordStudy": "Rebarbatively is the adverb. Its history traces to beard, but its present meaning concerns repellent qualities.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial difficulty, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "ineffable",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/ineffable",
+    "definition": "Beyond what words can adequately express.",
+    "wordStudy": "Latin in- means not; effabilis concerns what can be spoken. Ineffability names the quality.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "inexorable",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/inexorable",
+    "definition": "Impossible to stop or persuade to change.",
+    "wordStudy": "In- negates Latin exorabilis, meaning open to persuasion. Relentless is a useful comparison.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "pellucid",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/pellucid",
+    "definition": "Clear and easy to understand.",
+    "wordStudy": "Latin per, through, and lucidus, clear, connect pellucid with lucid and elucidate.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "perfunctory",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/perfunctory",
+    "definition": "Done as a routine with little attention or interest.",
+    "wordStudy": "Latin per, through, and fungi, perform, suggest getting through a task. Perfunctorily is the adverb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "fastidious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/fastidious",
+    "definition": "Extremely careful and particular about details.",
+    "wordStudy": "Fastidiousness names this exacting quality. Meticulous overlaps; fastidious can also suggest being hard to please.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "meretricious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/meretricious",
+    "definition": "Showily attractive but lacking real worth.",
+    "wordStudy": "Do not confuse meretricious with meritorious, meaning deserving praise. Here the word criticizes surface appeal.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "mendacious",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/mendacious",
+    "definition": "Dishonest or misleading.",
+    "wordStudy": "Mendacity is the related noun. Compare a deliberate falsehood with an honest mistake.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "vicissitude",
+    "band": 4,
+    "source": "https://www.merriam-webster.com/dictionary/vicissitude",
+    "definition": "A change of fortune or circumstance.",
+    "wordStudy": "Latin vicis concerns change or alternation. The plural vicissitudes often describes life's changing fortunes.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "synecdoche",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/synecdoche",
+    "definition": "Using a part to name a whole, or a whole to name a part.",
+    "wordStudy": "Part and whole are the key association. Compare metonymy, which can use other kinds of association.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "metonymy",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/metonymy",
+    "definition": "Naming something through a closely associated thing.",
+    "wordStudy": "Association supplies the substitution. Unlike a metaphor, the link need not be resemblance.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "chiasmus",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/chiasmus",
+    "definition": "Reversing the order of corresponding elements in parallel phrases.",
+    "wordStudy": "The Greek source concerns marking with chi, the X-shaped letter. Think of the crossed pattern A–B / B–A.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "zeugma",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/zeugma",
+    "definition": "Making one word govern others in different senses.",
+    "wordStudy": "The Greek source means joining. Notice the single governing word and the different meanings it carries.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "litotes",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/litotes",
+    "definition": "Understatement that affirms something by denying its opposite.",
+    "wordStudy": "The Greek source relates to simplicity. Litotes is a particular form of understatement, not every mild description.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "anaphora",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/anaphora",
+    "definition": "Repeating an expression at the beginnings of successive units.",
+    "wordStudy": "In rhetoric, compare anaphora at beginnings with epistrophe at endings. The word also has a separate grammatical use.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "epistrophe",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/epistrophe",
+    "definition": "Repeating an expression at the ends of successive units.",
+    "wordStudy": "Greek epistrophe concerns turning about. Compare the placement of repeated words with anaphora.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "asyndeton",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/asyndeton",
+    "definition": "Leaving out conjunctions that would ordinarily join items or clauses.",
+    "wordStudy": "Greek a- negates syndetos, connected. Compare polysyndeton, which multiplies conjunctions.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "polysyndeton",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/polysyndeton",
+    "definition": "Repeating conjunctions in close succession.",
+    "wordStudy": "Poly- means many; the remaining element concerns connection. Compare asyndeton.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "aposiopesis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/aposiopesis",
+    "definition": "Breaking off a thought before it is completed.",
+    "wordStudy": "The Greek source concerns falling silent. An interruption can leave anger, fear, or hesitation for the reader to infer.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "ekphrasis",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/ekphrasis",
+    "definition": "Literary description of or commentary on visual art.",
+    "wordStudy": "Greek ex, out, and phrazein, explain or point out, underlie the term. The artwork and the verbal response are distinct.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "prosopopoeia",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/prosopopoeia",
+    "definition": "Giving speech or action to an imagined or absent speaker.",
+    "wordStudy": "Greek prosopon concerns a face, role, or person; the second element concerns making. Personification is a related use.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "circumlocution",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/circumlocution",
+    "definition": "A roundabout, unnecessarily wordy way of expressing something.",
+    "wordStudy": "Latin circum, around, and locutio, speech, suggest talking around a point.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "persiflage",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/persiflage",
+    "definition": "Light, playful banter.",
+    "wordStudy": "French persifler means to banter; its history connects with siffler, to whistle or hiss.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "encomium",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/encomium",
+    "definition": "An expression of warm, enthusiastic praise.",
+    "wordStudy": "The Greek source concerns celebration. Compare praise with flattery: an encomium need not be insincere.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "jeremiad",
+    "band": 5,
+    "source": "https://www.merriam-webster.com/dictionary/jeremiad",
+    "definition": "An extended lament or complaint.",
+    "wordStudy": "The name comes through French from Jeremiah. This is literary history; the word now describes secular complaints too.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "absquatulate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/absquatulate",
+    "definition": "Leave abruptly or run away.",
+    "wordStudy": "A playful slang formation combining ab-, squat, and -ulate; it is not an inherited classical Latin verb.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "lucubration",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/lucubration",
+    "definition": "Intensive, laborious study.",
+    "wordStudy": "Latin lucubrare means to work by lamplight, related to lux, light. The word can also name the resulting writing.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "rodomontade",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/rodomontade",
+    "definition": "Boastful, blustering talk.",
+    "wordStudy": "The word comes through French from Rodomonte, a boastful character in Italian romance.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "supererogatory",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/supererogatory",
+    "definition": "Beyond what duty or a requirement demands.",
+    "wordStudy": "Compare required work with additional work. Supererogation is the related noun; extra effort is not automatically better.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "obnubilate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/obnubilate",
+    "definition": "Cloud or obscure understanding.",
+    "wordStudy": "Latin nubes means cloud; ob- contributes the sense of being in the way. Compare obscure and obfuscate.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "concinnity",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/concinnity",
+    "definition": "An elegant harmony among the parts of a whole.",
+    "wordStudy": "Latin concinnitas concerns skillful arrangement. In writing, test how a sentence fits the whole, not just how it sounds alone.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "farrago",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/farrago",
+    "definition": "A confused mixture of different things.",
+    "wordStudy": "Latin farrago meant mixed fodder and then a mixture. It shares a historical grain root with farina.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "peregrination",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/peregrination",
+    "definition": "A journey or period of traveling.",
+    "wordStudy": "Peregrinate is the related verb. Use journey when it is clearer; the longer word can lend a deliberately formal tone.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "lachrymose",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/lachrymose",
+    "definition": "Tearful or tending to provoke tears.",
+    "wordStudy": "Latin lacrima means tear. Lachrymal and lacrimal are related forms used for tears and tear-producing structures.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "brummagem",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/brummagem",
+    "definition": "Shoddy, showy, or falsely presented as genuine.",
+    "wordStudy": "The word developed from an older form of Birmingham's name and historical associations with imitation goods.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "execrable",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/execrable",
+    "definition": "Extremely bad or deserving strong condemnation.",
+    "wordStudy": "Latin exsecrari concerns cursing. Execrable is a forceful judgment, not a neutral synonym for imperfect.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "coruscate",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/coruscate",
+    "definition": "Sparkle or flash with bright light.",
+    "wordStudy": "Latin coruscare means to flash. The verb can also describe brilliant wit or style.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "tenebrous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/tenebrous",
+    "definition": "Dark, shadowy, or murky.",
+    "wordStudy": "Latin tenebrae means darkness. The adjective can also describe something obscure in meaning.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "numinous",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/numinous",
+    "definition": "Suggesting mysterious spiritual or sacred significance.",
+    "wordStudy": "Latin numen can mean divine will or presence. Here the term describes the text's atmosphere, not a claim about belief.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "sibilant",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/sibilant",
+    "definition": "Containing a hissing sound like s or sh.",
+    "wordStudy": "Sibilance names the sound quality. Related Latin sibilare concerns whistling or hissing.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "sybaritic",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/sybaritic",
+    "definition": "Devoted to luxury and pleasurable ease.",
+    "wordStudy": "The word refers historically to Sybaris, an ancient city associated with luxurious living. Sybarite names a person.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "anodyne",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/anodyne",
+    "definition": "Unlikely to offend or provoke disagreement.",
+    "wordStudy": "Greek an- negates odyne, pain. The figurative use here concerns a soothing or bland statement, not medicine.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "antediluvian",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/antediluvian",
+    "definition": "Extremely old-fashioned or outmoded.",
+    "wordStudy": "Latin ante means before; diluvium means flood. The original biblical reference developed a figurative sense of great age.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "hebetude",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/hebetude",
+    "definition": "Mental sluggishness or dullness.",
+    "wordStudy": "Latin hebetudo concerns dullness. Use the word for a state described in context, not as a label for someone's ability.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "quidnunc",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/quidnunc",
+    "definition": "Someone persistently curious about news and gossip.",
+    "wordStudy": "Latin quid nunc means what now? The questioning phrase helps explain the word's gossip-seeking sense.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "logomachy",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/logomachy",
+    "definition": "A dispute chiefly over words or terminology.",
+    "wordStudy": "Greek logos concerns word or speech; machesthai means to fight. Ask whether the dispute changes the underlying idea.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "bathos",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/bathos",
+    "definition": "A descent from elevated language or subject matter to the commonplace.",
+    "wordStudy": "Compare pathos, which concerns an appeal to feeling. Bathos can be deliberate comedy or an unintended collapse of tone.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "epigone",
+    "band": 6,
+    "source": "https://www.merriam-webster.com/dictionary/epigone",
+    "definition": "An imitator or follower, especially an inferior one.",
+    "wordStudy": "Through German and Latin, the word traces to Greek for someone born after. Its critical use often implies unoriginal imitation.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  },
+  {
+    "id": "floccinaucinihilipilification",
+    "band": 6,
+    "source": "https://dictionary.cambridge.org/dictionary/english/floccinaucinihilipilification?topic=terminology-and-vocabulary",
+    "definition": "Treating or judging something as wholly worthless.",
+    "wordStudy": "A famously long, uncommon word, often used playfully. Compare it with the clearer phrase dismissing something as worthless.",
+    "context": "Original instructional sentence; not a literary quotation",
+    "review": "Dictionary sense inspected; editorial challenge, not measured frequency",
+    "reviewDate": "2026-12-13"
+  }
+]

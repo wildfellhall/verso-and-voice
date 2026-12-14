@@ -1,0 +1,2 @@
+# Keep archived Gutenberg sources byte-for-byte, including original line endings.
+research/gutenberg/*.txt -text -diff

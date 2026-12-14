@@ -1,0 +1,1861 @@
+import VocabularyCheck from "./VocabularyCheck";
+import { vocabularyStartingWords } from "./vocabulary-placement";
+import { vocabularyBands } from "./vocabulary-data";
+import { useEffect, useRef, useState } from "react";
+import { Button, Progress, Heading, Source, Empty } from "./ui";
+import { Arrow, CourseGlyph, Mark, TinyIcon } from "./art";
+import Landing from "./Landing";
+import { reading as landingReading } from "./landing-study";
+import Library from "./Library";
+import {
+  OnlineLibrary,
+  OnlineReading,
+  onlineReadingBook,
+} from "./OnlineLibrary";
+import Navigation from "./Navigation";
+import { parseRoute, routeHref, type Route } from "./routes";
+import Dashboard from "./Dashboard";
+import InterestPicker from "./InterestPicker";
+import { Curriculum, StageWorkspace } from "./Learning";
+import { stages } from "./curriculum";
+import { Projects, ProjectWorkspace } from "./Projects";
+import {
+  projectSessions,
+  projectDate,
+  completedCount,
+  projectComplete,
+  nextPhase,
+} from "./project-plans";
+import { books, courses, formats, interests, lessons, words } from "./content";
+import { questions } from "./questions";
+import {
+  addDays,
+  award,
+  strandBand,
+  diagnosticSkills,
+  DIAGNOSTIC_LENGTH,
+  EXTENSION_LENGTH,
+  dateKey,
+  emptyState,
+  loadState,
+  nextQuestion,
+  reviewInterval,
+  suggestedCourse,
+  totalXp,
+} from "./logic";
+import type { LessonDraft, State, View, Word } from "./types";
+
+const readRoute = (): Route => {
+  const route = parseRoute(location.hash, loadState().diagnosed);
+  const canonical = routeHref(route.view, route.id, route.query);
+  if (location.hash && location.hash !== canonical)
+    history.replaceState(null, "", canonical);
+  return route;
+};
+const dateLabel = (s: string) =>
+  new Date(s + "T12:00:00").toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+const cleanDraft: LessonDraft = {
+  response: "",
+  reflection: "",
+  checks: [],
+  mode: "independent",
+};
+const gradeLabel = (n: number) => (n === 0 ? "Kindergarten" : `Grade ${n}`);
+
+function ResponseMode({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (s: string) => void;
+}) {
+  return (
+    <label className="response-mode">
+      How did you respond?
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="independent">I wrote it myself</option>
+        <option value="dictated">I spoke; a grown-up wrote my words</option>
+        <option value="supported">I wrote with some help</option>
+      </select>
+    </label>
+  );
+}
+
+export default function App() {
+  const [state, setState] = useState<State>(loadState),
+    [route, setRoute] = useState<Route>(readRoute),
+    [notice, setNotice] = useState(""),
+    [storageError, setStorageError] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const update = (fn: (s: State) => State) => setState(fn);
+  const go = (view: View, id?: string) => {
+    location.hash = routeHref(view, id);
+  };
+  const start = () =>
+    go(
+      !state.profile
+        ? "onboarding"
+        : !state.diagnosed
+          ? "diagnostic"
+          : "dashboard",
+    );
+  useEffect(() => {
+    const handle = () => {
+      if (location.hash === "#main") return;
+      setRoute(readRoute());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", handle);
+    return () => window.removeEventListener("hashchange", handle);
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem("literacy-garden-v1", JSON.stringify(state));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  }, [state]);
+  useEffect(() => {
+    document.title = `${route.view === "home" ? "Reading & writing" : route.view.charAt(0).toUpperCase() + route.view.slice(1)} · Verso & Voice`;
+    mainRef.current?.focus({ preventScroll: true });
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, [route]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 4500);
+    return () => clearTimeout(timer);
+  }, [notice]);
+  const protectedView = [
+    "diagnostic",
+    "results",
+    "lesson",
+    "vocabulary",
+    "projects",
+    "project",
+    "notebook",
+    "settings",
+  ].includes(route.view);
+  useEffect(() => {
+    if (state.diagnosticRetaking && route.view === "results") go("diagnostic");
+    else if (protectedView && !state.profile) go("onboarding");
+    else if (
+      state.profile &&
+      !state.diagnosed &&
+      [
+        "results",
+        "lesson",
+        "vocabulary",
+        "projects",
+        "project",
+        "notebook",
+      ].includes(route.view)
+    )
+      go("diagnostic");
+  }, [route.view, state.profile, state.diagnosed, state.diagnosticRetaking]);
+  const isHome = route.view === "home";
+  const xp = totalXp(state.xpEvents),
+    completed = Object.values(state.lessons).filter((d) => d.completed).length;
+  const lessonStart = (id: string) => {
+    if (!state.diagnosed) start();
+    else go("lesson", id);
+  };
+  const notify = (s: string) => setNotice(s);
+  const render = () => {
+    switch (route.view) {
+      case "home":
+        return (
+          <Landing
+            start={() => go("dashboard")}
+            returning={!!state.profile}
+            draft={state.udolphoStudy}
+            onDraftChange={(udolphoStudy) =>
+              update((s) => ({ ...s, udolphoStudy }))
+            }
+          />
+        );
+      case "onboarding":
+        return <Onboarding state={state} update={update} go={go} />;
+      case "diagnostic":
+        return (
+          state.profile && <Diagnostic state={state} update={update} go={go} />
+        );
+      case "results":
+        return (
+          state.profile && <Results state={state} update={update} go={go} />
+        );
+      case "dashboard":
+        return (
+          <Dashboard
+            state={state}
+            go={go}
+            start={start}
+            lessonStart={lessonStart}
+          />
+        );
+      case "courses":
+        return (
+          <Curriculum
+            state={state}
+            update={update}
+            go={go}
+            start={start}
+            id={route.id}
+          />
+        );
+      case "stage":
+        return (
+          <StageWorkspace
+            key={route.id}
+            state={state}
+            update={update}
+            go={go}
+            start={start}
+            id={route.id ?? "primer-foundations"}
+            notify={notify}
+          />
+        );
+      case "primer":
+        return (
+          <>
+            <div className="primer-heading sage">
+              <div>
+                <p className="eyebrow">Primer · Unit 01</p>
+                <h1>Sounds and sentences</h1>
+                <div className="inline-meta">
+                  <span>6 short sessions</span>
+                  <span>With a grown-up when helpful</span>
+                </div>
+              </div>
+              <CourseGlyph course="Primer" />
+            </div>
+            <div className="section-heading">
+              <h2>Your first sentences</h2>
+              <span>{completed} of 6 complete</span>
+            </div>
+            <Progress value={completed} max={6} label="Primer unit progress" />
+            <div className="lesson-list">
+              {lessons.map((l, i) => {
+                const done = !!state.lessons[l.id]?.completed;
+                const available =
+                  i === 0 || !!state.lessons[lessons[i - 1].id]?.completed;
+                return (
+                  <button
+                    key={l.id}
+                    className="lesson-row"
+                    onClick={() => lessonStart(l.id)}
+                    disabled={!available}
+                  >
+                    <span className={`lesson-number ${done ? "done" : ""}`}>
+                      {done ? (
+                        <TinyIcon name="check" />
+                      ) : (
+                        String(i + 1).padStart(2, "0")
+                      )}
+                    </span>
+                    <span>
+                      <strong>{l.title}</strong>
+                      <span>{l.subtitle}</span>
+                    </span>
+                    <span className="lesson-time">
+                      {done
+                        ? "Revisit"
+                        : available
+                          ? `${l.minutes} min`
+                          : "Complete the previous session"}
+                    </span>
+                    <Arrow />
+                  </button>
+                );
+              })}
+            </div>
+            <details className="support">
+              <summary>About this first unit</summary>
+              <p>
+                This introductory sequence teaches a small set of sounds,
+                supported reading, and original composition. It does not cover
+                the full early-reading curriculum. Continue practicing familiar
+                sound patterns and read richer stories aloud together.
+              </p>
+              <Source href="https://ies.ed.gov/ncee/WWC/PracticeGuide/21">
+                Instructional foundation: IES reading practice guide
+              </Source>
+            </details>
+          </>
+        );
+      case "lesson":
+        return (
+          <LessonView
+            key={route.id}
+            id={route.id ?? lessons[0].id}
+            state={state}
+            update={update}
+            go={go}
+            notify={notify}
+          />
+        );
+      case "vocabulary":
+        return <Vocabulary state={state} update={update} notify={notify} />;
+      case "catalog":
+        return <OnlineLibrary state={state} update={update} />;
+      case "reading":
+        return (
+          <OnlineReading
+            key={route.id}
+            id={route.id ?? ""}
+            state={state}
+            update={update}
+          />
+        );
+      case "library":
+        return (
+          <Library
+            key={route.id ?? `browse-${route.query ?? ""}`}
+            state={state}
+            update={update}
+            go={go}
+            filter={route.id}
+            start={start}
+          />
+        );
+      case "projects":
+        return (
+          <Projects
+            key={route.id}
+            state={state}
+            go={go}
+            initialStatus={route.id}
+          />
+        );
+      case "project":
+        return (
+          <ProjectWorkspace
+            key={route.id}
+            id={route.id ?? ""}
+            state={state}
+            update={update}
+            go={go}
+            notify={notify}
+          />
+        );
+      case "notebook":
+        return <Notebook state={state} go={go} />;
+      case "settings":
+        return (
+          <Settings state={state} update={update} go={go} notify={notify} />
+        );
+    }
+  };
+  return (
+    <div
+      className={`${isHome ? "landing-shell" : "app-shell"} student-${(state.activeTrack ?? state.profile?.course ?? "Reader").toLowerCase()} view-${route.view} ${state.largeText ? "large-text" : ""}`}
+    >
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <Navigation view={route.view} />
+      {storageError && (
+        <div role="alert" className="storage-warning">
+          This browser could not save your work. Keep this tab open and export
+          your notebook from Preferences.
+        </div>
+      )}
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className={isHome ? "" : "main-content"}
+      >
+        {!isHome && route.view !== "dashboard" && (
+          <a className="workspace-return" href="#dashboard">
+            <Arrow back /> Back to dashboard
+          </a>
+        )}
+        {render()}
+      </main>
+      <footer className="footer">
+        <a href="#home">Verso &amp; Voice</a>
+        {!isHome && state.profile && (
+          <span className="save-indicator">Saved on this device</span>
+        )}
+      </footer>
+      {notice && (
+        <div className="toast" role="status">
+          <TinyIcon name="check" />
+          {notice}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Onboarding({
+  state,
+  update,
+  go,
+}: {
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  go: (v: View) => void;
+}) {
+  const [name, setName] = useState(state.profile?.name ?? ""),
+    [grade, setGrade] = useState(state.profile?.grade ?? 0),
+    [chosen, setChosen] = useState<string[]>(state.profile?.interests ?? []);
+  return (
+    <div className="narrow">
+      <Heading title="Your profile">
+        Choose your grade and interests before the reading check-in.
+      </Heading>
+      <form
+        className="panel onboarding-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          update((s) => ({
+            ...s,
+            profile: {
+              name: name.trim() || "Reader",
+              grade,
+              interests: chosen,
+            },
+          }));
+          go("diagnostic");
+        }}
+      >
+        <label>
+          What should we call you?
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="A first name or nickname"
+            maxLength={30}
+          />
+        </label>
+        <label>
+          Which grade are you in?
+          <select
+            value={grade}
+            onChange={(e) => setGrade(Number(e.target.value))}
+          >
+            {Array.from({ length: 13 }, (_, n) => (
+              <option key={n} value={n}>
+                {gradeLabel(n)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset>
+          <legend>What interests you?</legend>
+          <InterestPicker chosen={chosen} onChange={setChosen} />
+        </fieldset>
+        <div className="gentle-note">
+          <TinyIcon name="leaf" />
+          <p>
+            Next: 30 adaptive questions and a writing sample, with an optional
+            six-question challenge. Pause and return whenever you need. It’s
+            okay not to know. A grown-up can help with directions.
+          </p>
+        </div>
+        <Button type="submit">
+          Find my starting place
+          <Arrow />
+        </Button>
+        <p className="muted small">
+          Your work stays in this browser on this device.
+        </p>
+      </form>
+    </div>
+  );
+}
+
+function Diagnostic({
+  state,
+  update,
+  go,
+}: {
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  go: (v: View) => void;
+}) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const question = nextQuestion(
+      state.profile!.grade,
+      state.answers,
+      questions,
+      state.diagnosticExtension,
+    ),
+    limit =
+      DIAGNOSTIC_LENGTH + (state.diagnosticExtension ? EXTENSION_LENGTH : 0),
+    writing = state.answers.length >= limit;
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    questionHeading.current?.focus({ preventScroll: true });
+  }, [question?.id]);
+  const finish = () => {
+    update((s) => ({
+      ...s,
+      diagnosed: true,
+      diagnosticRetaking: false,
+      profile: {
+        ...s.profile!,
+        course: suggestedCourse(s.profile!.grade, s.answers),
+      },
+      xpEvents: award(s.xpEvents, "diagnostic", 20),
+    }));
+    go("results");
+  };
+  return (
+    <div className="narrow diagnostic">
+      <div className="between">
+        <p className="eyebrow">Your starting place</p>
+        <button className="plain-link" onClick={() => go("dashboard")}>
+          Save & leave
+        </button>
+      </div>
+      <Progress
+        value={state.answers.length + (state.diagnosed ? 1 : 0)}
+        max={limit + 1}
+        label="Diagnostic progress"
+      />
+      {writing ? (
+        <>
+          {!state.diagnosticExtension && (
+            <aside className="diagnostic-challenge">
+              <div>
+                <h2>Try a further challenge?</h2>
+                <p>
+                  Six more questions probe beyond your current responses. You
+                  can also continue straight to writing.
+                </p>
+              </div>
+              <Button
+                secondary
+                onClick={() =>
+                  update((s) => ({ ...s, diagnosticExtension: true }))
+                }
+              >
+                Try six harder questions
+              </Button>
+            </aside>
+          )}
+          <Heading title="Writing sample">
+            There is no single right story. Your response will be saved for you
+            to revisit.
+          </Heading>
+          <div className="panel">
+            <p className="writing-prompt">
+              {strandBand(state.profile!.grade, state.answers, "Meaning") <= 1
+                ? "Imagine a cat has found a new place to sit. Tell what happens. Write a sentence, or say it for a grown-up to write."
+                : strandBand(state.profile!.grade, state.answers, "Meaning") >=
+                    4
+                  ? "The mayor called the new reading room a gift to everyone. Its doors stood open all day, but only those who could leave work before sunset ever crossed its threshold. Interpret the tension between the mayor’s claim and the final detail. Support your reading, consider another explanation, and explain what further evidence would help you decide."
+                  : "A character discovers a locked garden. Should they try to enter? Give your view and a reason. Consider a different view, too."}
+            </p>
+            <label>
+              Your response
+              <textarea
+                rows={6}
+                value={state.sample}
+                onChange={(e) =>
+                  update((s) => ({ ...s, sample: e.target.value }))
+                }
+                placeholder="Begin with your own idea…"
+              />
+            </label>
+            <ResponseMode
+              value={state.sampleMode}
+              onChange={(sampleMode) => update((s) => ({ ...s, sampleMode }))}
+            />
+            <p className="muted small">
+              This original writing task is saved, not automatically scored.
+              Your suggested path comes from the question responses and can be
+              adjusted.
+            </p>
+            <Button disabled={!state.sample.trim()} onClick={finish}>
+              See my starting place
+              <Arrow />
+            </Button>
+          </div>
+        </>
+      ) : question ? (
+        <>
+          <div className="diagnostic-meta">
+            <span>
+              Question {state.answers.length + 1} of {limit}
+            </span>
+            <span>{question.skill}</span>
+          </div>
+          <div className="panel question-panel" key={question.id}>
+            {question.passage && <blockquote>{question.passage}</blockquote>}
+            <h1 ref={questionHeading} tabIndex={-1}>
+              {question.prompt}
+            </h1>
+            <div
+              className="answer-options"
+              role="radiogroup"
+              aria-label="Choose an answer"
+              onKeyDown={(e) => {
+                if (
+                  ![
+                    "ArrowUp",
+                    "ArrowDown",
+                    "ArrowLeft",
+                    "ArrowRight",
+                    "Home",
+                    "End",
+                  ].includes(e.key)
+                )
+                  return;
+                e.preventDefault();
+                const items = Array.from(
+                  e.currentTarget.querySelectorAll<HTMLButtonElement>(
+                    'button[role="radio"]',
+                  ),
+                );
+                const index = items.indexOf(
+                  document.activeElement as HTMLButtonElement,
+                );
+                const next =
+                  e.key === "Home"
+                    ? 0
+                    : e.key === "End"
+                      ? items.length - 1
+                      : (index +
+                          (["ArrowUp", "ArrowLeft"].includes(e.key) ? -1 : 1) +
+                          items.length) %
+                        items.length;
+                items[next].focus();
+                items[next].click();
+              }}
+            >
+              {question.options.map((a, i) => (
+                <button
+                  key={i}
+                  role="radio"
+                  tabIndex={
+                    selected === i || (selected === null && i === 0) ? 0 : -1
+                  }
+                  aria-checked={selected === i}
+                  className={selected === i ? "selected" : ""}
+                  onClick={() => setSelected(i)}
+                >
+                  <span>{String.fromCharCode(65 + i)}</span>
+                  {a}
+                  <span className="radio-dot" />
+                </button>
+              ))}
+              <button
+                role="radio"
+                tabIndex={selected === -1 ? 0 : -1}
+                aria-checked={selected === -1}
+                className={`unsure ${selected === -1 ? "selected" : ""}`}
+                onClick={() => setSelected(-1)}
+              >
+                I’m not sure yet
+                <span className="radio-dot" />
+              </button>
+            </div>
+            <div className="between">
+              <span className="muted small">Take your time.</span>
+              <Button
+                disabled={selected === null}
+                onClick={() => {
+                  if (selected === null) return;
+                  update((s) => ({
+                    ...s,
+                    answers: [
+                      ...s.answers,
+                      {
+                        questionId: question.id,
+                        selected,
+                        correct: selected === question.answer,
+                        band: question.band,
+                        skill: question.skill,
+                      },
+                    ],
+                  }));
+                  setSelected(null);
+                }}
+              >
+                Continue
+                <Arrow />
+              </Button>
+            </div>
+          </div>
+          <details className="support">
+            <summary>Helping a young learner?</summary>
+            <p>
+              Read navigation and directions aloud. Let the learner read the
+              item text and choose independently. If they cannot read an item,
+              select “I’m not sure yet.” The writing step allows dictation. This
+              check does not assess oral reading fluency or establish a
+              standardized reading level. The question passages are original
+              exercises.
+            </p>
+          </details>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+function Results({
+  state,
+  update,
+  go,
+}: {
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  go: (v: View, id?: string) => void;
+}) {
+  const course = state.profile!.course ?? "Primer";
+  return (
+    <div className="narrow">
+      <div className="result-top">
+        <CourseGlyph course={course} />
+        <p className="eyebrow">Suggested course</p>
+        <h1>Welcome to {course}.</h1>
+        <p>
+          {course === "Primer"
+            ? "We’ll begin with sounds, words, and small sentences of your own."
+            : course === "Reader"
+              ? "We’ll explore stories and turn your observations into connected ideas."
+              : "We’ll explore substantial texts through interpretation and creative work."}
+        </p>
+      </div>
+      <div className="panel">
+        <h2>What we noticed</h2>
+        <div className="skill-results">
+          {diagnosticSkills
+            .filter((skill) => state.answers.some((a) => a.skill === skill))
+            .map((skill) => {
+              const a = state.answers.filter((x) => x.skill === skill);
+              return (
+                <div key={skill}>
+                  <span>{skill}</span>
+                  <span>
+                    {a.filter((x) => x.correct).length} of {a.length} prompts
+                    answered correctly
+                  </span>
+                </div>
+              );
+            })}
+        </div>
+        <p className="muted small">
+          Questions varied in difficulty. These counts describe this check-in,
+          not mastery or a grade-equivalent score. Your writing is saved for
+          reflection.
+        </p>
+        <details className="support">
+          <summary>Review the questions and explanations</summary>
+          {state.answers.map((a) => {
+            const q = questions.find((q) => q.id === a.questionId);
+            if (!q)
+              return (
+                <p key={a.questionId}>
+                  An earlier question is retained in your saved record.
+                </p>
+              );
+            return (
+              <div className="review-answer" key={q.id}>
+                <strong>{q.prompt}</strong>
+                <p>Your answer: {q.options[a.selected] ?? "Not sure yet"}</p>
+                <p>{q.explanation}</p>
+              </div>
+            );
+          })}
+        </details>
+        <details className="support">
+          <summary>Take the expanded check-in again</summary>
+          <p>
+            Your earlier responses, writing, and course work will be kept. The
+            new check has 30 questions, an optional challenge, and writing.
+          </p>
+          <Button
+            secondary
+            onClick={() => {
+              update((s) => ({
+                ...s,
+                diagnosticHistory: [
+                  ...(s.diagnosticHistory ?? []),
+                  {
+                    answers: s.answers,
+                    sample: s.sample,
+                    sampleMode: s.sampleMode,
+                    course: s.profile?.course,
+                  },
+                ],
+                answers: [],
+                sample: "",
+                diagnosticExtension: false,
+                diagnosticRetaking: true,
+              }));
+              go("diagnostic");
+            }}
+          >
+            Start a new check-in
+          </Button>
+        </details>
+        {!!state.diagnosticHistory?.length && (
+          <details className="support">
+            <summary>Earlier check-ins</summary>
+            {state.diagnosticHistory.map((h, i) => (
+              <article key={i}>
+                <h3>
+                  Check-in {i + 1} · {h.answers.length} questions
+                </h3>
+                <p>
+                  {h.course} · {h.sampleMode}
+                </p>
+                <p className="preserve">{h.sample}</p>
+              </article>
+            ))}
+          </details>
+        )}
+        <div className="button-row">
+          <Button
+            onClick={() =>
+              state.pendingPlan
+                ? go("library", state.pendingPlan.bookId)
+                : go("dashboard")
+            }
+          >
+            {state.pendingPlan
+              ? "Return to my book plan"
+              : "Go to my dashboard"}
+            <Arrow />
+          </Button>
+          <label className="compact-label">
+            Adjust my starting course
+            <select
+              value={course}
+              onChange={(e) =>
+                update((s) => ({
+                  ...s,
+                  profile: {
+                    ...s.profile!,
+                    course: e.target.value as
+                      "Primer" | "Reader" | "Cultivator",
+                  },
+                }))
+              }
+            >
+              <option>Primer</option>
+              <option>Reader</option>
+              <option>Cultivator</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LetterTiles({ letters }: { letters: string[] }) {
+  const [built, setBuilt] = useState<string[]>([]);
+  return (
+    <div className="tile-builder">
+      <div className="tile-result" aria-live="polite">
+        {built.length ? (
+          built.join(letters.some((l) => l.length > 1) ? " " : "")
+        ) : (
+          <span>Select letters to build a word</span>
+        )}
+      </div>
+      <div className="tiles">
+        {letters.map((l, i) => (
+          <button
+            key={i}
+            onClick={() => setBuilt([...built, l])}
+            aria-label={`Add ${l}`}
+          >
+            {l}
+          </button>
+        ))}
+        <button
+          className="tile-clear"
+          onClick={() => setBuilt(built.slice(0, -1))}
+          disabled={!built.length}
+        >
+          Undo
+        </button>
+        <button
+          className="tile-clear"
+          onClick={() => setBuilt([])}
+          disabled={!built.length}
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function LessonView({
+  id,
+  state,
+  update,
+  go,
+  notify,
+}: {
+  id: string;
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  go: (v: View, id?: string) => void;
+  notify: (s: string) => void;
+}) {
+  const index = lessons.findIndex((l) => l.id === id),
+    lesson = lessons[index],
+    draft = state.lessons[id] ?? cleanDraft;
+  const [model, setModel] = useState(!!draft.completed),
+    [speechError, setSpeechError] = useState("");
+  const [lessonStep, setLessonStep] = useState(
+    draft.completed ? "review" : draft.response ? "write" : "read",
+  );
+  if (!lesson)
+    return (
+      <Empty
+        title="Let’s find your lesson."
+        action={<Button onClick={() => go("primer")}>Open Primer</Button>}
+      >
+        Choose a session from the unit.
+      </Empty>
+    );
+  if (index > 0 && !state.lessons[lessons[index - 1].id]?.completed)
+    return (
+      <Empty
+        title="Begin with the earlier sounds."
+        action={<Button onClick={() => go("primer")}>Back to the unit</Button>}
+      >
+        The sessions build on one another. Complete the previous session first.
+      </Empty>
+    );
+  const change = (patch: Partial<LessonDraft>) =>
+    update((s) => ({
+      ...s,
+      lessons: {
+        ...s.lessons,
+        [id]: { ...(s.lessons[id] ?? cleanDraft), ...patch },
+      },
+    }));
+  const complete = () => {
+    change({ completed: new Date().toISOString() });
+    update((s) => ({ ...s, xpEvents: award(s.xpEvents, "lesson-" + id, 30) }));
+    notify(
+      draft.completed
+        ? "Your revision is saved."
+        : "Session complete. 30 XP added.",
+    );
+    go("primer");
+  };
+  const listen = () => {
+    if (!("speechSynthesis" in window)) {
+      setSpeechError(
+        "Speech is unavailable in this browser. Read the passage with a grown-up.",
+      );
+      return;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(lesson.passage!);
+    u.lang = "en-US";
+    u.rate = 0.8;
+    u.onerror = () =>
+      setSpeechError("Speech could not play. You can read with a grown-up.");
+    speechSynthesis.speak(u);
+  };
+  return (
+    <div className="lesson-view focused-primer">
+      <button className="back-link" onClick={() => go("primer")}>
+        <Arrow back />
+        Primer · Your first sentences
+      </button>
+      <div className="lesson-title">
+        <Heading
+          eyebrow={`Session ${index + 1} of 6 · About ${lesson.minutes} minutes`}
+          title={lesson.title}
+        >
+          {lesson.subtitle}
+        </Heading>
+        <span className="lesson-folio" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <nav className="primer-step-tabs" aria-label="Session steps">
+        <button
+          aria-pressed={lessonStep === "read"}
+          onClick={() => setLessonStep("read")}
+        >
+          1 · Read & try
+        </button>
+        <button
+          aria-pressed={lessonStep === "write"}
+          onClick={() => setLessonStep("write")}
+        >
+          2 · Your turn
+        </button>
+        <button
+          aria-pressed={lessonStep === "review"}
+          disabled={!draft.response.trim()}
+          onClick={() => {
+            setModel(true);
+            setLessonStep("review");
+          }}
+        >
+          3 · Look back
+        </button>
+      </nav>
+      <div className="learning-columns">
+        <div className="reading-panel" hidden={lessonStep !== "read"}>
+          <p className="eyebrow">Read & try</p>
+          <p className="instruction">{lesson.instruction}</p>
+          <div className="practice-lines">
+            {lesson.practice.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+          {lesson.passage ? (
+            <>
+              <blockquote className="primer-passage">
+                {lesson.passage}
+              </blockquote>
+              <button className="plain-link" onClick={listen}>
+                <TinyIcon name="sound" />
+                Listen to the passage
+              </button>
+              {speechError && <p role="status">{speechError}</p>}
+              <Source href={lesson.source!}>
+                McGuffey’s First Eclectic Reader · Lesson II
+              </Source>
+            </>
+          ) : (
+            <LetterTiles letters={lesson.letters} />
+          )}
+          <Button onClick={() => setLessonStep("write")}>
+            Your turn
+            <Arrow />
+          </Button>
+          <details className="support">
+            <summary>For the grown-up</summary>
+            <p>{lesson.adult}</p>
+          </details>
+        </div>
+        <div className="writing-panel" hidden={lessonStep === "read"}>
+          <div hidden={lessonStep === "review"}>
+            <p className="eyebrow">Your turn</p>
+            <h2>{lesson.prompt}</h2>
+            <label className="sr-only" htmlFor="lesson-response">
+              Your response
+            </label>
+            <textarea
+              id="lesson-response"
+              value={draft.response}
+              onChange={(e) => change({ response: e.target.value })}
+              rows={6}
+              placeholder="Your words belong here…"
+            />
+            <ResponseMode
+              value={draft.mode}
+              onChange={(mode) => change({ mode })}
+            />
+            <button
+              className="plain-link model-toggle"
+              disabled={!draft.response.trim()}
+              onClick={() => {
+                setModel(true);
+                setLessonStep("review");
+              }}
+            >
+              I’ve tried it. Show a model.
+              <Arrow />
+            </button>
+          </div>
+          {model && lessonStep === "review" && (
+            <div className="model-panel">
+              <details className="my-primer-writing">
+                <summary>My words</summary>
+                <p className="preserve-lines">{draft.response}</p>
+                <button
+                  className="plain-link"
+                  onClick={() => setLessonStep("write")}
+                >
+                  Edit my words
+                  <Arrow />
+                </button>
+              </details>
+              <p className="eyebrow">One example to compare</p>
+              <p className="model-text">{lesson.model}</p>
+              <p>{lesson.compare}</p>
+              <label>
+                What did you notice or change?
+                <textarea
+                  rows={3}
+                  value={draft.reflection}
+                  onChange={(e) => change({ reflection: e.target.value })}
+                  placeholder="I noticed…"
+                />
+              </label>
+              <div className="checklist">
+                {lesson.checks.map((check) => (
+                  <label key={check}>
+                    <input
+                      type="checkbox"
+                      checked={draft.checks.includes(check)}
+                      onChange={(e) =>
+                        change({
+                          checks: e.target.checked
+                            ? [...draft.checks, check]
+                            : draft.checks.filter((c) => c !== check),
+                        })
+                      }
+                    />
+                    {check}
+                  </label>
+                ))}
+              </div>
+              <Button
+                disabled={
+                  !draft.response.trim() ||
+                  !draft.reflection.trim() ||
+                  draft.checks.length < lesson.checks.length
+                }
+                onClick={complete}
+              >
+                {draft.completed ? "Save my revision" : "Finish this session"}
+                <TinyIcon name="check" />
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+      <details className="support stretch">
+        <summary>Optional challenge</summary>
+        <p>{lesson.challenge}</p>
+      </details>
+      <p className="muted small source-note">
+        Original instructional activities informed by the IES
+        foundational-reading guide. Historical reading is attributed where used.
+        Self-reflections are saved without automatic grading.
+      </p>
+    </div>
+  );
+}
+
+function Vocabulary({
+  state,
+  update,
+  notify,
+}: {
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  notify: (s: string) => void;
+}) {
+  const [active, setActive] = useState<string | null>(null),
+    [expanded, setExpanded] = useState(false);
+  const [placing, setPlacing] = useState(
+    !!state.vocabularyPlacement && !state.vocabularyPlacement.complete,
+  );
+  const [bandFilter, setBandFilter] = useState("all");
+  const list = expanded
+    ? words.filter((w) => bandFilter === "all" || w.band === Number(bandFilter))
+    : vocabularyStartingWords(state, words);
+  if (placing && state.vocabularyPlacement)
+    return (
+      <VocabularyCheck
+        state={state}
+        update={update}
+        close={() => setPlacing(false)}
+      />
+    );
+  const due = list.filter((w) => state.words[w.id]?.due <= dateKey());
+  const ready = [...due, ...list.filter((w) => !state.words[w.id])];
+  const word = words.find((w) => w.id === active);
+  return (
+    <>
+      <Heading title="Vocabulary">
+        Practice meanings, word roots, and usage. Review words at scheduled
+        intervals.
+      </Heading>
+      {word ? (
+        <WordPractice
+          key={word.id}
+          word={word}
+          state={state}
+          update={update}
+          close={() => setActive(null)}
+          notify={notify}
+        />
+      ) : (
+        <>
+          <section className="vocabulary-placement-intro">
+            <div>
+              <p className="eyebrow">Your starting point</p>
+              <h2>
+                {state.vocabularyPlacement?.complete
+                  ? vocabularyBands[state.vocabularyPlacement.band ?? 0]
+                  : "Find your starting words"}
+              </h2>
+              <p>
+                {state.vocabularyPlacement?.complete
+                  ? "Your placement shapes this collection. Missed words and scheduled reviews stay in view."
+                  : "From familiar words to rare literary language: try adaptive context questions, then explain three words in your own way. Save and return at any time."}
+              </p>
+            </div>
+            <Button
+              onClick={() => {
+                if (!state.vocabularyPlacement)
+                  update((s) => ({
+                    ...s,
+                    vocabularyPlacement: { answers: [], writing: {} },
+                  }));
+                setPlacing(true);
+              }}
+            >
+              {state.vocabularyPlacement?.complete
+                ? "Review vocabulary placement"
+                : state.vocabularyPlacement
+                  ? "Continue vocabulary diagnostic"
+                  : "Start vocabulary diagnostic"}
+            </Button>
+          </section>
+          <section className="vocabulary-intro butter">
+            <div>
+              <p className="eyebrow">
+                {due.length ? "Ready to revisit" : "Your next discovery"}
+              </p>
+              <h2>
+                {due.length
+                  ? `${due.length} word${due.length === 1 ? " is" : "s are"} ready for you.`
+                  : ready.length
+                    ? "Learn a new word"
+                    : "Reviews are up to date"}
+              </h2>
+              <p>
+                {ready.length
+                  ? "Try recalling the meaning before looking at the explanation."
+                  : "Your next review dates are below. You can still revisit any word."}
+              </p>
+              {ready.length > 0 && (
+                <Button onClick={() => setActive(ready[0].id)}>
+                  {due.length ? "Begin a review" : "Explore a word"}
+                  <Arrow />
+                </Button>
+              )}
+            </div>
+            <CourseGlyph course="Vocabulary" />
+          </section>
+          <div className="section-heading spaced">
+            <h2>Your word collection</h2>
+            <button
+              className="plain-link"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? "Show my starting set" : "Explore more words"}
+            </button>
+          </div>
+          {expanded && (
+            <label className="word-band-filter">
+              Explore a word collection
+              <select
+                value={bandFilter}
+                onChange={(e) => setBandFilter(e.target.value)}
+              >
+                <option value="all">All {words.length} words</option>
+                {vocabularyBands.map((label, i) => (
+                  <option key={label} value={i}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="word-grid">
+            {list.map((w) => (
+              <button
+                className="word-card"
+                key={w.id}
+                onClick={() => setActive(w.id)}
+              >
+                <h3>{w.word}</h3>
+                <span>
+                  {!state.words[w.id]
+                    ? "New word"
+                    : state.words[w.id].due <= dateKey()
+                      ? "Ready to revisit"
+                      : `Review ${dateLabel(state.words[w.id].due)}`}
+                </span>
+                <Arrow />
+              </button>
+            ))}
+          </div>
+          <p className="muted small">
+            {words.length} words across seven editorial collections. Your
+            diagnostic suggests a starting set; you can explore any collection.
+            Reviews follow your recall rating and do not certify mastery.
+          </p>
+        </>
+      )}
+    </>
+  );
+}
+
+function WordPractice({
+  word,
+  state,
+  update,
+  close,
+  notify,
+}: {
+  word: Word;
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  close: () => void;
+  notify: (s: string) => void;
+}) {
+  const key = "word-draft-" + word.id;
+  const [draft, setDraft] = useState(() => {
+    try {
+      return (
+        state.wordDrafts?.[word.id] ??
+        JSON.parse(localStorage.getItem(key) ?? "null") ?? {
+          inference: "",
+          associations: "",
+          parts: "",
+          sentence: "",
+        }
+      );
+    } catch {
+      return { inference: "", associations: "", parts: "", sentence: "" };
+    }
+  });
+  const [reveal, setReveal] = useState(false);
+  const young = (state.profile?.grade ?? 0) < 3;
+  const change = (field: string, value: string) => {
+    const next = { ...draft, [field]: value };
+    setDraft(next);
+    update((s) => ({
+      ...s,
+      wordDrafts: { ...(s.wordDrafts ?? {}), [word.id]: next },
+    }));
+  };
+  const finish = (rating: "again" | "help" | "remember") => {
+    const old = state.words[word.id],
+      interval = reviewInterval(old?.interval ?? 1, rating),
+      today = dateKey();
+    update((s) => ({
+      ...s,
+      words: {
+        ...s.words,
+        [word.id]: {
+          ...draft,
+          due: addDays(today, interval),
+          interval,
+          count: (old?.count ?? 0) + 1,
+          lastReviewed: today,
+        },
+      },
+      wordDrafts: Object.fromEntries(
+        Object.entries(s.wordDrafts ?? {}).filter(([id]) => id !== word.id),
+      ),
+      xpEvents: award(s.xpEvents, `word-${word.id}-${today}`, 10),
+    }));
+    try {
+      localStorage.removeItem(key);
+    } catch {}
+    notify(
+      `Saved. Revisit ${word.word} on ${dateLabel(addDays(today, interval))}.`,
+    );
+    close();
+  };
+  return (
+    <div className="word-practice narrow">
+      <button className="back-link" onClick={close}>
+        <Arrow back />
+        My word collection
+      </button>
+      <div className="panel">
+        <p className="eyebrow">
+          {state.words[word.id] ? "Word review" : "New word"}
+        </p>
+        <h2 className="word-title">{word.word}</h2>
+        <blockquote>{word.context}</blockquote>
+        <label>
+          What do you think it means?
+          <textarea
+            rows={2}
+            value={draft.inference}
+            onChange={(e) => change("inference", e.target.value)}
+            placeholder={
+              young
+                ? "You can tell a grown-up."
+                : "Use the context, or recall what you know."
+            }
+          />
+        </label>
+        <label>
+          {young
+            ? "What other word does it remind you of?"
+            : "Related words or synonyms you already know"}
+          <input
+            value={draft.associations}
+            onChange={(e) => change("associations", e.target.value)}
+          />
+        </label>
+        {!young && (
+          <label>
+            Do you recognize a root or word part?
+            <input
+              value={draft.parts}
+              onChange={(e) => change("parts", e.target.value)}
+              placeholder="An inference is welcome. We’ll check it next."
+            />
+          </label>
+        )}
+        <Button
+          secondary
+          disabled={
+            !draft.inference.trim() ||
+            !draft.associations.trim() ||
+            (!young && !draft.parts.trim())
+          }
+          onClick={() => setReveal(true)}
+        >
+          Compare with the meaning
+          <Arrow />
+        </Button>
+        {reveal && (
+          <div className="model-panel">
+            <h3>Meaning and word parts</h3>
+            <p>{word.meaning}</p>
+            <p>{word.parts}</p>
+            <p className="model-text">{word.example}</p>
+            <Source href={word.source}>Dictionary reference</Source>
+            <label>
+              Use the word in a sentence of your own
+              <textarea
+                rows={3}
+                value={draft.sentence}
+                onChange={(e) => change("sentence", e.target.value)}
+              />
+            </label>
+            <p>How did recalling the meaning feel?</p>
+            <div className="rating-buttons">
+              <Button
+                secondary
+                disabled={!draft.sentence.trim()}
+                onClick={() => finish("again")}
+              >
+                I need more practice
+              </Button>
+              <Button
+                secondary
+                disabled={!draft.sentence.trim()}
+                onClick={() => finish("help")}
+              >
+                I needed a little help
+              </Button>
+              <Button
+                disabled={!draft.sentence.trim()}
+                onClick={() => finish("remember")}
+              >
+                I remembered it
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Notebook({
+  state,
+  go,
+}: {
+  state: State;
+  go: (v: View, id?: string) => void;
+}) {
+  const stageNotes = stages.filter((s) => {
+    const draft = state.curriculumDrafts?.[s.id];
+    return (
+      draft &&
+      [draft.practice, draft.response, draft.transfer, draft.reflection].some(
+        (text) => text.trim(),
+      )
+    );
+  });
+  const bookNotes = [
+    ...books,
+    ...Object.values(state.externalBooks ?? {}).map(onlineReadingBook),
+  ].filter((b) => state.reading?.[b.id]?.note?.trim());
+  const hasWork =
+    state.udolphoStudy?.interpretation.trim() ||
+    state.udolphoStudy?.revision.trim() ||
+    state.udolphoStudy?.evidence.length ||
+    state.landingDraft?.trim() ||
+    state.sample ||
+    Object.values(state.lessons).some((l) => l.response) ||
+    state.projects.length ||
+    Object.keys(state.words).length ||
+    stageNotes.length ||
+    bookNotes.length;
+  return (
+    <>
+      <Heading title="My notebook" />
+      <div className="notebook-grid">
+        {state.udolphoStudy &&
+          (state.udolphoStudy.interpretation.trim() ||
+            state.udolphoStudy.revision.trim() ||
+            state.udolphoStudy.evidence.length > 0) && (
+            <article className="notebook-entry">
+              <span className="entry-kind">Close reading · Ann Radcliffe</span>
+              <h2>Arriving at Udolpho</h2>
+              {state.udolphoStudy.evidence.length > 0 && (
+                <>
+                  <h3>Your evidence</h3>
+                  <ul>
+                    {state.udolphoStudy.evidence.map((quote) => (
+                      <li key={quote}>
+                        <q>{quote}</q>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {state.udolphoStudy.interpretation && (
+                <>
+                  <h3>First interpretation</h3>
+                  <p className="preserve-lines">
+                    {state.udolphoStudy.interpretation}
+                  </p>
+                </>
+              )}
+              {state.udolphoStudy.revision && (
+                <>
+                  <h3>Revision</h3>
+                  <p className="preserve-lines">
+                    {state.udolphoStudy.revision}
+                  </p>
+                </>
+              )}
+              <Source href={landingReading.source}>
+                {landingReading.title} · {landingReading.location}
+              </Source>
+              <a className="plain-link" href="#home">
+                Revisit your close reading
+                <Arrow />
+              </a>
+            </article>
+          )}
+        {state.landingDraft?.trim() && (
+          <article className="notebook-entry">
+            <span className="entry-kind">Reading & writing</span>
+            <h2>Alice’s word swap</h2>
+            <p className="preserve-lines">{state.landingDraft}</p>
+            <a className="plain-link" href="#dashboard/library/alice">
+              Read Alice’s Adventures in Wonderland
+              <Arrow />
+            </a>
+          </article>
+        )}
+        {stageNotes.map((stage) => {
+          const draft = state.curriculumDrafts![stage.id];
+          const review = state.curriculumReviews?.[stage.id];
+          return (
+            <details className="notebook-entry" key={stage.id}>
+              <summary>
+                <span className="entry-kind">
+                  {stage.track} · {review ? "Review saved" : "In progress"}
+                </span>
+                <h2>{stage.title}</h2>
+                <span>Open your writing and review</span>
+              </summary>
+              {draft.practice && (
+                <>
+                  <h3>Practice</h3>
+                  <p className="preserve-lines">{draft.practice}</p>
+                </>
+              )}
+              {draft.response && (
+                <>
+                  <h3>First task</h3>
+                  <p className="preserve-lines">{draft.response}</p>
+                </>
+              )}
+              {draft.transfer && (
+                <>
+                  <h3>Apply it again</h3>
+                  <p className="preserve-lines">{draft.transfer}</p>
+                </>
+              )}
+              {draft.reflection && (
+                <p className="reflection-text">
+                  My reflection: {draft.reflection}
+                </p>
+              )}
+              {review && (
+                <p className="muted">
+                  Saved self-review:{" "}
+                  {review.ready ? "ready to continue" : "more practice needed"}.
+                  Revisit the stage to see the rubric.
+                </p>
+              )}
+              <a className="plain-link" href={`#dashboard/stage/${stage.id}`}>
+                Revisit this stage
+                <Arrow />
+              </a>
+            </details>
+          );
+        })}
+        {bookNotes.map((book) => (
+          <article className="notebook-entry" key={`reading-${book.id}`}>
+            <span className="entry-kind">Reading notes</span>
+            <h2>{book.title}</h2>
+            <p className="preserve-lines">{state.reading![book.id].note}</p>
+            <a
+              className="plain-link"
+              href={
+                book.id.startsWith("pg-")
+                  ? `#dashboard/reading/${book.id.slice(3)}`
+                  : `#dashboard/library/${book.id}?read=1`
+              }
+            >
+              Return to my reading
+              <Arrow />
+            </a>
+          </article>
+        ))}
+        {state.sample && (
+          <details className="notebook-entry">
+            <summary>
+              <span className="entry-kind">Starting reflection</span>
+              <h2>Writing sample</h2>
+              <span>Open your writing</span>
+            </summary>
+            <p className="preserve-lines">{state.sample}</p>
+            <span className="muted small">
+              {state.sampleMode === "dictated"
+                ? "Dictated to a grown-up"
+                : state.sampleMode === "supported"
+                  ? "Written with support"
+                  : "Written independently"}
+            </span>
+          </details>
+        )}
+        {lessons
+          .filter((l) => state.lessons[l.id]?.response)
+          .map((l) => (
+            <article className="notebook-entry" key={l.id}>
+              <span className="entry-kind">
+                Primer · {state.lessons[l.id].completed ? "Completed" : "Draft"}
+              </span>
+              <h2>{l.title}</h2>
+              <p className="preserve-lines">{state.lessons[l.id].response}</p>
+              {state.lessons[l.id].reflection && (
+                <p className="reflection-text">
+                  My reflection: {state.lessons[l.id].reflection}
+                </p>
+              )}
+              <button className="plain-link" onClick={() => go("lesson", l.id)}>
+                Revisit & revise
+                <Arrow />
+              </button>
+            </article>
+          ))}
+        {state.projects.map((p) => {
+          const book = books.find((b) => b.id === p.bookId)!;
+          return (
+            <article className="notebook-entry" key={p.id}>
+              <span className="entry-kind">
+                {book.course} · {completedCount(p)} of{" "}
+                {projectSessions(p).length} sessions
+              </span>
+              <h2>{book.title}</h2>
+              <p>
+                {p.plan?.title ?? formats.find((f) => f.id === p.format)?.name}
+              </p>
+              <button
+                className="plain-link"
+                onClick={() => go("project", p.id)}
+              >
+                Open my project
+                <Arrow />
+              </button>
+            </article>
+          );
+        })}
+        {Object.entries(state.words).map(([id, w]) => (
+          <article className="notebook-entry" key={id}>
+            <span className="entry-kind">Vocabulary</span>
+            <h2>{id}</h2>
+            <p className="preserve-lines">{w.sentence}</p>
+            <p className="reflection-text">My first meaning: {w.inference}</p>
+          </article>
+        ))}
+      </div>
+      {!hasWork && (
+        <Empty
+          title="No saved work yet"
+          action={
+            <Button onClick={() => go("dashboard")}>Start learning</Button>
+          }
+        >
+          Your responses and reflections will collect here.
+        </Empty>
+      )}
+    </>
+  );
+}
+
+function Settings({
+  state,
+  update,
+  go,
+  notify,
+}: {
+  state: State;
+  update: (fn: (s: State) => State) => void;
+  go: (v: View) => void;
+  notify: (s: string) => void;
+}) {
+  const [reset, setReset] = useState(false);
+  const exportWork = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {
+        type: "application/json",
+      }),
+      url = URL.createObjectURL(blob),
+      a = document.createElement("a");
+    a.href = url;
+    a.download = `verso-and-voice-notebook-${dateKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify("Your notebook export is ready.");
+  };
+  return (
+    <div className="narrow">
+      <Heading title="Preferences" />
+      <div className="panel">
+        <label>
+          Your name
+          <input
+            maxLength={30}
+            value={state.profile?.name ?? ""}
+            onChange={(e) =>
+              update((s) => ({
+                ...s,
+                profile: { ...s.profile!, name: e.target.value },
+              }))
+            }
+          />
+        </label>
+        <label>
+          Your starting course
+          <select
+            value={state.profile?.course ?? "Primer"}
+            onChange={(e) =>
+              update((s) => ({
+                ...s,
+                profile: {
+                  ...s.profile!,
+                  course: e.target.value as "Primer" | "Reader" | "Cultivator",
+                },
+              }))
+            }
+          >
+            <option>Primer</option>
+            <option>Reader</option>
+            <option>Cultivator</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Your interests</legend>
+          <InterestPicker
+            chosen={state.profile?.interests ?? []}
+            onChange={(chosen) =>
+              update((s) => ({
+                ...s,
+                profile: { ...s.profile!, interests: chosen },
+              }))
+            }
+          />
+        </fieldset>
+        <label className="toggle-label">
+          <input
+            type="checkbox"
+            checked={state.largeText}
+            onChange={(e) =>
+              update((s) => ({ ...s, largeText: e.target.checked }))
+            }
+          />
+          Use larger reading text
+        </label>
+        <div className="settings-section">
+          <h2>Saved work</h2>
+          <p>
+            This local version saves work in this browser. Clearing browser data
+            removes it. Export a copy to keep your responses and progress.
+          </p>
+          <div className="button-row">
+            <Button secondary onClick={exportWork}>
+              Export my notebook
+            </Button>
+            <button className="plain-link" onClick={() => go("results")}>
+              View my starting check-in
+            </button>
+          </div>
+        </div>
+        <details className="support">
+          <summary>About this version</summary>
+          <p>
+            Literacy is a working name. This preview includes an original,
+            unvalidated diagnostic, a six-session Primer introduction, a starter
+            vocabulary collection, and passage projects. It does not yet provide
+            a complete K–12 curriculum, official Lexile measures, accounts, or
+            AI assessment. XP records completion, not mastery.
+          </p>
+          <Source href="https://ies.ed.gov/ncee/WWC/PracticeGuide/21">
+            Foundational reading research
+          </Source>
+        </details>
+        <div className="settings-section">
+          <button
+            className="plain-link danger"
+            onClick={() => setReset(!reset)}
+          >
+            Start over on this device
+          </button>
+          {reset && (
+            <div className="reset-confirm">
+              <p>
+                This removes this learner’s saved work and progress from this
+                browser. Export your notebook first if you want to keep it.
+              </p>
+              <Button secondary onClick={() => setReset(false)}>
+                Keep my work
+              </Button>
+              <Button
+                onClick={() => {
+                  Object.keys(localStorage)
+                    .filter((k) => k.startsWith("word-draft-"))
+                    .forEach((k) => localStorage.removeItem(k));
+                  update(() => emptyState());
+                  go("home");
+                }}
+              >
+                Remove my local work
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

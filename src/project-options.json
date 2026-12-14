@@ -1,0 +1,170 @@
+{
+  "peter": [
+    {
+      "title": "Explain a choice",
+      "prompt": "Tell or write whether Peter’s escape depends more on help, luck, or his own choices. Use two moments; you may dictate your own words to a reading partner."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Make a three-scene retelling from a sparrow’s viewpoint. Show what the sparrow can see and what it cannot know about Peter’s feelings. Explain one change from the original."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Peter leaving home with Peter returning. Draw or write one change in his actions and one change in how the home feels. Point to details in the story."
+    }
+  ],
+  "aesop": [
+    {
+      "title": "Explain a choice",
+      "prompt": "Which solves a problem more effectively in the assigned fables: strength, patience, or noticing something useful? Use the crow, tortoise, or mouse and explain a possible exception."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Adapt “The Lion and the Mouse” into a new animal partnership. Keep the change in who can help whom, then explain why the new problem needs these particular animals."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare the crow’s use of stones with the mouse’s use of its teeth. How does something apparently small become useful? Write a moral that fits both, then explain where the stories differ."
+    }
+  ],
+  "alice": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue how Alice’s responses to arbitrary rules change between the tea party and the trial. Include a moment that complicates a simple story of growing confidence."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create a script of the trial with a second column recording Alice’s objections. Preserve three rules or claims from Chapters XI–XII and explain how your staging makes their logic visible."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare who controls conversation at the tea party with who controls evidence at the trial. How do apparently formal rules protect or undermine authority in each scene?"
+    }
+  ],
+  "garden": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue how secrecy can both isolate and protect Mary and Colin. Trace a change in the garden’s meaning and address a scene where secrecy is harmful."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Make a seasonal garden journal with separate entries for observed changes in the place and inferred changes in Mary or Colin. Add a page questioning the novel’s treatment of illness or disability."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Mary’s first encounters with the garden and Colin’s later entrance. How do access, companionship, and attention differ? Distinguish literary symbolism from claims about medical recovery."
+    }
+  ],
+  "anne": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue whether Anne’s imagination mainly helps her belong or creates friction with others. Use a renamed place, a social mistake, and a later decision that challenges your first answer."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create an atlas with two captions for three Avonlea places: an ordinary description and Anne’s imaginative naming. Explain how each pair changes what a reader notices."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Anne and Marilla as interpreters of one early misunderstanding and one later decision. Show where their standards remain different even as their understanding grows."
+    }
+  ],
+  "gulliver": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue whether Gulliver becomes a better judge of societies across the four voyages. Include his return home and a passage that makes his authority difficult to accept."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create a diplomatic dossier for one encounter in Lilliput or Brobdingnag. Give Gulliver’s account and a local official’s counter-account, then annotate shared facts and invented interpretation."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Gulliver’s description of political office in Lilliput with his defense of European institutions before the king of Brobdingnag. How do changes in scale and audience alter what seems reasonable?"
+    }
+  ],
+  "udolpho": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue how Radcliffe distinguishes mistaken inference from justified fear. Use one apparently supernatural incident, its later explanation, and one material threat to Emily’s freedom."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create a two-layer evidence atlas for Udolpho: what Emily can know on first entering a place and what later information changes. Pair each location with an annotated scene or image; label every invention."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare La Vallée, Udolpho, and Château-le-Blanc as places that shape Emily’s access to knowledge. Trace a sound, sight, or report in each and explain how ownership or authority influences interpretation."
+    }
+  ],
+  "frankenstein": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue how the novel distributes responsibility among creator, creature, and witnesses. Use the nested accounts and distinguish explaining violence from excusing it."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Adapt one encounter into a hearing with Victor’s, the creature’s, and Walton’s annotated accounts. Preserve what each can know and explain how the frame limits the apparent testimony."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Walton’s ambitions in the opening letters with Victor’s retrospective account of his work. How does the ending change the significance of their early resemblance?"
+    }
+  ],
+  "pride": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue whether Elizabeth’s revised judgment of Darcy comes chiefly from a letter, observed conduct, or reconsidering her own habits of inference. Use evidence before and after Chapter 36."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create an annotated correspondence file tracking Elizabeth’s changing judgments of Darcy and Wickham. Pair each dated claim with the evidence then available and a later editorial correction."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Elizabeth’s first reading of Darcy’s letter with her later interpretation of his conduct. Which claims can a letter establish, and which require evidence beyond the writer’s own account?"
+    }
+  ],
+  "souls-black-folk": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue how Du Bois connects education to full participation in public life across Chapters III, IV, and VI. Address a tension or limit rather than reducing the argument to a slogan."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create a reading exhibition with four distinct forms: a metaphor from Chapter I, an argument from III or VI, a scene from XIII, and a discussion of song from XIV. Explain why each form requires a different kind of attention."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare the argument about education in Chapter VI with the narrated consequences of education in “Of the Coming of John.” What can the story reveal that the essay’s argument alone cannot?"
+    }
+  ],
+  "republic": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue whether the city–soul comparison resolves the challenge to justice posed in Book II. Trace the analogy in Book IV and address an objection that survives it."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Write a new exchange in which a skeptical listener questions the cave analogy in Book VII. Preserve the analogy’s stated features and add a commentary identifying which challenge is yours."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare a definition of justice proposed in Book I with the account developed through the city in Book IV. What changes in the scale, assumptions, and burden of proof?"
+    }
+  ],
+  "hamlet": [
+    {
+      "title": "Literary argument",
+      "prompt": "Argue whether Hamlet’s use of performance produces reliable knowledge or makes action more uncertain. Connect the players’ scene with the consequences of acting on partial evidence."
+    },
+    {
+      "title": "Creative adaptation",
+      "prompt": "Create a director’s casebook for the play within the play. Annotate what Hamlet, Claudius, Ophelia, and the audience can know; make the limits visible through staging rather than invented certainty."
+    },
+    {
+      "title": "Comparison",
+      "prompt": "Compare Hamlet’s interpretation of the Ghost in Act I with his interpretation of Claudius’s response to the performance in Act III. What counts as corroboration, and what remains an inference?"
+    }
+  ]
+}
