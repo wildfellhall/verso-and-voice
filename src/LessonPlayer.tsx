@@ -79,7 +79,14 @@ export default function LessonPlayer({
             <div className="reading-writing-workspace">
               <details className="workspace-reading" open>
                 <summary>Reading & annotations</summary>
-                <div className="workspace-source-content">{reference}</div>
+                <div
+                  className="workspace-source-content"
+                  role="region"
+                  aria-label="Reading passage and annotation tools"
+                  tabIndex={0}
+                >
+                  {reference}
+                </div>
               </details>
               <div className="workspace-response">{children}</div>
             </div>

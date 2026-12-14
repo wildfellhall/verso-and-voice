@@ -468,6 +468,7 @@
   display: flex;
   align-items: center;
   width: 175px;
+  min-height: 44px;
 }
 .focus-brand svg {
   width: 100%;

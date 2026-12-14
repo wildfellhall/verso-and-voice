@@ -370,6 +370,8 @@
     padding: 12px 4px;
     min-height: 80px;
     font-size: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .study-steps button[aria-current="step"] {
     padding-left: 4px;
@@ -386,6 +388,13 @@
   }
   .passage-title {
     font-size: 30px;
+  }
+  .study-passage > summary {
+    flex-wrap: wrap;
+  }
+  .study-passage > summary > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .study-passage blockquote {
     font-size: 17px;

@@ -135,8 +135,14 @@ export default function App() {
     }
   }, [state]);
   useEffect(() => {
-    document.title = `${route.view === "home" ? "Reading & writing" : route.view.charAt(0).toUpperCase() + route.view.slice(1)} · Verso & Voice`;
-    mainRef.current?.focus({ preventScroll: true });
+    // Step-based lessons own their title and focus, including on a direct visit.
+    if (!mainRef.current?.querySelector(".lesson-player")) {
+      const heading = mainRef.current?.querySelector<HTMLHeadingElement>("h1");
+      document.title = `${route.view === "home" ? "Reading & writing" : heading?.textContent?.trim() || "Dashboard"} · Verso & Voice`;
+      (heading?.hasAttribute("tabindex") ? heading : mainRef.current)?.focus({
+        preventScroll: true,
+      });
+    }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }, [route]);
   useEffect(() => {
@@ -2160,6 +2166,8 @@ function Settings({
                   ...s.profile!,
                   course: e.target.value as "Primer" | "Reader" | "Cultivator",
                 },
+                activeTrack: e.target.value as
+                  "Primer" | "Reader" | "Cultivator",
               }))
             }
           >
@@ -2208,11 +2216,12 @@ function Settings({
         <details className="support">
           <summary>About this version</summary>
           <p>
-            Literacy is a working name. This preview includes an original,
-            unvalidated diagnostic, a six-session Primer introduction, a starter
-            vocabulary collection, and passage projects. It does not yet provide
-            a complete K–12 curriculum, official Lexile measures, accounts, or
-            AI assessment. XP records completion, not mastery.
+            Verso & Voice includes audio-supported Primer lessons, reading and
+            writing workshops, book projects, and vocabulary practice. This is
+            an enrichment preview, with original diagnostics that have not been
+            validated. It is not a complete K–12 curriculum and does not provide
+            official Lexile measures or automated writing assessment. XP records
+            participation, not mastery.
           </p>
           <Source href="https://ies.ed.gov/ncee/WWC/PracticeGuide/21">
             Foundational reading research

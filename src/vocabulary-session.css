@@ -38,6 +38,9 @@
   margin: 12px 0 28px;
   overflow-wrap: anywhere;
 }
+.vocabulary-trainer [tabindex="-1"]:focus {
+  outline: none;
+}
 .vocabulary-trainer h2 {
   font-size: 30px;
   margin: 0 0 20px;
@@ -60,7 +63,7 @@
   padding: 0;
   margin: 36px 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
   gap: 16px;
 }
 .session-durations legend {
@@ -75,6 +78,8 @@
   border: 1px solid var(--color-outline);
   background: var(--color-paper);
   cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .session-durations label.selected {
   background: var(--color-lilac-light);
@@ -353,4 +358,16 @@
     font-size: 14px;
     line-height: 1.5;
   }
+}
+
+.large-text .session-question > p,
+.large-text .session-context p,
+.large-text .session-question blockquote,
+.large-text .session-feedback p,
+.large-text .session-response textarea,
+.large-text .session-recognition label,
+.large-text .question-panel blockquote,
+.large-text .answer-options > button,
+.large-text .vocabulary-check textarea {
+  font-size: 24px;
 }

@@ -21,6 +21,7 @@ export default function BookReader({
   update: (fn: (s: State) => State) => void;
 }) {
   const record = state.reading?.[book.id] ?? {},
+    fontSize = record.fontSize ?? (state.largeText ? 24 : 20),
     edition = gutenbergId(book.source),
     page = record.page ?? 0;
   const [section, setSection] = useState<OnlineSection | null>(null),
@@ -130,7 +131,7 @@ export default function BookReader({
           <label>
             Text size
             <select
-              value={record.fontSize ?? 20}
+              value={fontSize}
               onChange={(e) => patch({ fontSize: Number(e.target.value) })}
             >
               <option value={18}>Compact</option>
@@ -262,7 +263,7 @@ export default function BookReader({
                   search={search}
                   textClassName="full-reading-text"
                   textStyle={{
-                    fontSize: record.fontSize ?? 20,
+                    fontSize,
                     lineHeight: record.spacious ? 2.15 : 1.85,
                   }}
                 />

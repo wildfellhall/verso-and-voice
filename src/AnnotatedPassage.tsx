@@ -246,7 +246,12 @@ export default function AnnotatedPassage({
         </div>
       )}
       {open && (
-        <div className="annotation-notes" aria-label="Saved passage notes">
+        <div
+          className="annotation-notes"
+          role="region"
+          aria-label="Saved passage notes"
+          tabIndex={0}
+        >
           {!items.length && (
             <p>
               No notes yet. Add a sticky note for an overall idea, or select a

@@ -353,6 +353,7 @@ export default function Library(props: Props) {
       </div>
       {list.length ? (
         <>
+          <h2 className="sr-only">Book selections</h2>
           <div className="book-grid">
             {list.slice(0, visible).map((b) => (
               <a
