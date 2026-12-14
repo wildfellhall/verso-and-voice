@@ -64,9 +64,11 @@ test("one dynamic workshop slide guides writing, preserves back/reload, and neve
   await expect(page.getByLabel("Developed draft or revision")).toHaveValue(
     /limit of perception/,
   );
-  await page.getByText("Refer to the reading", { exact: true }).click();
   await expect(
-    page.locator(".slide-reference blockquote").first(),
+    page.locator(".workspace-reading .annotated-text"),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Reading & annotations", { exact: true }),
   ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".lesson-slide")).toHaveCount(1);

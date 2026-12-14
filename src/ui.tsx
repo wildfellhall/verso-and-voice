@@ -1,4 +1,3 @@
-import { DecoRule } from "./Deco";
 import type { ReactNode } from "react";
 import { Mark } from "./art";
 import { gutenbergPage } from "./online-books";
@@ -64,7 +63,6 @@ export function Heading({
 }) {
   return (
     <div className="page-heading">
-      <DecoRule />
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       {children && <p className="lede">{children}</p>}

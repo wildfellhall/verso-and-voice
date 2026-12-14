@@ -1,5 +1,4 @@
 import { primerNext, nextCourse } from "./course-engine";
-import { DecoRule } from "./Deco";
 import { books, lessons, words } from "./content";
 import { Arrow, CourseGlyph } from "./art";
 import { Button, Progress } from "./ui";
@@ -67,7 +66,6 @@ export default function Dashboard({
       className={`student-desk ${young ? "primer-desk" : "independent-desk"}`}
     >
       <header className="desk-heading">
-        <DecoRule className="desk-deco-rule" />
         <div>
           <p className="desk-greeting">
             {preview

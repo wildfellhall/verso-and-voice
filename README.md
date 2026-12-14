@@ -2,7 +2,7 @@
 
 A K–12 literacy enrichment prototype centered on reading, independent interpretation, and creative writing.
 
-- A Literary Deco interface with responsive layouts, readable serif typography, and reduced-motion support.
+- A Literary Deco interface with restrained border ornaments, responsive layouts, readable serif typography, and reduced-motion support.
 - A personal dashboard with participation XP and activities to resume above links to diagnostics, courses, the library, projects, and notes.
 - Adaptive reading and vocabulary check-ins, saved explanations, and optional harder questions.
 - Forty audio-supported Primer lessons combining sound work, spelling from dictation, connected reading, and original sentences.
@@ -13,4 +13,6 @@ A K–12 literacy enrichment prototype centered on reading, independent interpre
 - Recommendations informed by 54 interests, saved books, and reading preferences.
 - 272 vocabulary entries with contextual inference, word-part study, original usage, subject filters, and spaced review.
 - A close-reading demonstration, preserved drafts, a shared notebook, browser-local progress, and work export.
-- Guided lessons and projects with one changing activity slide, Back/Continue navigation, automatic draft saving, and optional reference text.
+- Guided lessons and projects with Back/Continue navigation, automatic draft saving, and passages alongside close-reading responses.
+- Source-linked highlights, margin notes, sticky notes, and callouts, with saved annotation drafts and notebook access.
+- Optional writing tools for emphasis, lists, quotations, evidence tables, and undo/redo; formatting survives refreshes.

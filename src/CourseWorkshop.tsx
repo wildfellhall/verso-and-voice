@@ -1,3 +1,5 @@
+import AnnotatedPassage from "./AnnotatedPassage";
+import WritingField, { SavedWriting } from "./WritingField";
 import { courseUnits } from "./course-units";
 import {
   blankSession,
@@ -162,12 +164,59 @@ export default function CourseWorkshop({
   const prior = (
     <details className="slide-reference">
       <summary>Your earlier writing</summary>
-      <p className="preserve-lines">{draft.revision || draft.response}</p>
+      <SavedWriting
+        storageKey={`course:${key}:${draft.revision ? "revision" : "response"}`}
+        text={draft.revision || draft.response}
+      />
     </details>
   );
   const word = currentWords[Number(step.split(":")[1])];
   const book = sourceBooks.find((b) => b.id === step.split(":")[1]);
   const criterion = session.review[Number(step.split(":")[1])];
+  const withReading =
+    sourceBooks.length > 0 &&
+    ["respond", "revise", "transfer", "support", "return"].includes(step);
+  const selectedBook =
+    sourceBooks.find((b) => b.id === draft.bookId) ?? sourceBooks[0];
+  const passage = (b: (typeof sourceBooks)[number]) => (
+    <AnnotatedPassage
+      key={b.id}
+      sourceKey={`excerpt:${b.id}`}
+      text={b.excerpt}
+      title={b.title}
+      source={b.source}
+      returnTo={`#dashboard/workshop/${unit.id}~${index}`}
+      target={{ course: { key, bookId: b.id } }}
+    />
+  );
+  const readingWorkspace =
+    withReading && selectedBook ? (
+      <>
+        {sourceBooks.length > 1 ? (
+          <label>
+            Source text
+            <select
+              value={selectedBook.id}
+              onChange={(e) => change({ bookId: e.target.value })}
+            >
+              {sourceBooks.map((b) => (
+                <option value={b.id} key={b.id}>
+                  {b.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <h2>{selectedBook.title}</h2>
+        )}
+        <p className="source-location">{selectedBook.location}</p>
+        {passage(selectedBook)}
+        <Source href={selectedBook.source}>
+          {selectedBook.author} · Project Gutenberg
+        </Source>
+      </>
+    ) : undefined;
+
   const titles: Record<string, string> = {
     instruction: session.title,
     respond: "Try your interpretation",
@@ -411,6 +460,7 @@ export default function CourseWorkshop({
       }
       total={auxiliary ? (step === "challenge" ? 1 : 2) : steps.length}
       tools={tools}
+      reference={readingWorkspace}
       onBack={
         step === "challenge"
           ? () => move(returnStep)
@@ -450,14 +500,14 @@ export default function CourseWorkshop({
       {step.startsWith("source:") && book && (
         <>
           <p className="source-location">{book.location}</p>
-          <blockquote>{book.excerpt}</blockquote>
+          {passage(book)}
           <AudioButton
             {...audio}
             text={book.excerpt}
             label="Hear the selection"
           />
           <p>
-            <a href={`#dashboard/reading/${book.id}`}>
+            <a href={`#dashboard/library/${book.id}?read=1`}>
               Read the assigned chapters
             </a>
           </p>
@@ -479,22 +529,21 @@ export default function CourseWorkshop({
         <>
           <p>{session.task}</p>
           <AudioButton {...audio} text={session.task} label="Hear the task" />
-          <label>
-            Your reading notes or first attempt
-            <textarea
-              rows={7}
-              value={draft.response}
-              onChange={(e) =>
-                change({
-                  response: e.target.value,
-                  ...(!draft.wordIds && unit.track === "Vocabulary"
-                    ? { wordIds: currentWords.map((w) => w.id) }
-                    : {}),
-                })
-              }
-            />
-          </label>
-          {reference}
+          <WritingField
+            storageKey={`course:${key}:response`}
+            label="Your reading notes or first attempt"
+            value={draft.response}
+            onChange={(value) =>
+              change({
+                response: value,
+                ...(!draft.wordIds && unit.track === "Vocabulary"
+                  ? { wordIds: currentWords.map((w) => w.id) }
+                  : {}),
+              })
+            }
+          />
+
+          {!withReading && reference}
         </>
       )}
       {step === "compare" && (
@@ -523,32 +572,35 @@ export default function CourseWorkshop({
       {step === "revise" && (
         <>
           <p>{session.task}</p>
-          <label>
-            Developed draft or revision
-            <textarea
-              rows={9}
-              value={draft.revision}
-              onChange={(e) => change({ revision: e.target.value })}
-            />
-          </label>
+          <WritingField
+            storageKey={`course:${key}:revision`}
+            label="Developed draft or revision"
+            value={draft.revision}
+            rows={9}
+            onChange={(value) => change({ revision: value })}
+          />
+
           <details className="slide-reference">
             <summary>Your first attempt and worked approach</summary>
-            <p className="preserve-lines">{draft.response}</p>
+            <SavedWriting
+              storageKey={`course:${key}:response`}
+              text={draft.response}
+            />
             <p>{draft.response.trim() ? session.model : ""}</p>
           </details>
-          {reference}
+          {!withReading && reference}
         </>
       )}
       {step === "reflect" && (
         <>
-          <label>
-            What did you change, and why does it improve the work?
-            <textarea
-              rows={6}
-              value={draft.reflection}
-              onChange={(e) => change({ reflection: e.target.value })}
-            />
-          </label>
+          <WritingField
+            storageKey={`course:${key}:reflection`}
+            label="What did you change, and why does it improve the work?"
+            value={draft.reflection}
+            rows={6}
+            onChange={(value) => change({ reflection: value })}
+          />
+
           {prior}
         </>
       )}
@@ -562,15 +614,15 @@ export default function CourseWorkshop({
               <p>{projectSession.prompt}</p>
             </details>
           )}
-          <label>
-            Independent transfer
-            <textarea
-              rows={8}
-              value={draft.transfer}
-              onChange={(e) => change({ transfer: e.target.value })}
-            />
-          </label>
-          {reference}
+          <WritingField
+            storageKey={`course:${key}:transfer`}
+            label="Independent transfer"
+            value={draft.transfer}
+            rows={8}
+            onChange={(value) => change({ transfer: value })}
+          />
+
+          {!withReading && reference}
         </>
       )}
       {step.startsWith("review:") && (
@@ -604,7 +656,10 @@ export default function CourseWorkshop({
           {prior}
           <details className="slide-reference">
             <summary>Your transfer response</summary>
-            <p className="preserve-lines">{draft.transfer}</p>
+            <SavedWriting
+              storageKey={`course:${key}:transfer`}
+              text={draft.transfer}
+            />
           </details>
         </>
       )}
@@ -626,15 +681,15 @@ export default function CourseWorkshop({
             text={`${unit.support.teaching} ${unit.support.task}`}
             label="Hear the focused practice"
           />
-          <label>
-            Your focused practice
-            <textarea
-              rows={5}
-              value={draft.supportResponse}
-              onChange={(e) => change({ supportResponse: e.target.value })}
-            />
-          </label>
-          {reference}
+          <WritingField
+            storageKey={`course:${key}:supportResponse`}
+            label="Your focused practice"
+            value={draft.supportResponse}
+            rows={5}
+            onChange={(value) => change({ supportResponse: value })}
+          />
+
+          {!withReading && reference}
         </>
       )}
       {step === "support-compare" && (
@@ -664,15 +719,15 @@ export default function CourseWorkshop({
       {step === "return" && (
         <>
           <p>{session.transfer}</p>
-          <label>
-            Return task
-            <textarea
-              rows={7}
-              value={draft.reviewResponse}
-              onChange={(e) => change({ reviewResponse: e.target.value })}
-            />
-          </label>
-          {reference}
+          <WritingField
+            storageKey={`course:${key}:reviewResponse`}
+            label="Return task"
+            value={draft.reviewResponse}
+            rows={7}
+            onChange={(value) => change({ reviewResponse: value })}
+          />
+
+          {!withReading && reference}
         </>
       )}
       {step === "return-rating" && (

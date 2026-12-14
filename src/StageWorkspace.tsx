@@ -1,3 +1,5 @@
+import WritingField from "./WritingField";
+import AnnotatedPassage from "./AnnotatedPassage";
 import { useState } from "react";
 import { books } from "./books";
 import { Button, Heading, Source, Empty } from "./ui";
@@ -92,9 +94,14 @@ export default function StageWorkspace({
         <p className="eyebrow">Your reading</p>
         <h2>{b.title}</h2>
         <p className="source-location">{b.location}</p>
-        <blockquote className={b.genre === "Poetry" ? "verse-excerpt" : ""}>
-          {b.excerpt}
-        </blockquote>
+        <AnnotatedPassage
+          sourceKey={`excerpt:${b.id}`}
+          text={b.excerpt}
+          title={b.title}
+          source={b.source}
+          returnTo={`#dashboard/stage/${stage.id}`}
+        />
+
         <Source href={b.source}>{b.author} · Project Gutenberg</Source>
       </section>
     ) : null;
@@ -222,15 +229,12 @@ export default function StageWorkspace({
                 </Button>
               )}
               {state.diagnosed ? (
-                <label>
-                  Practice notes
-                  <textarea
-                    rows={8}
-                    value={draft.practice}
-                    onChange={(e) => change({ practice: e.target.value })}
-                    placeholder="Put your thinking here…"
-                  />
-                </label>
+                <WritingField
+                  storageKey={`stage:${stage.id}:practice`}
+                  label="Practice notes"
+                  value={draft.practice}
+                  onChange={(value) => change({ practice: value })}
+                />
               ) : (
                 <Button onClick={start}>
                   Start check-in to save your work
@@ -286,17 +290,12 @@ export default function StageWorkspace({
                   <p className="stage-task">{stage.checkpoint}</p>
                   {state.diagnosed ? (
                     <>
-                      <label>
-                        <span className="sr-only">
-                          First checkpoint response
-                        </span>
-                        <textarea
-                          aria-label="First checkpoint response"
-                          rows={9}
-                          value={draft.response}
-                          onChange={(e) => change({ response: e.target.value })}
-                        />
-                      </label>
+                      <WritingField
+                        storageKey={`stage:${stage.id}:response`}
+                        label="First checkpoint response"
+                        value={draft.response}
+                        onChange={(value) => change({ response: value })}
+                      />
                       <Button
                         disabled={!draft.response.trim()}
                         onClick={() => move(3)}
@@ -319,15 +318,12 @@ export default function StageWorkspace({
                   <p className="stage-task">{stage.transfer}</p>
                   {state.diagnosed ? (
                     <>
-                      <label>
-                        <span className="sr-only">Transfer response</span>
-                        <textarea
-                          aria-label="Transfer response"
-                          rows={9}
-                          value={draft.transfer}
-                          onChange={(e) => change({ transfer: e.target.value })}
-                        />
-                      </label>
+                      <WritingField
+                        storageKey={`stage:${stage.id}:transfer`}
+                        label="Transfer response"
+                        value={draft.transfer}
+                        onChange={(value) => change({ transfer: value })}
+                      />
                       <div className="lesson-step-actions">
                         <Button secondary onClick={() => move(2)}>
                           Back to the first task

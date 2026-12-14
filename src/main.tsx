@@ -23,3 +23,5 @@ import "./course.css";
 import "./focus.css";
 
 import "./lesson-player.css";
+
+import "./study-tools.css";

@@ -1,3 +1,5 @@
+import AnnotatedPassage from "./AnnotatedPassage";
+import WritingField from "./WritingField";
 import { useEffect, useState } from "react";
 import { Button, Source } from "./ui";
 import { Arrow } from "./art";
@@ -88,10 +90,6 @@ export default function BookReader({
       setSearching(false);
     }
   };
-  const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const chunks = search
-    ? (section?.text ?? "").split(new RegExp(`(${escaped})`, "gi"))
-    : [section?.text ?? ""];
   return (
     <section
       className={`book-reader online-reader ${notes ? "with-notes" : ""}`}
@@ -247,21 +245,27 @@ export default function BookReader({
                     <Arrow />
                   </Button>
                 </div>
-                <div
-                  className="full-reading-text"
-                  style={{
+                <AnnotatedPassage
+                  key={`${edition}:${page}:${verse}`}
+                  sourceKey={`gutenberg:${edition}:${verse ? "verse" : "prose"}:${section.index}`}
+                  text={section.text}
+                  title={`${book.title} · Section ${section.index + 1}`}
+                  source={book.source}
+                  returnTo={
+                    book.id.startsWith("pg-")
+                      ? `#dashboard/reading/${edition}`
+                      : `#dashboard/library/${book.id}?read=1`
+                  }
+                  target={{
+                    reading: { bookId: book.id, section: section.index },
+                  }}
+                  search={search}
+                  textClassName="full-reading-text"
+                  textStyle={{
                     fontSize: record.fontSize ?? 20,
                     lineHeight: record.spacious ? 2.15 : 1.85,
                   }}
-                >
-                  {chunks.map((chunk, i) =>
-                    i % 2 ? (
-                      <mark key={i}>{chunk}</mark>
-                    ) : (
-                      <span key={i}>{chunk}</span>
-                    ),
-                  )}
-                </div>
+                />
                 <div className="reader-bottom">
                   <span>
                     Place saved · Section {section.index + 1} of {section.count}
@@ -281,15 +285,14 @@ export default function BookReader({
           <aside className="reader-notes">
             <h3>Your notes</h3>
             <p>A question, a detail, a connection.</p>
-            <label className="book-reading-notes">
-              <span className="sr-only">My notes on this book</span>
-              <textarea
-                rows={12}
-                value={record.note ?? ""}
-                onChange={(e) => patch({ note: e.target.value })}
-                placeholder="Start with something you noticed…"
-              />
-            </label>
+            <WritingField
+              storageKey={`reading:${book.id}`}
+              label="My notes on this book"
+              value={record.note ?? ""}
+              rows={12}
+              onChange={(value) => patch({ note: value })}
+            />
+
             <span className="quiet-inline">
               Saved in your notebook on this device.
             </span>

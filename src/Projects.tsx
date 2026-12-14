@@ -1,3 +1,5 @@
+import AnnotatedPassage from "./AnnotatedPassage";
+import WritingField, { SavedWriting } from "./WritingField";
 import LessonPlayer from "./LessonPlayer";
 import { useState } from "react";
 import { books } from "./books";
@@ -242,9 +244,16 @@ export function ProjectWorkspace({
     <>
       <h2>{session.reading}</h2>
       {(session.excerpt || !project.plan) && (
-        <blockquote className="literary-passage">
-          {session.excerpt ?? book.excerpt}
-        </blockquote>
+        <AnnotatedPassage
+          key={`${id}:${phase}`}
+          sourceKey={`project:${id}:${phase}`}
+          text={session.excerpt ?? book.excerpt}
+          title={`${book.title} · ${session.title}`}
+          source={book.source}
+          returnTo={`#dashboard/project/${id}`}
+          target={{ project: { id, phase } }}
+          textClassName="literary-passage"
+        />
       )}
       <p>
         <a
@@ -281,6 +290,11 @@ export function ProjectWorkspace({
       position={position + 1}
       total={steps.length}
       toolsLabel="Project outline & timeline"
+      reference={
+        step === "write" && (session.excerpt || !project.plan)
+          ? reading
+          : undefined
+      }
       onBack={position > 0 ? () => move(steps[position - 1]) : undefined}
       onContinue={next}
       disabled={disabled}
@@ -467,23 +481,21 @@ export function ProjectWorkspace({
                   <strong>{f.name}.</strong> {f.description}
                 </p>
               ))}
-          <label>
-            Your work
-            <textarea
-              rows={9}
-              value={response}
-              onChange={(e) =>
-                change({
-                  responses: { ...project.responses, [phase]: e.target.value },
-                })
-              }
-              placeholder="Write your response, or describe and explain work made on paper."
-            />
-          </label>
-          <details className="slide-reference">
-            <summary>Refer to the reading</summary>
-            {reading}
-          </details>
+          <WritingField
+            storageKey={`project:${id}:${phase}:response`}
+            label="Your work"
+            value={response}
+            onChange={(value) =>
+              change({ responses: { ...project.responses, [phase]: value } })
+            }
+          />
+
+          {!(session.excerpt || !project.plan) && (
+            <details className="slide-reference">
+              <summary>Refer to the reading</summary>
+              {reading}
+            </details>
+          )}
         </>
       )}
       {step === "compare" && (
@@ -491,30 +503,32 @@ export function ProjectWorkspace({
           <p>{session.comparison}</p>
           <details className="slide-reference">
             <summary>Your response</summary>
-            <p className="preserve-lines">{response}</p>
+            <SavedWriting
+              storageKey={`project:${id}:${phase}:response`}
+              text={response}
+            />
           </details>
         </>
       )}
       {step === "reflect" && (
         <>
-          <label>
-            What would you keep, change, or think about further?
-            <textarea
-              rows={6}
-              value={reflection}
-              onChange={(e) =>
-                change({
-                  reflections: {
-                    ...project.reflections,
-                    [phase]: e.target.value,
-                  },
-                })
-              }
-            />
-          </label>
+          <WritingField
+            storageKey={`project:${id}:${phase}:reflection`}
+            label="What would you keep, change, or think about further?"
+            value={reflection}
+            onChange={(value) =>
+              change({
+                reflections: { ...project.reflections, [phase]: value },
+              })
+            }
+          />
+
           <details className="slide-reference">
             <summary>Your response</summary>
-            <p className="preserve-lines">{response}</p>
+            <SavedWriting
+              storageKey={`project:${id}:${phase}:response`}
+              text={response}
+            />
           </details>
           <p className="muted">
             Continue saves this session and opens the next activity.

@@ -1,3 +1,4 @@
+import AnnotatedPassage from "./AnnotatedPassage";
 import { useState } from "react";
 import { books, genres } from "./books";
 import { Arrow } from "./art";
@@ -663,15 +664,14 @@ function BookDetail({
           <div className="preview-reading">
             <h2>Read a little</h2>
             <p className="passage-location">{book.location}</p>
-            <blockquote
-              className={
-                book.genre === "Poetry" || book.genre === "Plays"
-                  ? "verse-excerpt"
-                  : ""
-              }
-            >
-              {book.excerpt}
-            </blockquote>
+            <AnnotatedPassage
+              sourceKey={`excerpt:${book.id}`}
+              text={book.excerpt}
+              title={book.title}
+              source={book.source}
+              returnTo={`#dashboard/library/${book.id}`}
+            />
+
             <Source href={book.source}>Source: Project Gutenberg</Source>
           </div>
           <aside className="preview-question">

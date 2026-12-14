@@ -11,6 +11,7 @@ export default function LessonPlayer({
   total,
   children,
   tools,
+  reference,
   onBack,
   onContinue,
   disabled = false,
@@ -25,6 +26,7 @@ export default function LessonPlayer({
   total: number;
   children: ReactNode;
   tools?: ReactNode;
+  reference?: ReactNode;
   onBack?: () => void;
   onContinue: () => void;
   disabled?: boolean;
@@ -43,7 +45,7 @@ export default function LessonPlayer({
     // Only a step change moves focus; saved keystrokes leave it in the field.
   }, [stepKey]);
   return (
-    <div className="lesson-player">
+    <div className={`lesson-player ${reference ? "with-reading" : ""}`}>
       <div className="player-context">
         <p>{context}</p>
         {tools && (
@@ -73,7 +75,17 @@ export default function LessonPlayer({
           <h1 ref={heading} id={headingId} tabIndex={-1}>
             {title}
           </h1>
-          {children}
+          {reference ? (
+            <div className="reading-writing-workspace">
+              <details className="workspace-reading" open>
+                <summary>Reading & annotations</summary>
+                <div className="workspace-source-content">{reference}</div>
+              </details>
+              <div className="workspace-response">{children}</div>
+            </div>
+          ) : (
+            children
+          )}
         </div>
         <div className="slide-controls">
           <button

@@ -6,6 +6,8 @@ import type {
   ReadingRecord,
 } from "./learning-types";
 import type { PrimerDraft, SessionDraft } from "./course-types";
+import type { Annotation, AnnotationSource } from "./annotation-tools";
+import type { FormattedWriting } from "./StudyTools";
 export type Course = "Primer" | "Reader" | "Cultivator";
 export type View =
   | "home"
@@ -117,6 +119,9 @@ export interface LandingStudyDraft {
   step: 0 | 1 | 2;
 }
 export interface State {
+  annotations?: Record<string, AnnotationSource>;
+  annotationDrafts?: Record<string, Annotation>;
+  writingFormats?: Record<string, FormattedWriting>;
   diagnosticExtension?: boolean;
   diagnosticRetaking?: boolean;
   diagnosticHistory?: {

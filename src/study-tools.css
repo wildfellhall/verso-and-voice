@@ -1,0 +1,462 @@
+/* Shared print rule, with one ornament per page or focused lesson. */
+.site-top-rule {
+  position: relative;
+  height: 1px;
+  margin: 20px 0 42px;
+}
+.main-content:has(.lesson-player) > .site-top-rule {
+  display: none;
+}
+.landing-shell .site-top-rule {
+  max-width: 1320px;
+  margin: 28px auto 0;
+  width: calc(100% - 80px);
+}
+.lesson-player.with-reading {
+  max-width: 1280px;
+}
+.reading-writing-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.reading-writing-workspace > * {
+  min-width: 0;
+}
+.slide-content .workspace-reading {
+  position: sticky;
+  top: 24px;
+  margin: 0;
+  padding: 0 24px 0 0;
+  border-right: 1px solid var(--color-line);
+  max-height: calc(100dvh - 170px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.slide-content .workspace-reading > summary {
+  font-size: 16px;
+  padding: 0 0 16px;
+  min-height: 36px;
+}
+.slide-content .workspace-reading[open] > .workspace-source-content {
+  margin-top: 0;
+}
+.workspace-source-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.slide-content .workspace-source-content > * {
+  margin-block: 0;
+}
+.slide-content .workspace-source-content h2 {
+  font-size: 28px;
+}
+.workspace-response {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.lesson-slide .workspace-response > * {
+  margin-block: 0;
+}
+.workspace-response > .audio-control {
+  align-self: flex-start;
+}
+.annotated-passage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 18px;
+}
+.annotation-toolbar,
+.annotation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.annotation-toolbar button,
+.annotation-actions button,
+.annotation-selection button,
+.annotation-status button,
+.phrase-matches button {
+  font: inherit;
+  color: var(--color-cobalt-dark);
+  background: var(--color-paper);
+  border: 1px solid var(--color-outline);
+  min-height: 40px;
+  padding: 8px 12px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.annotation-toolbar button {
+  font-size: 15px;
+}
+.annotation-toolbar button[aria-expanded="true"] {
+  background: var(--color-lilac-light);
+}
+.annotation-toolbar button:disabled {
+  color: var(--color-muted);
+  opacity: 0.65;
+  cursor: default;
+}
+.annotated-passage .annotation-help,
+.annotated-passage .annotation-status,
+.annotated-passage .annotation-selection {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.annotated-passage .annotation-help {
+  color: var(--color-muted);
+}
+.annotated-passage .annotated-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.annotated-text mark {
+  background: var(--color-lilac);
+  color: var(--color-ink);
+  padding: 2px 0;
+}
+.annotated-text mark.has-margin-note {
+  background: var(--color-ice);
+  text-decoration: underline;
+  text-decoration-color: var(--color-cobalt);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.annotated-text mark.search-match {
+  background: var(--color-periwinkle);
+}
+.annotated-passage .phrase-picker {
+  margin: 0;
+}
+.annotated-passage .phrase-picker summary {
+  font-size: 14px;
+  min-height: 40px;
+  line-height: 1.5;
+  padding: 8px 0;
+  color: var(--color-cobalt-dark);
+  cursor: pointer;
+}
+.annotated-passage label {
+  display: block;
+  font-size: 16px;
+  margin: 0;
+}
+.annotated-passage input,
+.annotated-passage textarea,
+.annotated-passage select {
+  font: inherit;
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  margin: 8px 0 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 1px solid var(--color-outline);
+}
+.annotated-passage textarea {
+  min-height: 110px;
+}
+.phrase-matches {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.phrase-matches button {
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.annotation-selection {
+  padding: 12px;
+  border-left: 2px solid var(--color-violet);
+}
+.annotation-selection q {
+  display: block;
+  max-height: 100px;
+  overflow: auto;
+  margin: 8px 0;
+}
+.annotation-notes {
+  display: grid;
+  gap: 16px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+.annotation-draft,
+.annotation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.annotation-draft.annotation-sticky,
+.annotation-card.annotation-sticky {
+  background: var(--color-lilac-light);
+}
+.annotation-draft.annotation-callout,
+.annotation-card.annotation-callout {
+  background: var(--color-ice-light);
+  border-color: var(--color-cobalt);
+}
+.annotation-card.annotation-margin {
+  border-left: 2px solid var(--color-violet);
+}
+.annotation-kind {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.annotation-card q,
+.annotation-draft q {
+  display: block;
+  font-size: 16px;
+  line-height: 1.65;
+  max-height: 160px;
+  overflow: auto;
+}
+.annotation-card p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.annotation-actions button {
+  font-size: 15px;
+}
+.annotation-status button {
+  margin-left: 12px;
+}
+.online-reader .annotated-passage {
+  font-size: 20px;
+}
+.book-preview .annotated-passage {
+  font-size: 20px;
+}
+.online-reader .annotated-passage .full-reading-text {
+  padding: 0;
+  margin: 0;
+}
+.writing-field {
+  min-width: 0;
+}
+.writing-field-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.slide-content .writing-field-heading label,
+.writing-field-heading label {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  flex: 1 1 220px;
+}
+.writing-tools-toggle {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--color-cobalt-dark);
+  font: inherit;
+  font-size: 15px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  min-height: 36px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.slide-content .writing-field > textarea,
+.writing-field > textarea {
+  margin: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1.7;
+}
+.rich-editor {
+  border: 1px solid var(--color-outline);
+  background: var(--color-white);
+}
+.formatting-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-line);
+}
+.formatting-toolbar button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.formatting-toolbar button[aria-pressed="true"] {
+  background: var(--color-lilac-light);
+  border-color: var(--color-violet);
+}
+.formatted-writing {
+  min-height: 230px;
+  padding: 18px 20px;
+  outline-offset: 4px;
+  font-size: 20px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.formatted-writing > p,
+.saved-writing > p {
+  margin: 0 0 16px;
+  font: inherit;
+  line-height: inherit;
+}
+.formatted-writing > :last-child,
+.saved-writing > :last-child {
+  margin-bottom: 0;
+}
+.formatted-writing ul,
+.formatted-writing ol,
+.saved-writing ul,
+.saved-writing ol {
+  padding-left: 28px;
+  margin: 16px 0;
+  list-style: revert;
+}
+.formatted-writing li p,
+.saved-writing li p {
+  margin: 0;
+}
+.formatted-writing blockquote,
+.saved-writing blockquote {
+  background: transparent;
+  border-left: 2px solid var(--color-violet);
+  margin: 20px 0;
+  padding: 0 0 0 20px;
+  font: inherit;
+}
+.saved-writing {
+  font-size: inherit;
+  line-height: 1.8;
+}
+.formatted-writing table,
+.saved-writing table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.9em;
+}
+.formatted-writing td,
+.formatted-writing th,
+.saved-writing td,
+.saved-writing th {
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  padding: 10px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  position: relative;
+  text-align: left;
+}
+.formatted-writing th,
+.saved-writing th {
+  background: var(--color-ice);
+}
+.formatted-writing table p,
+.saved-writing table p {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+.formatted-writing .selectedCell {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: -2px;
+}
+.table-toolbar {
+  border-top: 1px solid var(--color-line);
+}
+.notebook-entry .annotation-card {
+  margin: 18px 0;
+}
+@media (max-width: 900px) {
+  .reading-writing-workspace {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .slide-content .workspace-reading {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0 0 20px;
+    max-height: none;
+    overflow: visible;
+  }
+  .workspace-reading[open] .workspace-source-content {
+    max-height: 52dvh;
+    min-height: 220px;
+    overflow: auto;
+    padding-right: 12px;
+    scrollbar-gutter: stable;
+  }
+}
+@media (max-width: 600px) {
+  .site-top-rule {
+    margin: 20px 0 32px;
+  }
+  .landing-shell .site-top-rule {
+    width: calc(100% - 36px);
+  }
+  .workspace-response {
+    gap: 20px;
+  }
+  .annotated-passage {
+    font-size: 18px;
+  }
+  .annotation-toolbar {
+    gap: 8px;
+  }
+  .annotation-toolbar button {
+    padding: 8px 9px;
+    font-size: 14px;
+  }
+  .annotation-card,
+  .annotation-draft {
+    padding: 14px;
+  }
+  .writing-field-heading {
+    gap: 8px 16px;
+  }
+  .writing-field-heading label {
+    font-size: 18px;
+    flex-basis: 100%;
+  }
+  .slide-content .writing-field > textarea,
+  .writing-field > textarea,
+  .formatted-writing {
+    font-size: 18px;
+  }
+  .formatted-writing {
+    padding: 16px;
+  }
+}

@@ -1,3 +1,7 @@
+import { blankSession } from "./course-engine";
+import { StudyToolsProvider } from "./StudyTools";
+import { DecoTopBorder } from "./Deco";
+import { SavedWriting } from "./WritingField";
 import LessonPlayer from "./LessonPlayer";
 import { InlineWordmark } from "./Wordmark";
 import { AudioButton } from "./AudioGuide";
@@ -323,7 +327,7 @@ export default function App() {
           />
         );
       case "notebook":
-        return <Notebook state={state} go={go} />;
+        return <Notebook state={state} go={go} update={update} />;
       case "settings":
         return (
           <Settings state={state} update={update} go={go} notify={notify} />
@@ -331,70 +335,75 @@ export default function App() {
     }
   };
   return (
-    <div
-      className={`${isHome ? "landing-shell" : "app-shell"} ${focused ? "focus-shell" : ""} student-${(state.activeTrack ?? state.profile?.course ?? "Reader").toLowerCase()} view-${route.view} ${state.largeText ? "large-text" : ""}`}
-    >
-      <a
-        className="skip-link"
-        href="#main"
-        onClick={(e) => {
-          e.preventDefault();
-          mainRef.current?.focus();
-        }}
+    <StudyToolsProvider state={state} update={update}>
+      <div
+        className={`${isHome ? "landing-shell" : "app-shell"} ${focused ? "focus-shell" : ""} student-${(state.activeTrack ?? state.profile?.course ?? "Reader").toLowerCase()} view-${route.view} ${state.largeText ? "large-text" : ""}`}
       >
-        Skip to content
-      </a>
-      {focused ? (
-        <header className="focus-header">
-          <a href="#dashboard" className="focus-exit">
-            <Arrow back /> Back to dashboard
-          </a>
-          <a
-            href="#home"
-            className="focus-brand"
-            aria-label="Verso & Voice home"
-          >
-            <InlineWordmark />
-          </a>
-          <span className="focus-save">Saved on this device</span>
-        </header>
-      ) : (
-        <Navigation view={route.view} />
-      )}
-      {storageError && (
-        <div role="alert" className="storage-warning">
-          This browser could not save your work. Keep this tab open and export
-          your notebook from Preferences.
-        </div>
-      )}
-      <main
-        id="main"
-        ref={mainRef}
-        tabIndex={-1}
-        className={isHome ? "" : "main-content"}
-      >
-        {!isHome && !focused && route.view !== "dashboard" && (
-          <a className="workspace-return" href="#dashboard">
-            <Arrow back /> Back to dashboard
-          </a>
+        <a
+          className="skip-link"
+          href="#main"
+          onClick={(e) => {
+            e.preventDefault();
+            mainRef.current?.focus();
+          }}
+        >
+          Skip to content
+        </a>
+        {focused ? (
+          <header className="focus-header">
+            <a href="#dashboard" className="focus-exit">
+              <Arrow back /> Back to dashboard
+            </a>
+            <a
+              href="#home"
+              className="focus-brand"
+              aria-label="Verso & Voice home"
+            >
+              <InlineWordmark />
+            </a>
+            <span className="focus-save">Saved on this device</span>
+          </header>
+        ) : (
+          <Navigation view={route.view} />
         )}
-        {render()}
-      </main>
-      {!focused && (
-        <footer className="footer">
-          <a href="#home">Verso &amp; Voice</a>
-          {!isHome && state.profile && (
-            <span className="save-indicator">Saved on this device</span>
+        {storageError && (
+          <div role="alert" className="storage-warning">
+            This browser could not save your work. Keep this tab open and export
+            your notebook from Preferences.
+          </div>
+        )}
+        <main
+          id="main"
+          ref={mainRef}
+          tabIndex={-1}
+          className={isHome ? "" : "main-content"}
+        >
+          {!isHome && !focused && route.view !== "dashboard" && (
+            <a className="workspace-return" href="#dashboard">
+              <Arrow back /> Back to dashboard
+            </a>
           )}
-        </footer>
-      )}
-      {notice && (
-        <div className="toast" role="status">
-          <TinyIcon name="check" />
-          {notice}
-        </div>
-      )}
-    </div>
+          <div className="site-top-rule">
+            <DecoTopBorder />
+          </div>
+          {render()}
+        </main>
+        {!focused && (
+          <footer className="footer">
+            <a href="#home">Verso &amp; Voice</a>
+            {!isHome && state.profile && (
+              <span className="save-indicator">Saved on this device</span>
+            )}
+          </footer>
+        )}
+        {notice && (
+          <div className="toast" role="status">
+            <TinyIcon name="check" />
+            {notice}
+          </div>
+        )}
+      </div>
+    </StudyToolsProvider>
   );
 }
 
@@ -1658,8 +1667,10 @@ function WordPractice({
 function Notebook({
   state,
   go,
+  update,
 }: {
   state: State;
+  update: (fn: (s: State) => State) => void;
   go: (v: View, id?: string) => void;
 }) {
   const stageNotes = stages.filter((s) => {
@@ -1687,11 +1698,101 @@ function Notebook({
     state.projects.length ||
     Object.keys(state.words).length ||
     stageNotes.length ||
-    bookNotes.length;
+    bookNotes.length ||
+    Object.values(state.annotations ?? {}).some((a) => a.items.length) ||
+    Object.keys(state.annotationDrafts ?? {}).length;
   return (
     <>
       <Heading title="My notebook" />
       <div className="notebook-grid">
+        {Object.entries(state.annotations ?? {})
+          .filter(([key, a]) => a.items.length || state.annotationDrafts?.[key])
+          .map(([key, a]) => (
+            <article className="notebook-entry" key={`annotations-${key}`}>
+              <span className="entry-kind">Reading annotations</span>
+              <h2>{a.title}</h2>
+              {state.annotationDrafts?.[key] && (
+                <div className="annotation-card annotation-sticky">
+                  <span className="annotation-kind">Unfinished note</span>
+                  <p className="preserve-lines">
+                    {state.annotationDrafts[key].note ||
+                      "A note is started on this passage."}
+                  </p>
+                </div>
+              )}
+              {a.items.map((item) => (
+                <div
+                  className={`annotation-card annotation-${item.kind}`}
+                  key={item.id}
+                >
+                  <span className="annotation-kind">
+                    {item.kind === "margin"
+                      ? "Margin note"
+                      : item.kind === "sticky"
+                        ? "Sticky note"
+                        : item.kind === "callout"
+                          ? "Callout"
+                          : "Highlight"}
+                  </span>
+                  {item.quote && <q>{item.quote}</q>}
+                  {item.note && <p className="preserve-lines">{item.note}</p>}
+                </div>
+              ))}
+              <a
+                href={a.returnTo}
+                onClick={() =>
+                  update((s) => {
+                    const target = a.target;
+                    if (target?.reading)
+                      return {
+                        ...s,
+                        reading: {
+                          ...s.reading,
+                          [target.reading.bookId]: {
+                            ...s.reading?.[target.reading.bookId],
+                            page: target.reading.section,
+                          },
+                        },
+                      };
+                    if (target?.project)
+                      return {
+                        ...s,
+                        projects: s.projects.map((p) =>
+                          p.id === target.project!.id
+                            ? {
+                                ...p,
+                                phase: target.project!.phase,
+                                activitySteps: {
+                                  ...p.activitySteps,
+                                  [target.project!.phase]: "read",
+                                },
+                              }
+                            : p,
+                        ),
+                      };
+                    if (target?.course) {
+                      const d =
+                        s.courseWork?.[target.course.key] ?? blankSession();
+                      return {
+                        ...s,
+                        courseWork: {
+                          ...s.courseWork,
+                          [target.course.key]: {
+                            ...d,
+                            bookId: target.course.bookId,
+                            flowStep: `source:${target.course.bookId}`,
+                          },
+                        },
+                      };
+                    }
+                    return s;
+                  })
+                }
+              >
+                Return to annotated reading
+              </a>
+            </article>
+          ))}
         {Object.entries(state.primerWork ?? {})
           .filter(([, d]) => d.writing)
           .map(([id, d]) => (
@@ -1719,16 +1820,30 @@ function Notebook({
                 <h3>{u?.sessions[Number(n)]?.title}</h3>
                 <details>
                   <summary>First attempt</summary>
-                  <p className="preserve-lines">{d.response}</p>
+                  <SavedWriting
+                    storageKey={`course:${key}:response`}
+                    text={d.response}
+                  />
                 </details>
-                <p className="preserve-lines">{d.revision}</p>
+                <SavedWriting
+                  storageKey={`course:${key}:revision`}
+                  text={d.revision}
+                />
                 {d.transfer && (
                   <>
                     <h3>Independent transfer</h3>
-                    <p className="preserve-lines">{d.transfer}</p>
+                    <SavedWriting
+                      storageKey={`course:${key}:transfer`}
+                      text={d.transfer}
+                    />
                   </>
                 )}
-                {d.reflection && <p>{d.reflection}</p>}
+                {d.reflection && (
+                  <SavedWriting
+                    storageKey={`course:${key}:reflection`}
+                    text={d.reflection}
+                  />
+                )}
                 <a href={`#dashboard/workshop/${id}~${n}`}>
                   Return to this work
                 </a>
@@ -1757,17 +1872,19 @@ function Notebook({
               {state.udolphoStudy.interpretation && (
                 <>
                   <h3>First interpretation</h3>
-                  <p className="preserve-lines">
-                    {state.udolphoStudy.interpretation}
-                  </p>
+                  <SavedWriting
+                    storageKey="landing:interpretation"
+                    text={state.udolphoStudy.interpretation}
+                  />
                 </>
               )}
               {state.udolphoStudy.revision && (
                 <>
                   <h3>Revision</h3>
-                  <p className="preserve-lines">
-                    {state.udolphoStudy.revision}
-                  </p>
+                  <SavedWriting
+                    storageKey="landing:revision"
+                    text={state.udolphoStudy.revision}
+                  />
                 </>
               )}
               <Source href={landingReading.source}>
@@ -1805,19 +1922,28 @@ function Notebook({
               {draft.practice && (
                 <>
                   <h3>Practice</h3>
-                  <p className="preserve-lines">{draft.practice}</p>
+                  <SavedWriting
+                    storageKey={`stage:${stage.id}:practice`}
+                    text={draft.practice}
+                  />
                 </>
               )}
               {draft.response && (
                 <>
                   <h3>First task</h3>
-                  <p className="preserve-lines">{draft.response}</p>
+                  <SavedWriting
+                    storageKey={`stage:${stage.id}:response`}
+                    text={draft.response}
+                  />
                 </>
               )}
               {draft.transfer && (
                 <>
                   <h3>Apply it again</h3>
-                  <p className="preserve-lines">{draft.transfer}</p>
+                  <SavedWriting
+                    storageKey={`stage:${stage.id}:transfer`}
+                    text={draft.transfer}
+                  />
                 </>
               )}
               {draft.reflection && (
@@ -1843,7 +1969,10 @@ function Notebook({
           <article className="notebook-entry" key={`reading-${book.id}`}>
             <span className="entry-kind">Reading notes</span>
             <h2>{book.title}</h2>
-            <p className="preserve-lines">{state.reading![book.id].note}</p>
+            <SavedWriting
+              storageKey={`reading:${book.id}`}
+              text={state.reading![book.id].note ?? ""}
+            />
             <a
               className="plain-link"
               href={

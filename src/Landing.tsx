@@ -1,3 +1,4 @@
+import WritingField from "./WritingField";
 import { DecoCover, DecoRule } from "./Deco";
 import { LetteredWord } from "./Wordmark";
 import { useEffect, useRef, useState } from "react";
@@ -254,23 +255,20 @@ export default function Landing({
             )}
             {work.step === 1 && (
               <>
-                <label className="study-question" htmlFor="interpretation">
-                  How does Radcliffe make the castle threatening before Emily
-                  knows what is inside?
-                </label>
                 <p>
                   Connect at least two details. Explain how the language shapes
                   our judgment, and distinguish what the passage shows from what
                   it leaves uncertain.
                 </p>
                 {evidenceList}
-                <textarea
-                  id="interpretation"
+                <WritingField
+                  storageKey="landing:interpretation"
+                  label="How does Radcliffe make the castle threatening before Emily knows what is inside?"
                   value={work.interpretation}
-                  onChange={(e) => change({ interpretation: e.target.value })}
+                  onChange={(value) => change({ interpretation: value })}
                   rows={6}
-                  placeholder="Develop your reading of the passage…"
                 />
+
                 <button className="study-next" onClick={() => move(2)}>
                   Test your interpretation
                   <Arrow />
@@ -302,15 +300,12 @@ export default function Landing({
                     <p>{work.interpretation}</p>
                   </details>
                 )}
-                <label htmlFor="revision">
-                  Revise or defend your interpretation
-                </label>
-                <textarea
-                  id="revision"
+                <WritingField
+                  storageKey="landing:revision"
+                  label="Revise or defend your interpretation"
                   value={work.revision}
-                  onChange={(e) => change({ revision: e.target.value })}
+                  onChange={(value) => change({ revision: value })}
                   rows={4}
-                  placeholder="Refine your claim, or explain why it still holds…"
                 />
               </>
             )}
